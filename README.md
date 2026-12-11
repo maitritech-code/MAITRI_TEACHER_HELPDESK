@@ -112,10 +112,12 @@ See [08_MAITRI_TEACHER_TOOLS/documentation/TOOL_LIMITATIONS.md](08_MAITRI_TEACHE
 
 ## Future Vercel Deployment Settings (Reference Only)
 
-When ready to deploy on Vercel:
+This repository includes a root `vercel.json` configured for zero-build static hosting (`"buildCommand": null`, `"outputDirectory": "08_MAITRI_TEACHER_TOOLS"`), so Vercel serves `08_MAITRI_TEACHER_TOOLS/index.html` at `/` automatically even with default repository-root settings.
+
+Recommended Vercel Project Settings:
 - **Framework Preset:** `Other` (Static Site)
-- **Root Directory:** `08_MAITRI_TEACHER_TOOLS`
+- **Root Directory:** `.` (default with `vercel.json`) or `08_MAITRI_TEACHER_TOOLS`
 - **Build Command:** *(leave empty / None)*
-- **Output Directory:** *(leave empty / `.`)*
+- **Output Directory:** `08_MAITRI_TEACHER_TOOLS` (already set in `vercel.json`, or `.` if Root Directory is `08_MAITRI_TEACHER_TOOLS`)
 - **Install Command:** *(leave empty / None)*
 - **Environment Variables:** None required
