@@ -1,0 +1,111 @@
+.dash-hero {
+  background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: 24px 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+}
+.dash-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+  color: var(--brand-primary);
+  line-height: 1.3;
+}
+.dash-hero p {
+  margin: 0 0 16px;
+  color: var(--ink-muted);
+  font-size: 0.96rem;
+  max-width: 860px;
+}
+.dash-search-bar {
+  max-width: 560px;
+  margin-bottom: 14px;
+}
+.dash-search-bar input {
+  width: 100%;
+  padding: 11px 15px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.96rem;
+  background: #ffffff;
+}
+.dash-search-bar input:focus {
+  outline: none;
+  border-color: var(--brand-accent);
+}
+.dash-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.dash-cat-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--ink-main);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dash-cat-btn.active {
+  background: var(--brand-primary);
+  color: #ffffff;
+  border-color: var(--brand-primary);
+}
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 16px;
+}
+.tool-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.tool-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.tool-icon {
+  font-size: 1.8rem;
+  margin-bottom: 6px;
+}
+.tool-title-gu {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--brand-primary);
+  margin: 0 0 2px;
+}
+.tool-title-en {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--brand-accent);
+  margin: 0 0 10px;
+}
+.tool-desc {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  margin: 0 0 12px;
+}
+.tool-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.dash-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

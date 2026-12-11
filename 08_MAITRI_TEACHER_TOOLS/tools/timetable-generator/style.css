@@ -1,0 +1,68 @@
+.tt-badge-ok {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: #d1fae5;
+  color: #065f46;
+}
+.tt-badge-clash {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.tt-grid-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.5pt;
+  margin-top: 8px;
+}
+.tt-grid-table th, .tt-grid-table td {
+  border: 1px solid #1e293b;
+  padding: 5px 6px;
+  text-align: center;
+  vertical-align: middle;
+}
+.tt-grid-table th {
+  background: #e2e8f0;
+  font-weight: 700;
+}
+.tt-cell-subj {
+  font-weight: 700;
+  font-size: 9.5pt;
+}
+.tt-cell-tchr {
+  font-size: 8.2pt;
+  color: #334155;
+}
+.tt-cell-clash {
+  background: #fee2e2 !important;
+  color: #991b1b;
+}
+.tt-recess-col {
+  background: #fef3c7 !important;
+  font-weight: 700;
+  font-size: 8.5pt;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  width: 24px;
+}
+.tt-cell-select {
+  width: 100%;
+  font-size: 8.2pt;
+  margin-top: 3px;
+  border: 1px dashed #94a3b8;
+  border-radius: 4px;
+  background: #f8fafc;
+}
+@media print {
+  .tt-cell-select { display: none !important; }
+  .tt-grid-table th, .tt-recess-col {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

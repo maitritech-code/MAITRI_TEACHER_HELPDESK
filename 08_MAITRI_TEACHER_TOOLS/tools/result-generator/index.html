@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Result &amp; Marksheet Generator | Maitri Tech Teacher Helpdesk</title>
+  <link rel="stylesheet" href="../../assets/css/maitri-core.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="mt-header">
+    <div class="mt-header-inner">
+      <a class="mt-brand" href="../../index.html">
+        <img src="../../assets/images/maitri-logo.svg" alt="Maitri Tech">
+        <div>
+          <div class="mt-brand-title">પરીક્ષા પરિણામ અને માર્કશીટ જનરેટર</div>
+          <div class="mt-brand-sub">Exam Result Calculator &amp; Marksheet Generator • Maitri Tech</div>
+        </div>
+      </a>
+      <div class="mt-header-actions">
+        <a class="mt-btn mt-btn-light mt-btn-sm" href="../../index.html">🏠 Dashboard</a>
+        <button id="btn-sample" class="mt-btn mt-btn-light mt-btn-sm" type="button">✨ Load Fictional Sample</button>
+        <button id="btn-reset" class="mt-btn mt-btn-light mt-btn-sm" type="button">🗑 Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mt-container">
+    <div class="mt-banner mt-banner-privacy no-print">
+      <span>🔒</span>
+      <div><strong>Student Data Privacy:</strong> All student names and marks stay strictly in your local browser. Clear data after printing if using a shared school PC. Sample records use fictional names only.</div>
+    </div>
+
+    <div class="mt-card no-print">
+      <div class="mt-card-title">
+        <span>1. પરીક્ષા અને વિષય સેટિંગ્સ (Exam &amp; Subject Setup)</span>
+        <span class="mt-badge mt-badge-free">100% Free</span>
+      </div>
+      <div class="mt-grid">
+        <div class="mt-field">
+          <label for="res-school">શાળાનું નામ / School Name *</label>
+          <input id="res-school" type="text" placeholder="e.g., શ્રી નમૂના પ્રાથમિક શાળા (Demo)">
+        </div>
+        <div class="mt-field">
+          <label for="res-exam">પરીક્ષા / Exam Name *</label>
+          <input id="res-exam" type="text" placeholder="e.g., વાર્ષિક પરીક્ષા – ૨૦૨૬ / Ekam Kasoti">
+        </div>
+        <div class="mt-field">
+          <label for="res-std">ધોરણ / Standard *</label>
+          <input id="res-std" type="text" placeholder="e.g., ધોરણ ૭ (અ)">
+        </div>
+        <div class="mt-field">
+          <label for="res-teacher">વર્ગ શિક્ષક / Class Teacher</label>
+          <input id="res-teacher" type="text" placeholder="Teacher Name">
+        </div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <div style="font-weight:700;font-size:0.9rem;margin-bottom:6px;">વિષયો અને મહત્તમ/પાસ ગુણ (Subjects Configuration)</div>
+        <div class="mt-grid">
+          <div class="mt-field">
+            <label for="sub-name">વિષયનું નામ / Subject *</label>
+            <input id="sub-name" type="text" placeholder="e.g., ગુજરાતી">
+          </div>
+          <div class="mt-field">
+            <label for="sub-max">મહત્તમ ગુણ / Max Marks *</label>
+            <input id="sub-max" type="number" min="1" max="500" value="100">
+          </div>
+          <div class="mt-field">
+            <label for="sub-pass">પાસ ગુણ / Passing Marks *</label>
+            <input id="sub-pass" type="number" min="0" max="500" value="35">
+          </div>
+          <div class="mt-field" style="justify-content:flex-end;">
+            <button id="btn-add-sub" class="mt-btn mt-btn-outline" style="margin-top:20px;" type="button">➕ વિષય ઉમેરો (Add Subject)</button>
+          </div>
+        </div>
+        <div id="sub-chips" class="res-chips" style="margin-top:10px;"></div>
+      </div>
+      <div id="res-error" class="mt-error-msg" role="alert"></div>
+    </div>
+
+    <div class="mt-card no-print">
+      <div class="mt-card-title">
+        <span>2. વિદ્યાર્થી ગુણ નોંધણી (Student Marks Entry)</span>
+        <div class="mt-toolbar">
+          <input id="new-roll" type="text" placeholder="રોલ નં." style="width:90px;padding:7px;border:1px solid #cbd5e1;border-radius:8px;">
+          <input id="new-name" type="text" placeholder="વિદ્યાર્થીનું નામ (Fictional / Student Name)" style="width:240px;padding:7px;border:1px solid #cbd5e1;border-radius:8px;">
+          <button id="btn-add-stu" class="mt-btn mt-btn-accent mt-btn-sm" type="button">➕ વિદ્યાર્થી ઉમેરો</button>
+          <button id="btn-export-xlsx" class="mt-btn mt-btn-outline mt-btn-sm" type="button">📊 Export XLSX</button>
+          <button id="btn-export-csv" class="mt-btn mt-btn-outline mt-btn-sm" type="button">📄 Export CSV</button>
+        </div>
+      </div>
+
+      <div id="res-stats-bar" class="res-stats-bar"></div>
+      <div class="mt-table-wrap">
+        <table class="mt-table" id="marks-entry-table">
+          <thead id="marks-thead"></thead>
+          <tbody id="marks-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="mt-card no-print">
+      <div class="mt-card-title">
+        <span>3. પરિણામ પત્રક અને માર્કશીટ પ્રિન્ટ (Printable A4 Views)</span>
+        <div class="mt-toolbar">
+          <button class="mt-btn mt-btn-primary mt-btn-sm res-view-btn active" data-view="register" type="button">📋 Result Register</button>
+          <button class="mt-btn mt-btn-outline mt-btn-sm res-view-btn" data-view="marksheets" type="button">🎓 Student Marksheets</button>
+          <select id="res-stu-filter" style="padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;font-family:inherit;display:none;"></select>
+          <button id="btn-print" class="mt-btn mt-btn-accent mt-btn-sm" type="button">🖨️ Print / Save PDF</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="a4-preview-wrapper">
+      <div id="res-a4" class="a4-sheet"></div>
+    </div>
+  </main>
+
+  <footer class="mt-footer no-print">
+    Maitri Tech – Teacher Helpdesk • Exam Result &amp; Marksheet Generator • Configurable grading for school use
+  </footer>
+
+  <script src="../../assets/js/maitri-xlsx.js"></script>
+  <script src="../../assets/js/maitri-utils.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+# Maitri Tech - Teacher Helpdesk: Public Repository Safety Rules
+# Exclude original collected source files, raw databases, research archives, and temp files
+# (Files remain intact locally; they are simply excluded from public Git history.)
+
+01_SOURCE_WEBSITES/
+02_MASTER_DATABASE/
+03_RESOURCE_CLASSIFICATION/
+04_VERIFICATION/
+05_PERMISSION_RECORDS/
+06_DOCUMENTATION/
+07_RESEARCH_SHIKSHAN_SAGAR/
+09_WORKING_COPIES/
+10_TEMPORARY_FILES/
+PROJECT_PROGRESS.json
+
+# Keep only the public GitHub release readiness report inside 11_PROJECT_REPORTS/
+11_PROJECT_REPORTS/FINAL_PROJECT_SUMMARY_REPORT.md
+11_PROJECT_REPORTS/ORIGINAL_FILE_INTEGRITY_VERIFICATION_REPORT.md
+
+# Secrets, environment, OS, editor, and dependency caches
+.env
+.env.*
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+.vercel/

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Administration &amp; Document Utilities | Maitri Tech Teacher Helpdesk</title>
+  <link rel="stylesheet" href="../../assets/css/maitri-core.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="mt-header">
+    <div class="mt-header-inner">
+      <a class="mt-brand" href="../../index.html">
+        <img src="../../assets/images/maitri-logo.svg" alt="Maitri Tech">
+        <div>
+          <div class="mt-brand-title">શાળા વહીવટ અને દસ્તાવેજ સાધનો</div>
+          <div class="mt-brand-sub">Letterhead, Logo Maker, Photo/Sign Resizer, Certificate &amp; Text Tools • Maitri Tech</div>
+        </div>
+      </a>
+      <div class="mt-header-actions">
+        <a class="mt-btn mt-btn-light mt-btn-sm" href="../../index.html">🏠 Dashboard</a>
+        <button id="btn-sample" class="mt-btn mt-btn-light mt-btn-sm" type="button">✨ Load Sample</button>
+        <button id="btn-reset" class="mt-btn mt-btn-light mt-btn-sm" type="button">🗑 Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mt-container">
+    <div class="mt-banner mt-banner-privacy no-print">
+      <span>🔒</span>
+      <div><strong>100% Client-Side Processing:</strong> Images, logos, notices, and certificates are processed locally inside your browser. Zero files are uploaded anywhere.</div>
+    </div>
+
+    <div class="mt-tabs no-print">
+      <button class="mt-tab active" data-tab="tab-letterhead" type="button">📄 લેટરહેડ &amp; નોટિસ (Letterhead)</button>
+      <button class="mt-tab" data-tab="tab-logo" type="button">🏫 શાળા લોગો મેકર (Logo)</button>
+      <button class="mt-tab" data-tab="tab-resizer" type="button">🖼 ફોટો / સહી રિસાઇઝર (Resizer)</button>
+      <button class="mt-tab" data-tab="tab-cert" type="button">🏆 પ્રમાણપત્ર (Certificate)</button>
+      <button class="mt-tab" data-tab="tab-guj" type="button">🔤 ગુજરાતી ટેક્સ્ટ ટૂલ (Unicode/Digits)</button>
+    </div>
+
+    <!-- TAB 1: LETTERHEAD & NOTICE -->
+    <section id="tab-letterhead" class="mt-tab-panel active">
+      <div class="mt-card no-print">
+        <div class="mt-card-title">
+          <span>શાળા લેટરહેડ અને પરિપત્ર/નોટિસ (Letterhead &amp; School Notice)</span>
+          <button id="btn-lh-print" class="mt-btn mt-btn-primary mt-btn-sm" type="button">🖨️ Print / Save PDF</button>
+        </div>
+        <div class="mt-grid">
+          <div class="mt-field"><label for="lh-school">શાળાનું નામ / School Name *</label><input id="lh-school" type="text"></div>
+          <div class="mt-field"><label for="lh-sub">પેટા શીર્ષક / Sub-header (Taluka/Dist)</label><input id="lh-sub" type="text"></div>
+          <div class="mt-field"><label for="lh-contact">સરનામું / ફોન / ઈમેલ</label><input id="lh-contact" type="text"></div>
+          <div class="mt-field"><label for="lh-ref">જા.નં. / Reference No.</label><input id="lh-ref" type="text"></div>
+          <div class="mt-field"><label for="lh-date">તારીખ / Date</label><input id="lh-date" type="date"></div>
+          <div class="mt-field"><label for="lh-sign">સહી કરનાર / Signatory</label><input id="lh-sign" type="text" value="આચાર્યશ્રી"></div>
+        </div>
+        <div class="mt-grid-2" style="margin-top:10px;">
+          <div class="mt-field"><label for="lh-subject">વિષય / Notice Subject *</label><input id="lh-subject" type="text"></div>
+          <div class="mt-field"><label for="lh-to">પ્રતિ / Addressed To (Optional)</label><input id="lh-to" type="text" placeholder="સર્વ શિક્ષકગણ / વાલીશ્રીઓ જોગ"></div>
+        </div>
+        <div class="mt-field" style="margin-top:10px;">
+          <label for="lh-body">લખાણ / Body Text *</label>
+          <textarea id="lh-body" rows="4"></textarea>
+        </div>
+      </div>
+      <div class="a4-preview-wrapper">
+        <div id="lh-a4" class="a4-sheet"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SCHOOL LOGO MAKER -->
+    <section id="tab-logo" class="mt-tab-panel">
+      <div class="mt-card">
+        <div class="mt-card-title">
+          <span>શાળા લોગો મેકર (Vector SVG &amp; PNG School Emblem)</span>
+          <div class="mt-toolbar">
+            <button id="btn-logo-svg" class="mt-btn mt-btn-outline mt-btn-sm" type="button">⬇ Download SVG</button>
+            <button id="btn-logo-png" class="mt-btn mt-btn-accent mt-btn-sm" type="button">⬇ Download PNG</button>
+          </div>
+        </div>
+        <div class="mt-grid-2">
+          <div>
+            <div class="mt-grid">
+              <div class="mt-field"><label for="lg-name">શાળાનું નામ (Top) *</label><input id="lg-name" type="text" value="શ્રી નમૂના પ્રાથમિક શાળા"></div>
+              <div class="mt-field"><label for="lg-motto">સૂત્ર / Motto (Bottom)</label><input id="lg-motto" type="text" value="સા વિદ્યા યા વિમુક્તયે"></div>
+              <div class="mt-field"><label for="lg-year">સ્થાપના / Code</label><input id="lg-year" type="text" value="ESTD. 1995"></div>
+              <div class="mt-field"><label for="lg-shape">આકાર / Emblem Style</label>
+                <select id="lg-shape">
+                  <option value="circle">વર્તુળ (Circular Seal)</option>
+                  <option value="shield">ઢાલ (Academic Shield)</option>
+                </select>
+              </div>
+              <div class="mt-field"><label for="lg-color1">Primary Color</label><input id="lg-color1" type="color" value="#0f3d5e" style="height:40px;padding:2px;"></div>
+              <div class="mt-field"><label for="lg-color2">Accent Color</label><input id="lg-color2" type="color" value="#0d9488" style="height:40px;padding:2px;"></div>
+            </div>
+          </div>
+          <div class="logo-preview-box">
+            <div id="lg-svg-wrap"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: IMAGE & SIGNATURE RESIZER -->
+    <section id="tab-resizer" class="mt-tab-panel">
+      <div class="mt-card">
+        <div class="mt-card-title">
+          <span>પાસપોર્ટ ફોટો અને સહી રિસાઇઝર (Client-Side Image &amp; Signature Resizer)</span>
+        </div>
+        <div class="mt-grid">
+          <div class="mt-field">
+            <label for="rs-file">ફોટો/સહી પસંદ કરો (Select JPG/PNG) *</label>
+            <input id="rs-file" type="file" accept="image/*">
+          </div>
+          <div class="mt-field">
+            <label for="rs-preset">પ્રીસેટ / Size Preset</label>
+            <select id="rs-preset">
+              <option value="200x230">Passport Photo (200 × 230 px)</option>
+              <option value="140x60">Signature (140 × 60 px)</option>
+              <option value="300x300">Square Avatar / Logo (300 × 300 px)</option>
+              <option value="800x600">Document Photo (800 × 600 px)</option>
+              <option value="custom">Custom Dimensions</option>
+            </select>
+          </div>
+          <div class="mt-field"><label for="rs-w">Width (px)</label><input id="rs-w" type="number" min="20" max="4000" value="200"></div>
+          <div class="mt-field"><label for="rs-h">Height (px)</label><input id="rs-h" type="number" min="20" max="4000" value="230"></div>
+          <div class="mt-field"><label for="rs-q">JPEG Quality (0.1 - 1.0)</label><input id="rs-q" type="number" min="0.1" max="1" step="0.05" value="0.85"></div>
+          <div class="mt-field"><label for="rs-fmt">Output Format</label>
+            <select id="rs-fmt">
+              <option value="image/jpeg">JPEG (.jpg)</option>
+              <option value="image/png">PNG (.png)</option>
+            </select>
+          </div>
+        </div>
+        <div class="mt-toolbar" style="margin-top:12px;">
+          <button id="btn-rs-process" class="mt-btn mt-btn-accent" type="button">⚙️ રિસાઇઝ કરો (Resize Now)</button>
+          <button id="btn-rs-download" class="mt-btn mt-btn-primary" type="button" disabled>⬇ Download Resized Image</button>
+          <span id="rs-info" style="font-size:0.86rem;color:#475569;"></span>
+        </div>
+        <div id="rs-error" class="mt-error-msg" role="alert"></div>
+        <div style="margin-top:14px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;">
+          <canvas id="rs-canvas" style="border:1px solid #cbd5e1;background:#fff;max-width:100%;"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PRINTABLE CERTIFICATE -->
+    <section id="tab-cert" class="mt-tab-panel">
+      <div class="mt-card no-print">
+        <div class="mt-card-title">
+          <span>શાળા પ્રશસ્તિ પ્રમાણપત્ર (Printable School Activity Certificate)</span>
+          <button id="btn-ct-print" class="mt-btn mt-btn-primary mt-btn-sm" type="button">🖨️ Print A4 Landscape</button>
+        </div>
+        <div class="mt-grid">
+          <div class="mt-field"><label for="ct-school">શાળાનું નામ *</label><input id="ct-school" type="text"></div>
+          <div class="mt-field"><label for="ct-title">પ્રમાણપત્ર શીર્ષક</label><input id="ct-title" type="text" value="પ્રશસ્તિ પ્રમાણપત્ર (Certificate of Merit)"></div>
+          <div class="mt-field"><label for="ct-student">વિદ્યાર્થીનું નામ *</label><input id="ct-student" type="text"></div>
+          <div class="mt-field"><label for="ct-std">ધોરણ</label><input id="ct-std" type="text"></div>
+          <div class="mt-field"><label for="ct-event">સ્પર્ધા / પ્રવૃત્તિ *</label><input id="ct-event" type="text"></div>
+          <div class="mt-field"><label for="ct-rank">સ્થાન / સિદ્ધિ</label><input id="ct-rank" type="text" value="પ્રથમ સ્થાન (1st Position)"></div>
+          <div class="mt-field"><label for="ct-date">તારીખ</label><input id="ct-date" type="date"></div>
+          <div class="mt-field"><label for="ct-sign">આચાર્ય નામ / સહી</label><input id="ct-sign" type="text" value="આચાર્યશ્રી"></div>
+        </div>
+      </div>
+      <div class="a4-preview-wrapper">
+        <div id="ct-a4" class="a4-sheet landscape"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: GUJARATI TEXT & DIGITS UTILITY -->
+    <section id="tab-guj" class="mt-tab-panel">
+      <div class="mt-card">
+        <div class="mt-card-title">
+          <span>ગુજરાતી અંક, યુનિકોડ અને શબ્દ ગણતરી (Text &amp; Numeral Converter)</span>
+        </div>
+        <div class="mt-field">
+          <label for="guj-text">અહીં ગુજરાતી / હિન્દી / અંગ્રેજી લખાણ લખો અથવા પેસ્ટ કરો:</label>
+          <textarea id="guj-text" rows="6" placeholder="ઉદાહરણ: ધોરણ 7 માં કુલ 45 વિદ્યાર્થીઓ છે."></textarea>
+        </div>
+        <div id="guj-stats" class="mt-toolbar" style="margin-top:10px;font-size:0.88rem;font-weight:600;"></div>
+        <div class="mt-toolbar" style="margin-top:10px;">
+          <button id="btn-to-guj-num" class="mt-btn mt-btn-accent mt-btn-sm" type="button">0-9 → ૦-૯ (Gujarati Digits)</button>
+          <button id="btn-to-eng-num" class="mt-btn mt-btn-outline mt-btn-sm" type="button">૦-૯ → 0-9 (English Digits)</button>
+          <button id="btn-clean-ws" class="mt-btn mt-btn-outline mt-btn-sm" type="button">🧹 Clean Extra Spaces</button>
+          <button id="btn-copy-guj" class="mt-btn mt-btn-primary mt-btn-sm" type="button">📋 Copy Text</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-footer no-print">
+    Maitri Tech – Teacher Helpdesk • School Administration &amp; Document Utilities • 100% Free &amp; Offline
+  </footer>
+
+  <script src="../../assets/js/maitri-xlsx.js"></script>
+  <script src="../../assets/js/maitri-utils.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

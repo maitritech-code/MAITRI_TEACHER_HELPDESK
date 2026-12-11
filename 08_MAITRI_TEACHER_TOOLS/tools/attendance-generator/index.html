@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance Register &amp; Leave Report Generator | Maitri Tech Teacher Helpdesk</title>
+  <link rel="stylesheet" href="../../assets/css/maitri-core.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="mt-header">
+    <div class="mt-header-inner">
+      <a class="mt-brand" href="../../index.html">
+        <img src="../../assets/images/maitri-logo.svg" alt="Maitri Tech">
+        <div>
+          <div class="mt-brand-title">હાજરી પત્રક અને રજા રિપોર્ટ</div>
+          <div class="mt-brand-sub">Attendance Register &amp; Leave Report Generator • Maitri Tech</div>
+        </div>
+      </a>
+      <div class="mt-header-actions">
+        <a class="mt-btn mt-btn-light mt-btn-sm" href="../../index.html">🏠 Dashboard</a>
+        <button id="btn-sample" class="mt-btn mt-btn-light mt-btn-sm" type="button">✨ Load Fictional Sample</button>
+        <button id="btn-reset" class="mt-btn mt-btn-light mt-btn-sm" type="button">🗑 Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mt-container">
+    <div class="mt-banner mt-banner-privacy no-print">
+      <span>🔒</span>
+      <div><strong>Local-Only Register:</strong> Attendance rosters and leave applications are processed strictly in your browser. Nothing is transmitted externally.</div>
+    </div>
+
+    <div class="mt-tabs no-print">
+      <button class="mt-tab active" data-tab="panel-register" type="button">📅 માસિક હાજરી પત્રક (Monthly Attendance)</button>
+      <button class="mt-tab" data-tab="panel-leave" type="button">📝 શિક્ષક રજા રિપોર્ટ (Leave Application)</button>
+    </div>
+
+    <!-- TAB 1: MONTHLY ATTENDANCE REGISTER -->
+    <section id="panel-register" class="mt-tab-panel active">
+      <div class="mt-card no-print">
+        <div class="mt-card-title">
+          <span>માસિક હાજરી સેટિંગ્સ (Register Settings)</span>
+          <span class="mt-badge mt-badge-free">Student / Teacher Mode</span>
+        </div>
+        <div class="mt-grid">
+          <div class="mt-field">
+            <label for="att-school">શાળાનું નામ / School Name *</label>
+            <input id="att-school" type="text" placeholder="e.g., શ્રી નમૂના પ્રાથમિક શાળા (Demo)">
+          </div>
+          <div class="mt-field">
+            <label for="att-mode">પ્રકાર / Register Type</label>
+            <select id="att-mode">
+              <option value="student">વિદ્યાર્થી હાજરી પત્રક (Student Register)</option>
+              <option value="teacher">શિક્ષક હાજરી પત્રક (Teacher Muster)</option>
+            </select>
+          </div>
+          <div class="mt-field">
+            <label for="att-class">ધોરણ / વિભાગ (Class / Group)</label>
+            <input id="att-class" type="text" placeholder="e.g., ધોરણ ૬ (અ) અથવા Staff">
+          </div>
+          <div class="mt-field">
+            <label for="att-month">માસ અને વર્ષ / Month &amp; Year *</label>
+            <input id="att-month" type="month" value="2026-12">
+          </div>
+        </div>
+
+        <div class="mt-toolbar" style="margin-top:12px;">
+          <input id="att-new-roll" type="text" placeholder="ક્રમ/રોલ" style="width:80px;padding:7px;border:1px solid #cbd5e1;border-radius:8px;">
+          <input id="att-new-name" type="text" placeholder="નામ (Fictional / Member Name)" style="width:220px;padding:7px;border:1px solid #cbd5e1;border-radius:8px;">
+          <select id="att-new-gender" style="padding:7px;border:1px solid #cbd5e1;border-radius:8px;">
+            <option value="B">કુમાર (Boy/M)</option>
+            <option value="G">કન્યા (Girl/F)</option>
+          </select>
+          <button id="btn-att-add" class="mt-btn mt-btn-accent mt-btn-sm" type="button">➕ ઉમેરો</button>
+          <span style="margin-left:auto;"></span>
+          <select id="att-bulk-day" style="padding:7px;border:1px solid #cbd5e1;border-radius:8px;"></select>
+          <button id="btn-bulk-present" class="mt-btn mt-btn-outline mt-btn-sm" type="button">✓ Mark Day All P</button>
+          <button id="btn-bulk-holiday" class="mt-btn mt-btn-outline mt-btn-sm" type="button">🏖 Toggle Day Holiday</button>
+        </div>
+        <div id="att-error" class="mt-error-msg" role="alert"></div>
+      </div>
+
+      <div class="mt-card no-print">
+        <div class="mt-card-title">
+          <span>હાજરી નોંધણી ગ્રીડ (Click cell to toggle: P → A → L → H)</span>
+          <div class="mt-toolbar">
+            <button id="btn-att-xlsx" class="mt-btn mt-btn-outline mt-btn-sm" type="button">📊 Export XLSX</button>
+            <button id="btn-att-csv" class="mt-btn mt-btn-outline mt-btn-sm" type="button">📄 Export CSV</button>
+            <button id="btn-att-print" class="mt-btn mt-btn-primary mt-btn-sm" type="button">🖨️ Print A4 Landscape</button>
+          </div>
+        </div>
+        <div id="att-summary-pills" class="att-summary-pills"></div>
+        <div class="mt-table-wrap">
+          <table class="mt-table att-grid" id="att-edit-table"></table>
+        </div>
+      </div>
+
+      <div class="a4-preview-wrapper">
+        <div id="att-a4" class="a4-sheet landscape"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TEACHER LEAVE REPORT GENERATOR -->
+    <section id="panel-leave" class="mt-tab-panel">
+      <div class="mt-card no-print">
+        <div class="mt-card-title">
+          <span>શિક્ષક રજા અરજી / રિપોર્ટ વિગતો (Leave Report Builder)</span>
+          <div class="mt-toolbar">
+            <button id="btn-lv-print" class="mt-btn mt-btn-primary mt-btn-sm" type="button">🖨️ Print / Save PDF</button>
+          </div>
+        </div>
+        <div class="mt-grid">
+          <div class="mt-field">
+            <label for="lv-lang">ભાષા / Language</label>
+            <select id="lv-lang">
+              <option value="gu">ગુજરાતી (Gujarati)</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+          <div class="mt-field">
+            <label for="lv-type">રજાનો પ્રકાર / Leave Type *</label>
+            <select id="lv-type">
+              <option value="પરચુરણ રજા (CL)">પરચુરણ રજા (Casual Leave - CL)</option>
+              <option value="હક્ક રજા (EL)">હક્ક રજા (Earned Leave - EL)</option>
+              <option value="માંદગીની રજા (ML)">માંદગીની રજા (Medical Leave - ML)</option>
+              <option value="અર્ધ પગારી રજા (HPL)">અર્ધ પગારી રજા (Half Pay Leave - HPL)</option>
+              <option value="ઓન ડ્યુટી / તાલીમ (On Duty)">ઓન ડ્યુટી / તાલીમ (On Duty)</option>
+            </select>
+          </div>
+          <div class="mt-field">
+            <label for="lv-teacher">શિક્ષકનું નામ / Teacher Name *</label>
+            <input id="lv-teacher" type="text" placeholder="e.g., શ્રી રાજેશભાઈ પટેલ (Demo)">
+          </div>
+          <div class="mt-field">
+            <label for="lv-desig">હોદ્દો / Designation</label>
+            <input id="lv-desig" type="text" value="મદદનીશ શિક્ષક (Assistant Teacher)">
+          </div>
+          <div class="mt-field">
+            <label for="lv-school">શાળા અને તાલુકો / School &amp; Taluka *</label>
+            <input id="lv-school" type="text" placeholder="e.g., શ્રી નમૂના પ્રાથમિક શાળા, તા. ગાંધીનગર">
+          </div>
+          <div class="mt-field">
+            <label for="lv-to-auth">પ્રતિ (અધિકારી) / Addressed To *</label>
+            <input id="lv-to-auth" type="text" value="આચાર્યશ્રી / તાલુકા પ્રાથમિક શિક્ષણાધિકારીશ્રી">
+          </div>
+          <div class="mt-field">
+            <label for="lv-from">રજા શરૂ તારીખ / From Date *</label>
+            <input id="lv-from" type="date">
+          </div>
+          <div class="mt-field">
+            <label for="lv-to">રજા પૂર્ણ તારીખ / To Date *</label>
+            <input id="lv-to" type="date">
+          </div>
+          <div class="mt-field">
+            <label for="lv-days">કુલ દિવસ (ઓટો ગણતરી) / Total Days</label>
+            <input id="lv-days" type="number" min="0.5" step="0.5" value="1">
+          </div>
+          <div class="mt-field">
+            <label for="lv-charge">વૈકલ્પિક વ્યવસ્થા (ચાર્જ) / Charge Handover To</label>
+            <input id="lv-charge" type="text" placeholder="સહકર્મી શિક્ષકનું નામ">
+          </div>
+        </div>
+        <div class="mt-field" style="margin-top:10px;">
+          <label for="lv-reason">રજાનું કારણ / Reason for Leave *</label>
+          <textarea id="lv-reason" rows="2" placeholder="અંગત / સામાજિક / આરોગ્યલક્ષી કારણ..."></textarea>
+        </div>
+        <div id="lv-error" class="mt-error-msg" role="alert"></div>
+      </div>
+
+      <div class="a4-preview-wrapper">
+        <div id="lv-a4" class="a4-sheet"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-footer no-print">
+    Maitri Tech – Teacher Helpdesk • Attendance &amp; Leave Suite • 100% Free &amp; Local
+  </footer>
+
+  <script src="../../assets/js/maitri-xlsx.js"></script>
+  <script src="../../assets/js/maitri-utils.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+# MAITRI TECH – TEACHER HELPDESK
+
+A free, offline-capable, browser-based suite of digital utilities for **Gujarat school teachers, principals, and educational coordinators**.
+
+---
+
+## Purpose & Audience
+
+**Maitri Tech – Teacher Helpdesk** provides practical, easy-to-use classroom and school-administration tools in one lightweight static web application — with **zero login, zero fees, and zero server uploads**.
+
+- **Intended Users:** Gujarat Primary, Secondary, and Higher Secondary Teachers (Government & Private Schools), School Principals, and Educational Coordinators.
+- **Languages Supported:** Gujarati (`ગુજરાતી`), Hindi (`हिन्दी`), and English.
+
+---
+
+## Available Tools (`08_MAITRI_TEACHER_TOOLS/`)
+
+1. **Teacher Helpdesk Dashboard (`index.html`)**
+   - Bilingual keyword search, category filtering, mobile-responsive layout, and quick links to official education portals.
+2. **Question Paper & Exam Blueprint Generator (`tools/question-paper-generator/`)**
+   - Multi-section paper builder (MCQ, Fill-in-Blank, True/False, Short, Long) with cognitive objective tags, live marks total validator, Answer Key mode, Exam Blueprint summary, JSON backup/restore, `.xlsx` export, and A4 Print/PDF.
+3. **Smart Timetable & Teacher Workload Generator (`tools/timetable-generator/`)**
+   - 5-step guided setup with automatic teacher clash detection, Class-wise & Teacher-wise views, weekly workload summary, and `.xlsx` / `.csv` / A4 Landscape Print export.
+4. **Exam Result & Marksheet Generator (`tools/result-generator/`)**
+   - Configurable subjects, max/passing marks, live totals, percentages, grades, tie-aware ranks, consolidated register, individual printable marksheets, and `.xlsx` / `.csv` export.
+5. **Monthly Attendance Register & Leave Report Suite (`tools/attendance-generator/`)**
+   - Student/Teacher monthly attendance grid (`P/A/L/H`) with automatic Sunday marking & `.xlsx`/`.csv` export, plus bilingual Gujarati/English Teacher Leave Application & Joining Report generator.
+6. **Patrak-A & Formative Assessment Assistant (`tools/patrak-a-assistant/`)**
+   - Customizable Learning Outcomes (*Adhyayan Nishpatti*) matrix with mastery counts, percentage summaries, `.xlsx`/`.csv` export, and A4 Landscape print.
+7. **School Administration & Document Utilities (`tools/document-utilities/`)**
+   - School Letterhead & Notice Maker, SVG/PNG School Logo Creator, Client-side Photo & Signature Resizer, Printable School Certificate Maker, and Gujarati Numeral/Text Helper.
+
+---
+
+## Technology Stack
+
+- **Frontend:** Pure HTML5, CSS3, and Vanilla JavaScript (ES6+)
+- **Dependencies:** Zero external runtime or CDN dependencies (offline-ready)
+- **Spreadsheets:** Custom zero-dependency client-side OOXML `.xlsx` & UTF-8 BOM `.csv` generator (`assets/js/maitri-xlsx.js`)
+- **PDF Output:** Native browser `@page` A4 print stylesheets (`Print → Save as PDF`) for accurate Gujarati & Devanagari Unicode shaping
+
+---
+
+## Folder Structure (Repository)
+
+```text
+MAITRI_TEACHER_HELPDESK/
+├── README.md
+├── .gitignore
+├── 08_MAITRI_TEACHER_TOOLS/          # Deployable static website root
+│   ├── index.html                    # Main Teacher Helpdesk Dashboard
+│   ├── assets/
+│   │   ├── css/                      # Shared core & dashboard stylesheets
+│   │   ├── images/                   # Maitri Tech SVG logo
+│   │   └── js/                       # Shared UI helpers & offline XLSX/CSV exporter
+│   ├── tools/                        # 6 independent tool modules
+│   │   ├── question-paper-generator/
+│   │   ├── timetable-generator/
+│   │   ├── result-generator/
+│   │   ├── attendance-generator/
+│   │   ├── patrak-a-assistant/
+│   │   └── document-utilities/
+│   └── documentation/                # Tool features, testing & limitations docs
+└── 11_PROJECT_REPORTS/               # GitHub release readiness report
+```
+
+---
+
+## How to Run Locally
+
+Because the website uses pure static HTML/CSS/JavaScript, no build step or package installation is required.
+
+Option 1 — Serve with Python (recommended):
+```bash
+cd 08_MAITRI_TEACHER_TOOLS
+python -m http.server 8080
+```
+Then open `http://localhost:8080/` in Chrome, Edge, or Firefox.
+
+Option 2 — Serve with Node.js:
+```bash
+npx serve 08_MAITRI_TEACHER_TOOLS
+```
+
+---
+
+## Privacy & Local Data Storage
+
+- **100% Client-Side Processing:** Student names, marks, attendance logs, and uploaded images stay strictly inside your browser and are never transmitted to any external server.
+- **LocalStorage Persistence:** Tool inputs auto-save locally in browser `LocalStorage` so accidental refreshes do not lose work. Use the **Reset** button on any tool to clear stored data on shared school computers.
+- **Sample Data:** Built-in *Load Sample* buttons populate strictly fictional demo records (`Demo School`, `Sample`) for testing.
+
+---
+
+## Known Limitations
+
+- **Print-to-PDF:** Relies on your browser's *Print → Save as PDF* dialog (enable *Background graphics* for shaded headers).
+- **School-Configurable Formats:** Grading scales and Patrak-A learning outcomes are editable templates; teachers should verify and enter their current official school/GCERT/GSEB rules.
+- **Deferred Features:** Statewide live quizzes, video streaming, and statutory Income Tax / Form 10-E / Pay-Matrix calculators are not included to avoid backend dependencies or outdated tax/salary slabs.
+
+See [08_MAITRI_TEACHER_TOOLS/documentation/TOOL_LIMITATIONS.md](08_MAITRI_TEACHER_TOOLS/documentation/TOOL_LIMITATIONS.md) for full details.
+
+---
+
+## Disclaimer & Attribution
+
+- Maitri Tech – Teacher Helpdesk is an **independent, free educational initiative** and is **not affiliated with, endorsed by, or certified by** the Government of Gujarat, GSEB, GCERT, SEB, or any government department.
+- Always verify official circulars, exam rules, and government resolutions directly on official government portals (`gsebeservice.com`, `sebexam.org`, `vsb.dpegujarat.in`, `diksha.gov.in`).
+- All source code and templates in `08_MAITRI_TEACHER_TOOLS/` are original Maitri Tech implementations.
+
+---
+
+## Future Vercel Deployment Settings (Reference Only)
+
+When ready to deploy on Vercel:
+- **Framework Preset:** `Other` (Static Site)
+- **Root Directory:** `08_MAITRI_TEACHER_TOOLS`
+- **Build Command:** *(leave empty / None)*
+- **Output Directory:** *(leave empty / `.`)*
+- **Install Command:** *(leave empty / None)*
+- **Environment Variables:** None required

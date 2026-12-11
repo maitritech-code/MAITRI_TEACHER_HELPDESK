@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patrak-A &amp; Assessment Assistant | Maitri Tech Teacher Helpdesk</title>
+  <link rel="stylesheet" href="../../assets/css/maitri-core.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="mt-header">
+    <div class="mt-header-inner">
+      <a class="mt-brand" href="../../index.html">
+        <img src="../../assets/images/maitri-logo.svg" alt="Maitri Tech">
+        <div>
+          <div class="mt-brand-title">પત્રક-અ અને અધ્યયન નિષ્પત્તિ સહાયક</div>
+          <div class="mt-brand-sub">Patrak-A &amp; Formative Assessment Assistant • Maitri Tech</div>
+        </div>
+      </a>
+      <div class="mt-header-actions">
+        <a class="mt-btn mt-btn-light mt-btn-sm" href="../../index.html">🏠 Dashboard</a>
+        <button id="btn-sample" class="mt-btn mt-btn-light mt-btn-sm" type="button">✨ Load Fictional Sample</button>
+        <button id="btn-reset" class="mt-btn mt-btn-light mt-btn-sm" type="button">🗑 Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mt-container">
+    <div class="mt-banner mt-banner-warn no-print">
+      <span>ℹ️</span>
+      <div><strong>Teacher Customizable Template:</strong> Please enter the official Learning Outcomes (અધ્યયન નિષ્પત્તિ) from your GCERT/DIKSHA syllabus for your standard and subject. All student data remains strictly in your local browser.</div>
+    </div>
+
+    <div class="mt-card no-print">
+      <div class="mt-card-title">
+        <span>1. વર્ગ અને વિષય વિગત (Class &amp; Term Metadata)</span>
+        <span class="mt-badge mt-badge-free">100% Free</span>
+      </div>
+      <div class="mt-grid">
+        <div class="mt-field">
+          <label for="pa-school">શાળાનું નામ / School Name *</label>
+          <input id="pa-school" type="text" placeholder="e.g., શ્રી નમૂના પ્રાથમિક શાળા (Demo)">
+        </div>
+        <div class="mt-field">
+          <label for="pa-std">ધોરણ / Standard *</label>
+          <input id="pa-std" type="text" placeholder="e.g., ધોરણ ૫">
+        </div>
+        <div class="mt-field">
+          <label for="pa-subject">વિષય / Subject *</label>
+          <input id="pa-subject" type="text" placeholder="e.g., ગુજરાતી / ગણિત">
+        </div>
+        <div class="mt-field">
+          <label for="pa-term">સત્ર / Term &amp; Year</label>
+          <input id="pa-term" type="text" value="પ્રથમ સત્ર 2026-27">
+        </div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <div style="font-weight:700;font-size:0.9rem;margin-bottom:6px;">અધ્યયન નિષ્પત્તિઓ ઉમેરો (Learning Outcomes / Indicators)</div>
+        <div class="mt-grid">
+          <div class="mt-field">
+            <label for="lo-code">કોડ / Short Code *</label>
+            <input id="lo-code" type="text" placeholder="e.g., LO-1">
+          </div>
+          <div class="mt-field" style="grid-column:span 2;">
+            <label for="lo-desc">નિષ્પત્તિ વર્ણન / Outcome Description *</label>
+            <input id="lo-desc" type="text" placeholder="e.g., ફકરો વાંચી સરળ પ્રશ્નોના જવાબ આપે છે.">
+          </div>
+          <div class="mt-field" style="justify-content:flex-end;">
+            <button id="btn-add-lo" class="mt-btn mt-btn-outline" style="margin-top:20px;" type="button">➕ નિષ્પત્તિ ઉમેરો</button>
+          </div>
+        </div>
+        <div id="lo-list" class="pa-lo-list"></div>
+      </div>
+      <div id="pa-error" class="mt-error-msg" role="alert"></div>
+    </div>
+
+    <div class="mt-card no-print">
+      <div class="mt-card-title">
+        <span>2. વિદ્યાર્થી મૂલ્યાંકન પત્રક (Click cell to toggle: ✓ સિદ્ધ → ~ પ્રયત્નશીલ → ✗ મદદ જરૂરી)</span>
+        <div class="mt-toolbar">
+          <input id="pa-stu-roll" type="text" placeholder="રોલ" style="width:75px;padding:7px;border:1px solid #cbd5e1;border-radius:8px;">
+          <input id="pa-stu-name" type="text" placeholder="વિદ્યાર્થીનું નામ (Fictional)" style="width:210px;padding:7px;border:1px solid #cbd5e1;border-radius:8px;">
+          <button id="btn-add-stu" class="mt-btn mt-btn-accent mt-btn-sm" type="button">➕ વિદ્યાર્થી</button>
+          <button id="btn-pa-xlsx" class="mt-btn mt-btn-outline mt-btn-sm" type="button">📊 Export XLSX</button>
+          <button id="btn-pa-csv" class="mt-btn mt-btn-outline mt-btn-sm" type="button">📄 Export CSV</button>
+          <button id="btn-pa-print" class="mt-btn mt-btn-primary mt-btn-sm" type="button">🖨️ Print A4 Landscape</button>
+        </div>
+      </div>
+
+      <div class="mt-table-wrap">
+        <table class="mt-table" id="pa-edit-table"></table>
+      </div>
+    </div>
+
+    <div class="a4-preview-wrapper">
+      <div id="pa-a4" class="a4-sheet landscape"></div>
+    </div>
+  </main>
+
+  <footer class="mt-footer no-print">
+    Maitri Tech – Teacher Helpdesk • Patrak-A Formative Assessment Assistant • 100% Local
+  </footer>
+
+  <script src="../../assets/js/maitri-xlsx.js"></script>
+  <script src="../../assets/js/maitri-utils.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

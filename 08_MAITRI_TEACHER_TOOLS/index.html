@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maitri Tech – Teacher Helpdesk | Free Gujarat Teacher Tools</title>
+  <link rel="stylesheet" href="assets/css/maitri-core.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body>
+  <header class="mt-header">
+    <div class="mt-header-inner">
+      <a class="mt-brand" href="index.html">
+        <img src="assets/images/maitri-logo.svg" alt="Maitri Tech">
+        <div>
+          <div class="mt-brand-title">મૈત્રી ટેક – ટીચર હેલ્પડેસ્ક (Maitri Tech)</div>
+          <div class="mt-brand-sub">Free, Offline-Ready Digital Tools for Gujarat Teachers &amp; Schools</div>
+        </div>
+      </a>
+      <div class="mt-header-actions">
+        <span class="mt-badge mt-badge-free">100% Free Forever</span>
+        <span class="mt-badge mt-badge-local">Zero Login • Local Privacy</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="mt-container">
+    <section class="dash-hero">
+      <h1>ગુજરાતના શિક્ષકો અને શાળાઓ માટે સરળ અને મફત ડિજિટલ સાધનો</h1>
+      <p>
+        Create question papers, clash-free timetables, exam marksheets, monthly attendance registers, leave reports, Patrak-A sheets, school letterheads, logos, and resized photos/signatures — directly in your browser without fees, subscriptions, or server uploads.
+      </p>
+      <div class="dash-search-bar">
+        <input id="dash-search" type="search" placeholder="સાધન શોધો... Search tools (e.g., timetable, marksheet, patrak, leave, logo, pdf)..." aria-label="Search tools">
+      </div>
+      <div class="dash-cats" role="tablist" aria-label="Tool categories">
+        <button class="dash-cat-btn active" data-cat="all" type="button">બધા સાધનો (All Tools)</button>
+        <button class="dash-cat-btn" data-cat="exam" type="button">પરીક્ષા (Examination)</button>
+        <button class="dash-cat-btn" data-cat="admin" type="button">શાળા વહીવટ (School Admin)</button>
+        <button class="dash-cat-btn" data-cat="gujarat" type="button">ગુજરાત વિશેષ (Gujarat Tools)</button>
+        <button class="dash-cat-btn" data-cat="docs" type="button">દસ્તાવેજ અને ફોટો (Documents)</button>
+      </div>
+    </section>
+
+    <div class="mt-banner mt-banner-privacy">
+      <span>🔒</span>
+      <div>
+        <strong>Privacy &amp; Offline Guarantee:</strong> All tools execute 100% locally in your browser using HTML5, JavaScript, and LocalStorage. Student names, marks, and attendance data never leave your device. Use <em>Print → Save as PDF</em> for crisp Gujarati Unicode A4 PDFs, or export directly to Excel (<code>.xlsx</code> / <code>.csv</code>).
+      </div>
+    </div>
+
+    <section id="tools-grid" class="dash-grid"></section>
+    <div id="dash-empty" class="mt-card" style="display:none;text-align:center;color:#475569;">
+      કોઈ સાધન મળ્યું નથી. કૃપા કરીને અન્ય શબ્દથી શોધો. (No matching tools found.)
+    </div>
+
+    <section class="mt-card" style="margin-top:24px;">
+      <div class="mt-card-title">
+        <span>સત્તાવાર શૈક્ષણિક પોર્ટલ્સ અને સંદર્ભ સ્ત્રોતો (Official Portals &amp; References)</span>
+        <span class="mt-badge mt-badge-lang">External Links</span>
+      </div>
+      <p style="font-size:0.88rem;color:#475569;margin-top:0;">
+        Always verify official government circulars, GRs, exam schedules, and recruitment notices directly on official portals:
+      </p>
+      <div class="dash-links-row">
+        <a class="mt-btn mt-btn-outline mt-btn-sm" href="https://www.gsebeservice.com/" target="_blank" rel="noopener noreferrer">🏛 GSEB Official (gsebeservice.com)</a>
+        <a class="mt-btn mt-btn-outline mt-btn-sm" href="https://www.sebexam.org/" target="_blank" rel="noopener noreferrer">📝 SEB Gujarat (TET/TAT/NMMS)</a>
+        <a class="mt-btn mt-btn-outline mt-btn-sm" href="https://vsb.dpegujarat.in/" target="_blank" rel="noopener noreferrer">👩‍🏫 Vidyasahayak Portal</a>
+        <a class="mt-btn mt-btn-outline mt-btn-sm" href="https://diksha.gov.in/" target="_blank" rel="noopener noreferrer">📚 DIKSHA Digital Textbooks</a>
+        <a class="mt-btn mt-btn-outline mt-btn-sm" href="https://sarvatragnanm.blogspot.com/" target="_blank" rel="noopener noreferrer">🌐 Sarvatragnanm Blog</a>
+        <a class="mt-btn mt-btn-outline mt-btn-sm" href="https://atuljadav.vercel.app/" target="_blank" rel="noopener noreferrer">🌐 Atul Jadav Portal</a>
+        <a class="mt-btn mt-btn-outline mt-btn-sm" href="https://dbzala.blogspot.com/" target="_blank" rel="noopener noreferrer">🌐 DBZala Education</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-footer">
+    <strong>Maitri Tech – Teacher Helpdesk</strong> • Independent Free Educational Initiative • Built with HTML5, CSS3 &amp; Vanilla JS
+  </footer>
+
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

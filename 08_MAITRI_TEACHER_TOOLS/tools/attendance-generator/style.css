@@ -1,0 +1,76 @@
+.att-summary-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.att-pill {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.att-grid th, .att-grid td {
+  padding: 3px 4px;
+  font-size: 0.78rem;
+  text-align: center;
+  min-width: 25px;
+}
+.att-cell-btn {
+  width: 24px;
+  height: 24px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.att-P { background: #d1fae5; color: #065f46; }
+.att-A { background: #fee2e2; color: #991b1b; }
+.att-L { background: #fef3c7; color: #92400e; }
+.att-H { background: #e2e8f0; color: #475569; }
+
+.att-print-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 7.5pt;
+  margin-top: 6px;
+}
+.att-print-table th, .att-print-table td {
+  border: 1px solid #1e293b;
+  padding: 2px 3px;
+  text-align: center;
+}
+.att-print-table th { background: #e2e8f0; }
+
+.lv-doc {
+  font-size: 11.5pt;
+  line-height: 1.75;
+}
+.lv-doc-title {
+  text-align: center;
+  font-size: 14pt;
+  font-weight: 700;
+  border-bottom: 2px solid #0f3d5e;
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+}
+.lv-sign-box {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 44px;
+  font-weight: 600;
+}
+.lv-joining-box {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 2px dashed #475569;
+}
+@media print {
+  .att-print-table th, .att-H {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

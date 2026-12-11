@@ -1,0 +1,49 @@
+.pa-lo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+.pa-lo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+}
+.pa-cell-btn {
+  min-width: 38px;
+  padding: 4px 6px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pa-ACH { background: #d1fae5; color: #065f46; }
+.pa-DEV { background: #fef3c7; color: #92400e; }
+.pa-SUP { background: #fee2e2; color: #991b1b; }
+
+.pa-print-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.5pt;
+  margin-top: 8px;
+}
+.pa-print-table th, .pa-print-table td {
+  border: 1px solid #1e293b;
+  padding: 4px 6px;
+  text-align: center;
+}
+.pa-print-table th {
+  background: #e2e8f0;
+}
+@media print {
+  .pa-print-table th {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

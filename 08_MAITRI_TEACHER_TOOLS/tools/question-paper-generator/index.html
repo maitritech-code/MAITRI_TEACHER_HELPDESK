@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Question Paper &amp; Blueprint Generator | Maitri Tech Teacher Helpdesk</title>
+  <link rel="stylesheet" href="../../assets/css/maitri-core.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="mt-header">
+    <div class="mt-header-inner">
+      <a class="mt-brand" href="../../index.html">
+        <img src="../../assets/images/maitri-logo.svg" alt="Maitri Tech">
+        <div>
+          <div class="mt-brand-title">પ્રશ્નપત્ર અને બ્લુપ્રિન્ટ જનરેટર</div>
+          <div class="mt-brand-sub">Question Paper &amp; Exam Blueprint Generator • Maitri Tech</div>
+        </div>
+      </a>
+      <div class="mt-header-actions">
+        <a class="mt-btn mt-btn-light mt-btn-sm" href="../../index.html">🏠 Dashboard</a>
+        <button id="btn-sample" class="mt-btn mt-btn-light mt-btn-sm" type="button">✨ Load Sample</button>
+        <button id="btn-reset" class="mt-btn mt-btn-light mt-btn-sm" type="button">🗑 Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mt-container">
+    <div class="mt-banner mt-banner-privacy no-print">
+      <span>🔒</span>
+      <div><strong>100% Free &amp; Local Browser Processing:</strong> Your question paper is saved only in your browser's LocalStorage. Nothing is uploaded to any server. Always verify marks weightage against your school/GSEB guidelines.</div>
+    </div>
+
+    <div class="mt-card no-print">
+      <div class="mt-card-title">
+        <span>1. પરીક્ષાની વિગતો (Exam Header &amp; Configuration)</span>
+        <span class="mt-badge mt-badge-free">Free • Offline</span>
+      </div>
+      <div class="mt-grid">
+        <div class="mt-field">
+          <label for="school-name">શાળાનું નામ / School Name *</label>
+          <input id="school-name" type="text" placeholder="e.g., શ્રી આદર્શ પ્રાથમિક શાળા (Demo)">
+        </div>
+        <div class="mt-field">
+          <label for="exam-title">પરીક્ષાનું નામ / Exam Title *</label>
+          <input id="exam-title" type="text" placeholder="e.g., પ્રથમ સત્રાંત પરીક્ષા – ૨૦૨૬">
+        </div>
+        <div class="mt-field">
+          <label for="std">ધોરણ / Standard *</label>
+          <input id="std" type="text" placeholder="e.g., ધોરણ ૭ (Std 7)">
+        </div>
+        <div class="mt-field">
+          <label for="subject">વિષય / Subject *</label>
+          <input id="subject" type="text" placeholder="e.g., વિજ્ઞાન (Science)">
+        </div>
+        <div class="mt-field">
+          <label for="exam-date">તારીખ / Date</label>
+          <input id="exam-date" type="date">
+        </div>
+        <div class="mt-field">
+          <label for="duration">સમય / Duration</label>
+          <input id="duration" type="text" placeholder="e.g., ૨ કલાક (2 Hours)">
+        </div>
+        <div class="mt-field">
+          <label for="target-marks">કુલ ગુણ / Target Total Marks *</label>
+          <input id="target-marks" type="number" min="1" max="500" value="50">
+        </div>
+        <div class="mt-field">
+          <label for="general-instructions">સામાન્ય સૂચનાઓ / Instructions</label>
+          <input id="general-instructions" type="text" placeholder="બધા પ્રશ્નો ફરજિયાત છે.">
+        </div>
+      </div>
+      <div id="qp-error" class="mt-error-msg" role="alert"></div>
+    </div>
+
+    <div class="mt-card no-print">
+      <div class="mt-card-title">
+        <span>2. પ્રશ્નો ઉમેરો (Question Builder)</span>
+        <div id="marks-status-pill" class="qp-status-pill">Calculated: 0 / 50 Marks</div>
+      </div>
+      <div class="mt-grid">
+        <div class="mt-field">
+          <label for="q-section">વિભાગ / Section</label>
+          <select id="q-section">
+            <option value="વિભાગ - અ (Section A)">વિભાગ - અ (Section A)</option>
+            <option value="વિભાગ - બ (Section B)">વિભાગ - બ (Section B)</option>
+            <option value="વિભાગ - ક (Section C)">વિભાગ - ક (Section C)</option>
+            <option value="વિભાગ - ડ (Section D)">વિભાગ - ડ (Section D)</option>
+          </select>
+        </div>
+        <div class="mt-field">
+          <label for="q-type">પ્રશ્ન પ્રકાર / Question Type</label>
+          <select id="q-type">
+            <option value="MCQ">બહુવિકલ્પ (MCQ)</option>
+            <option value="FillBlank">ખાલી જગ્યા (Fill in Blank)</option>
+            <option value="TrueFalse">ખરા-ખોટા (True/False)</option>
+            <option value="Short">ટૂંકો પ્રશ્ન (Short Answer)</option>
+            <option value="Long">લાંબો પ્રશ્ન (Long Answer)</option>
+          </select>
+        </div>
+        <div class="mt-field">
+          <label for="q-skill">હેતુ / Cognitive Objective</label>
+          <select id="q-skill">
+            <option value="Knowledge">જ્ઞાન (Knowledge)</option>
+            <option value="Understanding">સમજ (Understanding)</option>
+            <option value="Application">ઉપયોજન (Application)</option>
+            <option value="Skill">કૌશલ્ય (Skill)</option>
+          </select>
+        </div>
+        <div class="mt-field">
+          <label for="q-marks">ગુણ / Marks *</label>
+          <input id="q-marks" type="number" min="1" max="50" value="1">
+        </div>
+      </div>
+      <div class="mt-grid-2" style="margin-top:10px;">
+        <div class="mt-field">
+          <label for="q-text">પ્રશ્ન / Question Text *</label>
+          <textarea id="q-text" rows="2" placeholder="અહીં પ્રશ્ન લખો..."></textarea>
+        </div>
+        <div class="mt-field">
+          <label for="q-options">વિકલ્પો (MCQ માટે અલ્પવિરામ અથવા | થી છૂટા પાડો) / Options (optional)</label>
+          <textarea id="q-options" rows="2" placeholder="(A) વિકલ્પ ૧ | (B) વિકલ્પ ૨ | (C) વિકલ્પ ૩ | (D) વિકલ્પ ૪"></textarea>
+        </div>
+      </div>
+      <div class="mt-grid-2" style="margin-top:10px;">
+        <div class="mt-field">
+          <label for="q-answer">જવાબ / Answer Key (for Answer Sheet)</label>
+          <input id="q-answer" type="text" placeholder="સાચો જવાબ અથવા મુખ્ય મુદ્દા">
+        </div>
+        <div class="mt-field" style="justify-content:flex-end;">
+          <div class="mt-toolbar" style="margin-top:20px;">
+            <button id="btn-add-q" class="mt-btn mt-btn-accent" type="button">➕ પ્રશ્ન ઉમેરો (Add Question)</button>
+            <button id="btn-export-xlsx" class="mt-btn mt-btn-outline" type="button">📊 Blueprint XLSX</button>
+            <button id="btn-export-json" class="mt-btn mt-btn-outline" type="button">💾 Backup JSON</button>
+            <label class="mt-btn mt-btn-outline" style="cursor:pointer;">
+              📂 Restore JSON <input id="file-import-json" type="file" accept=".json" style="display:none;">
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div id="q-list-wrap" class="mt-table-wrap" style="margin-top:14px;">
+        <table class="mt-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>વિભાગ</th>
+              <th>પ્રકાર</th>
+              <th>હેતુ</th>
+              <th>પ્રશ્ન</th>
+              <th>ગુણ</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="q-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="mt-card no-print">
+      <div class="mt-card-title">
+        <span>3. પ્રિન્ટ પૂર્વદર્શન (Live A4 Preview &amp; Export)</span>
+        <div class="mt-toolbar">
+          <button class="mt-btn mt-btn-primary mt-btn-sm view-mode-btn active" data-view="paper" type="button">📄 Question Paper</button>
+          <button class="mt-btn mt-btn-outline mt-btn-sm view-mode-btn" data-view="answer" type="button">✅ Answer Key</button>
+          <button class="mt-btn mt-btn-outline mt-btn-sm view-mode-btn" data-view="blueprint" type="button">📐 Exam Blueprint</button>
+          <button id="btn-print" class="mt-btn mt-btn-accent mt-btn-sm" type="button">🖨️ Print / Save PDF</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="a4-preview-wrapper">
+      <div id="a4-output" class="a4-sheet"></div>
+    </div>
+  </main>
+
+  <footer class="mt-footer no-print">
+    Maitri Tech – Teacher Helpdesk • Free &amp; Open Educational Utility • 100% Local Browser Execution
+  </footer>
+
+  <script src="../../assets/js/maitri-xlsx.js"></script>
+  <script src="../../assets/js/maitri-utils.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

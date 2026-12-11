@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Timetable &amp; Workload Generator | Maitri Tech Teacher Helpdesk</title>
+  <link rel="stylesheet" href="../../assets/css/maitri-core.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="mt-header">
+    <div class="mt-header-inner">
+      <a class="mt-brand" href="../../index.html">
+        <img src="../../assets/images/maitri-logo.svg" alt="Maitri Tech">
+        <div>
+          <div class="mt-brand-title">સ્માર્ટ ટાઇમટેબલ અને વર્કલોડ મેકર</div>
+          <div class="mt-brand-sub">Smart Timetable &amp; Teacher Workload Generator • Maitri Tech</div>
+        </div>
+      </a>
+      <div class="mt-header-actions">
+        <a class="mt-btn mt-btn-light mt-btn-sm" href="../../index.html">🏠 Dashboard</a>
+        <button id="btn-sample" class="mt-btn mt-btn-light mt-btn-sm" type="button">✨ Load Sample</button>
+        <button id="btn-reset" class="mt-btn mt-btn-light mt-btn-sm" type="button">🗑 Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mt-container">
+    <div class="mt-banner mt-banner-privacy no-print">
+      <span>🔒</span>
+      <div><strong>100% Free &amp; Offline Clash-Free Scheduler:</strong> Generates class-wise &amp; teacher-wise timetables locally in your browser with automatic teacher conflict checking.</div>
+    </div>
+
+    <div class="mt-card no-print">
+      <div class="mt-card-title">
+        <span>Step 1: શાળા અને તાસ સેટિંગ્સ (School &amp; Period Settings)</span>
+        <span class="mt-badge mt-badge-free">5-Step Guided</span>
+      </div>
+      <div class="mt-grid">
+        <div class="mt-field">
+          <label for="tt-school">શાળાનું નામ / School Name *</label>
+          <input id="tt-school" type="text" placeholder="e.g., શ્રી નમૂના પ્રાથમિક શાળા (Demo)">
+        </div>
+        <div class="mt-field">
+          <label for="tt-year">શૈક્ષણિક વર્ષ / Academic Year</label>
+          <input id="tt-year" type="text" value="2026-27">
+        </div>
+        <div class="mt-field">
+          <label for="tt-days">અઠવાડિયાના દિવસો / Working Days</label>
+          <select id="tt-days">
+            <option value="6">૬ દિવસ (સોમ થી શનિ / Mon-Sat)</option>
+            <option value="5">૫ દિવસ (સોમ થી શુક્ર / Mon-Fri)</option>
+          </select>
+        </div>
+        <div class="mt-field">
+          <label for="tt-periods">દરરોજ તાસ / Periods per Day</label>
+          <select id="tt-periods">
+            <option value="6">6 તાસ (36/wk)</option>
+            <option value="7">7 તાસ (42/wk)</option>
+            <option value="8" selected>8 તાસ (45-48/wk)</option>
+          </select>
+        </div>
+        <div class="mt-field">
+          <label for="tt-sat-periods">શનિવાર તાસ / Saturday Periods</label>
+          <select id="tt-sat-periods">
+            <option value="4">4 તાસ (Half Day)</option>
+            <option value="5" selected>5 તાસ (Standard 45-period)</option>
+            <option value="8">8 તાસ (Full Day)</option>
+          </select>
+        </div>
+        <div class="mt-field">
+          <label for="tt-recess">રિસેસ તાસ પછી / Recess After Period</label>
+          <select id="tt-recess">
+            <option value="3">તાસ 3 પછી</option>
+            <option value="4" selected>તાસ 4 પછી</option>
+            <option value="0">રિસેસ લાઇન નહીં</option>
+          </select>
+        </div>
+      </div>
+      <div class="mt-field" style="margin-top:10px;">
+        <label for="tt-classes">ધોરણ / વર્ગો (અલ્પવિરામથી છૂટા પાડો) / Classes (comma separated) *</label>
+        <input id="tt-classes" type="text" placeholder="ધોરણ ૬, ધોરણ ૭, ધોરણ ૮">
+      </div>
+      <div id="tt-error" class="mt-error-msg" role="alert"></div>
+    </div>
+
+    <div class="mt-card no-print">
+      <div class="mt-card-title">
+        <span>Step 2: શિક્ષક અને વિષય ફાળવણી (Teacher &amp; Subject Allocations)</span>
+        <div id="tt-clash-badge" class="tt-badge-ok">✓ 0 Clashes</div>
+      </div>
+      <div class="mt-grid">
+        <div class="mt-field">
+          <label for="al-class">ધોરણ / Class *</label>
+          <select id="al-class"></select>
+        </div>
+        <div class="mt-field">
+          <label for="al-subject">વિષય / Subject *</label>
+          <input id="al-subject" type="text" placeholder="e.g., ગણિત (Maths)">
+        </div>
+        <div class="mt-field">
+          <label for="al-teacher">શિક્ષકનું નામ / Teacher Name *</label>
+          <input id="al-teacher" type="text" placeholder="e.g., શ્રી રાજેશભાઈ (Demo)">
+        </div>
+        <div class="mt-field">
+          <label for="al-quota">અઠવાડિયાના તાસ / Periods/Week *</label>
+          <input id="al-quota" type="number" min="1" max="48" value="6">
+        </div>
+      </div>
+      <div class="mt-toolbar" style="margin-top:12px;">
+        <button id="btn-add-alloc" class="mt-btn mt-btn-outline" type="button">➕ ફાળવણી ઉમેરો (Add Allocation)</button>
+        <button id="btn-generate" class="mt-btn mt-btn-accent" type="button">⚡ ઓટો ટાઇમટેબલ બનાવો (Auto-Generate Clash-Free)</button>
+        <button id="btn-export-xlsx" class="mt-btn mt-btn-outline" type="button">📊 Export XLSX</button>
+        <button id="btn-export-csv" class="mt-btn mt-btn-outline" type="button">📄 Export CSV</button>
+        <button id="btn-print" class="mt-btn mt-btn-primary" type="button">🖨️ Print / Save PDF</button>
+      </div>
+
+      <div class="mt-table-wrap" style="margin-top:12px;">
+        <table class="mt-table">
+          <thead>
+            <tr>
+              <th>ધોરણ</th>
+              <th>વિષય</th>
+              <th>શિક્ષક</th>
+              <th>તાસ / અઠવાડિયું</th>
+              <th>Remove</th>
+            </tr>
+          </thead>
+          <tbody id="alloc-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="mt-card no-print">
+      <div class="mt-card-title">
+        <span>Step 3: ટાઇમટેબલ જુઓ અને સંપાદિત કરો (View &amp; Fine-tune)</span>
+        <div class="mt-toolbar">
+          <button class="mt-btn mt-btn-primary mt-btn-sm tt-view-btn active" data-view="class" type="button">🏫 Class-wise</button>
+          <button class="mt-btn mt-btn-outline mt-btn-sm tt-view-btn" data-view="teacher" type="button">👨‍🏫 Teacher-wise</button>
+          <button class="mt-btn mt-btn-outline mt-btn-sm tt-view-btn" data-view="workload" type="button">📊 Teacher Workload</button>
+          <select id="tt-filter-select" style="padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;font-family:inherit;"></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="a4-preview-wrapper">
+      <div id="tt-a4" class="a4-sheet landscape"></div>
+    </div>
+  </main>
+
+  <footer class="mt-footer no-print">
+    Maitri Tech – Teacher Helpdesk • Smart Timetable Maker • 100% Free &amp; Local
+  </footer>
+
+  <script src="../../assets/js/maitri-xlsx.js"></script>
+  <script src="../../assets/js/maitri-utils.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
