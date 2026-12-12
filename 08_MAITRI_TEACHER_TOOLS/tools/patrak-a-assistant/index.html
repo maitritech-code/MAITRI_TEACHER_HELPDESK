@@ -62,7 +62,7 @@
             <label for="lo-code">કોડ / Short Code *</label>
             <input id="lo-code" type="text" placeholder="e.g., LO-1">
           </div>
-          <div class="mt-field" style="grid-column:span 2;">
+          <div class="mt-field pa-span-2">
             <label for="lo-desc">નિષ્પત્તિ વર્ણન / Outcome Description *</label>
             <input id="lo-desc" type="text" placeholder="e.g., ફકરો વાંચી સરળ પ્રશ્નોના જવાબ આપે છે.">
           </div>
@@ -79,14 +79,16 @@
       <div class="mt-card-title">
         <span>2. વિદ્યાર્થી મૂલ્યાંકન પત્રક (Click cell to toggle: ✓ સિદ્ધ → ~ પ્રયત્નશીલ → ✗ મદદ જરૂરી)</span>
         <div class="mt-toolbar">
-          <input id="pa-stu-roll" type="text" placeholder="રોલ" style="width:75px;padding:7px;border:1px solid #cbd5e1;border-radius:8px;">
-          <input id="pa-stu-name" type="text" placeholder="વિદ્યાર્થીનું નામ (Fictional)" style="width:210px;padding:7px;border:1px solid #cbd5e1;border-radius:8px;">
+          <input id="pa-stu-roll" type="text" placeholder="રોલ" style="width:75px;max-width:100%;padding:7px;border:1px solid #cbd5e1;border-radius:8px;">
+          <input id="pa-stu-name" type="text" placeholder="વિદ્યાર્થીનું નામ (Fictional)" style="width:210px;max-width:100%;padding:7px;border:1px solid #cbd5e1;border-radius:8px;">
           <button id="btn-add-stu" class="mt-btn mt-btn-accent mt-btn-sm" type="button">➕ વિદ્યાર્થી</button>
           <button id="btn-pa-xlsx" class="mt-btn mt-btn-outline mt-btn-sm" type="button">📊 Export XLSX</button>
           <button id="btn-pa-csv" class="mt-btn mt-btn-outline mt-btn-sm" type="button">📄 Export CSV</button>
           <button id="btn-pa-print" class="mt-btn mt-btn-primary mt-btn-sm" type="button">🖨️ Print A4 Landscape</button>
         </div>
       </div>
+
+      <div id="pa-summary-bar" class="mt-toolbar" style="margin-bottom:10px;font-size:0.86rem;" aria-live="polite"></div>
 
       <div class="mt-table-wrap">
         <table class="mt-table" id="pa-edit-table"></table>

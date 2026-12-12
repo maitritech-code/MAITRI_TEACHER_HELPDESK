@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>શિક્ષણ સમાચાર અને પરિપત્રો | Education News &amp; Circulars – Maitri Tech</title>
+  <link rel="stylesheet" href="../assets/css/services.css">
+</head>
+<body>
+  <div id="sv-header-mount"></div>
+
+  <main class="sv-container">
+    <section class="sv-card">
+      <div class="sv-card-head">
+        <h1 class="sv-card-title" style="font-size:1.3rem;">📰 ગુજરાત શિક્ષણ સમાચાર અને પરિપત્રો (News &amp; Circulars)</h1>
+        <a class="sv-btn sv-btn-outline sv-btn-sm" href="../portals/index.html">🌐 Official Portals</a>
+      </div>
+      <div class="sv-banner sv-banner-warn">
+        <span>⚠️</span>
+        <div>
+          <strong>Curated Verified Feed (Not Live Scraping):</strong> Static architecture avoids bypassing government site controls. Every entry below links directly to an official source URL verified HTTP 200 on <strong>2026-12-12</strong>. Always verify final dates &amp; rules on the official portal.
+        </div>
+      </div>
+
+      <div class="sv-form-grid">
+        <div class="sv-field">
+          <label for="nc-search">🔍 શોધો (Search title / source)</label>
+          <input id="nc-search" type="search" placeholder="e.g., વિદ્યાસહાયક, TET, GSEB, Manual...">
+        </div>
+        <div class="sv-field">
+          <label for="nc-cat">📁 કેટેગરી (Category)</label>
+          <select id="nc-cat">
+            <option value="all">All Categories</option>
+          </select>
+        </div>
+        <div class="sv-field">
+          <label for="nc-src">🏛 સ્રોત (Official Source)</label>
+          <select id="nc-src">
+            <option value="all">All Official Sources</option>
+          </select>
+        </div>
+        <div class="sv-field">
+          <label for="nc-year">📅 વર્ષ / તારીખ (Year / Date)</label>
+          <select id="nc-year">
+            <option value="all">All Dates</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="sv-toolbar" style="margin-top:12px;justify-content:space-between;">
+        <span id="nc-count" class="sv-badge sv-badge-primary">Loading circulars...</span>
+        <button id="nc-reset" class="sv-btn sv-btn-outline sv-btn-sm" type="button">↺ Reset Filters</button>
+      </div>
+    </section>
+
+    <section id="nc-list" aria-live="polite"></section>
+  </main>
+
+  <footer class="sv-footer">
+    Maitri Tech – Teacher Helpdesk • Curated Links to Official Gujarat Education Sources • Checked 2026-12-12
+  </footer>
+
+  <script src="../assets/js/services-utils.js"></script>
+  <script src="../data/news-circulars.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const { esc, renderHeader } = window.MaitriServices;
+      renderHeader("શિક્ષણ સમાચાર અને પરિપત્રો", "Education News & Circulars", "../");
+
+      const items = Array.isArray(window.MAITRI_NEWS_CIRCULARS) ? window.MAITRI_NEWS_CIRCULARS : [];
+      const searchEl = document.getElementById("nc-search");
+      const catEl = document.getElementById("nc-cat");
+      const srcEl = document.getElementById("nc-src");
+      const yearEl = document.getElementById("nc-year");
+      const countEl = document.getElementById("nc-count");
+      const listEl = document.getElementById("nc-list");
+
+      function populateSelect(sel, values) {
+        values.forEach(v => {
+          const opt = document.createElement("option");
+          opt.value = v;
+          opt.textContent = v;
+          sel.appendChild(opt);
+        });
+      }
+
+      populateSelect(catEl, [...new Set(items.map(i => i.category).filter(Boolean))].sort());
+      populateSelect(srcEl, [...new Set(items.map(i => i.sourceName).filter(Boolean))].sort());
+      populateSelect(yearEl, [...new Set(items.map(i => i.date).filter(Boolean))].sort().reverse());
+
+      function render() {
+        const q = (searchEl.value || "").trim().toLowerCase();
+        const cat = catEl.value;
+        const src = srcEl.value;
+        const yr = yearEl.value;
+
+        const filtered = items.filter(it => {
+          if (cat !== "all" && it.category !== cat) return false;
+          if (src !== "all" && it.sourceName !== src) return false;
+          if (yr !== "all" && it.date !== yr) return false;
+          if (q) {
+            const hay = `${it.title} ${it.description} ${it.sourceName} ${it.category} ${it.date}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        countEl.textContent = `Showing ${filtered.length} of ${items.length} verified notices`;
+
+        if (!filtered.length) {
+          listEl.innerHTML = `<div class="sv-card"><p style="margin:0;color:var(--sv-muted);">કોઈ પરિપત્ર મળ્યા નથી. કૃપા કરીને ફિલ્ટર બદલીને ફરી પ્રયાસ કરો. (No matching circulars found.)</p></div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(it => `
+          <article class="sv-card" style="margin-bottom:12px;">
+            <div class="sv-card-head" style="margin-bottom:8px;">
+              <div class="sv-toolbar">
+                <span class="sv-badge sv-badge-primary">${esc(it.category)}</span>
+                <span class="sv-badge sv-badge-gold">Date/Ref: ${esc(it.date)}</span>
+                <span class="sv-badge sv-badge-ok">Checked: ${esc(it.checkedDate)}</span>
+              </div>
+              <span style="font-size:0.8rem;color:var(--sv-muted);font-weight:600;">${esc(it.sourceName)}</span>
+            </div>
+            <h2 style="margin:0 0 6px;font-size:1.05rem;color:var(--sv-ink);">${esc(it.title)}</h2>
+            <p style="margin:0 0 12px;font-size:0.88rem;color:var(--sv-muted);">${esc(it.description)}</p>
+            <div class="sv-toolbar">
+              <a class="sv-btn sv-btn-primary sv-btn-sm" href="${esc(it.documentUrl)}" target="_blank" rel="noopener noreferrer">
+                ${it.hasPdf ? "📄 View / Download PDF" : "🔗 Open Official Document"} ↗
+              </a>
+              <a class="sv-btn sv-btn-outline sv-btn-sm" href="${esc(it.sourcePortalUrl)}" target="_blank" rel="noopener noreferrer">
+                🏛 Source Portal ↗
+              </a>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      [searchEl, catEl, srcEl, yearEl].forEach(el => {
+        el.addEventListener("input", render);
+        el.addEventListener("change", render);
+      });
+
+      document.getElementById("nc-reset").addEventListener("click", () => {
+        searchEl.value = "";
+        catEl.value = "all";
+        srcEl.value = "all";
+        yearEl.value = "all";
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

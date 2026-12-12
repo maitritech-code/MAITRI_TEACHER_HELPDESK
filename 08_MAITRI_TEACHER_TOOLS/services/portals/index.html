@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>સત્તાવાર શિક્ષણ પોર્ટલ ડિરેક્ટરી | Official Gujarat Portals – Maitri Tech</title>
+  <link rel="stylesheet" href="../assets/css/services.css">
+</head>
+<body>
+  <div id="sv-header-mount"></div>
+
+  <main class="sv-container">
+    <section class="sv-card">
+      <div class="sv-card-head">
+        <h1 class="sv-card-title" style="font-size:1.3rem;">🌐 સત્તાવાર શિક્ષણ પોર્ટલ ડિરેક્ટરી (Official Portal Directory)</h1>
+        <span class="sv-badge sv-badge-primary">Checked Live: 2026-12-12</span>
+      </div>
+
+      <div class="sv-banner sv-banner-info">
+        <span>ℹ️</span>
+        <div>
+          <strong>Independent Directory Notice:</strong> Maitri Tech is an independent helpdesk and does <strong>not</strong> host, duplicate, or integrate privately with government databases. Official attendance, admissions, recruitment, and service grievances must be submitted directly on these official portals.
+        </div>
+      </div>
+
+      <div class="sv-field" style="max-width:460px;">
+        <label for="pt-search">🔍 પોર્ટલ શોધો (Filter portals by name or use)</label>
+        <input id="pt-search" type="search" placeholder="e.g., DPE, attendance, RTE, GSEB, DIKSHA...">
+      </div>
+    </section>
+
+    <section id="pt-grid" class="sv-grid" aria-live="polite"></section>
+  </main>
+
+  <footer class="sv-footer">
+    Maitri Tech – Teacher Helpdesk • Verified Official Educational Portal Links • All Links Checked 2026-12-12
+  </footer>
+
+  <script src="../assets/js/services-utils.js"></script>
+  <script src="../data/portals-directory.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const { esc, renderHeader } = window.MaitriServices;
+      renderHeader("સત્તાવાર શિક્ષણ પોર્ટલ ડિરેક્ટરી", "Official Education Portals Directory", "../");
+
+      const portals = Array.isArray(window.MAITRI_OFFICIAL_PORTALS) ? window.MAITRI_OFFICIAL_PORTALS : [];
+      const searchEl = document.getElementById("pt-search");
+      const gridEl = document.getElementById("pt-grid");
+
+      function badgeForStatus(st) {
+        const s = String(st || "");
+        if (s.includes("503") || s.toLowerCase().includes("maintenance")) {
+          return `<span class="sv-badge sv-badge-gold">${esc(s)}</span>`;
+        }
+        return `<span class="sv-badge sv-badge-ok">${esc(s)}</span>`;
+      }
+
+      function render() {
+        const q = (searchEl.value || "").trim().toLowerCase();
+        const filtered = portals.filter(p => {
+          if (!q) return true;
+          return `${p.name} ${p.nameGu} ${p.purpose} ${p.teacherUse} ${p.url}`.toLowerCase().includes(q);
+        });
+
+        gridEl.innerHTML = filtered.map(p => `
+          <article class="sv-card" style="display:flex;flex-direction:column;justify-content:space-between;margin-bottom:0;">
+            <div>
+              <div class="sv-toolbar" style="margin-bottom:8px;">
+                ${badgeForStatus(p.verifiedStatus)}
+                <span class="sv-badge sv-badge-muted">Checked: ${esc(p.checkedDate)}</span>
+              </div>
+              <h2 style="margin:0 0 4px;font-size:1.05rem;color:var(--sv-primary);">${esc(p.nameGu)}</h2>
+              <div style="font-size:0.82rem;font-weight:700;color:var(--sv-ink);margin-bottom:8px;">${esc(p.name)}</div>
+              <p style="margin:0 0 8px;font-size:0.85rem;color:var(--sv-muted);"><strong>Purpose:</strong> ${esc(p.purpose)}</p>
+              <p style="margin:0 0 12px;font-size:0.85rem;color:var(--sv-muted);"><strong>Teacher/School Use:</strong> ${esc(p.teacherUse)}</p>
+            </div>
+            <div>
+              <div style="font-size:0.76rem;color:var(--sv-muted);word-break:break-all;margin-bottom:8px;">${esc(p.url)}</div>
+              <a class="sv-btn sv-btn-primary sv-btn-sm" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Open Official Portal ↗</a>
+            </div>
+          </article>
+        `).join("") || `<div class="sv-card"><p style="margin:0;color:var(--sv-muted);">કોઈ પોર્ટલ મળ્યું નથી.</p></div>`;
+      }
+
+      searchEl.addEventListener("input", render);
+      render();
+    })();
+  </script>
+</body>
+</html>

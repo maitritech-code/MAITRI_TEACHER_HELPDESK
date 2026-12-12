@@ -29,6 +29,14 @@ A free, offline-capable, browser-based suite of digital utilities for **Gujarat 
    - Customizable Learning Outcomes (*Adhyayan Nishpatti*) matrix with mastery counts, percentage summaries, `.xlsx`/`.csv` export, and A4 Landscape print.
 7. **School Administration & Document Utilities (`tools/document-utilities/`)**
    - School Letterhead & Notice Maker, SVG/PNG School Logo Creator, Client-side Photo & Signature Resizer, Printable School Certificate Maker, and Gujarati Numeral/Text Helper.
+8. **Teacher Resources & Services (`services/`)**
+   - **News & Circulars (`services/news-circulars/`)**: Curated catalog of 47 verified HTTP-200 official Gujarat circulars/notices with search and filters.
+   - **MCQ Quiz & Teacher Practice (`services/mcq-quiz/`)**: Multilingual (`GU`/`HI`/`EN`) practice quiz bank with timer, immediate explanations, Retry Incorrect mode, and local score history.
+   - **Digital Study Material / PDF Library (`services/pdf-library/`)**: 77 curated resource links filtered by standard, subject, medium, type, year, and availability.
+   - **MDM Calculation Assistant (`services/mdm-assistant/`)**: Daily mid-day meal served counter, monthly average & totals summary, CSV export, and printable register.
+   - **Parent & Admission Forms (`services/parent-forms/`)**: 8 Gujarati & English editable printable A4 form templates (client-side only).
+   - **School Letterhead Maker (`services/letterhead-maker/`)**: Custom A4 school letterhead with in-memory session-only logo upload.
+   - **Official Portal Directory (`services/portals/`)**: Direct verified links to DPE, VSB, Online Attendance, RTE Gujarat, Seva Samadhan, GSEB, SEB, and DIKSHA.
 
 ---
 
@@ -61,6 +69,7 @@ MAITRI_TEACHER_HELPDESK/
 │   │   ├── patrak-a-assistant/
 │   │   └── document-utilities/
 │   ├── connect/                      # Phase 4: Teacher Connect frontend foundation (DEMO preview)
+│   ├── services/                     # Phase 5: Teacher Resources, Circulars, MCQ, Library, MDM, Forms, Portals
 │   └── documentation/                # Tool features, testing & limitations docs
 └── 11_PROJECT_REPORTS/               # GitHub release readiness report
 ```

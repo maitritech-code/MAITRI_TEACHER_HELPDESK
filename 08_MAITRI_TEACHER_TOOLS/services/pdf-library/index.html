@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ડિજિટલ સ્ટડી મટીરીયલ / PDF લાયબ્રેરી | Study Material Library – Maitri Tech</title>
+  <link rel="stylesheet" href="../assets/css/services.css">
+</head>
+<body>
+  <div id="sv-header-mount"></div>
+
+  <main class="sv-container">
+    <section class="sv-card">
+      <div class="sv-card-head">
+        <h1 class="sv-card-title" style="font-size:1.3rem;">📖 ડિજિટલ સ્ટડી મટીરીયલ અને PDF લાયબ્રેરી</h1>
+        <span class="sv-badge sv-badge-primary">Mobile-Friendly Catalog • Direct Source Links</span>
+      </div>
+
+      <div class="sv-banner sv-banner-info">
+        <span>ℹ️</span>
+        <div>
+          <strong>Copyright &amp; Attribution Notice:</strong> Maitri Tech does not rehost third-party copyrighted files. Every entry links directly to the original publisher/source (GSEB, SEB, DPE, DIKSHA, or original teacher blog archives). Link status is clearly labeled.
+        </div>
+      </div>
+
+      <div class="sv-form-grid">
+        <div class="sv-field">
+          <label for="lib-q">🔍 શીર્ષક / વિષય શોધો (Search)</label>
+          <input id="lib-q" type="search" placeholder="e.g., Blueprint, Std 10, TET, DIKSHA...">
+        </div>
+        <div class="sv-field">
+          <label for="lib-std">🏫 ધોરણ (Standard)</label>
+          <select id="lib-std"><option value="all">All Standards</option></select>
+        </div>
+        <div class="sv-field">
+          <label for="lib-subj">📘 વિષય (Subject)</label>
+          <select id="lib-subj"><option value="all">All Subjects</option></select>
+        </div>
+        <div class="sv-field">
+          <label for="lib-med">🗣️ માધ્યમ (Medium)</label>
+          <select id="lib-med"><option value="all">All Mediums</option></select>
+        </div>
+        <div class="sv-field">
+          <label for="lib-type">📄 પ્રકાર (Resource Type)</label>
+          <select id="lib-type"><option value="all">All Types</option></select>
+        </div>
+        <div class="sv-field">
+          <label for="lib-year">📅 વર્ષ (Year)</label>
+          <select id="lib-year"><option value="all">All Years</option></select>
+        </div>
+      </div>
+
+      <div class="sv-toolbar" style="margin-top:12px;justify-content:space-between;">
+        <div class="sv-toolbar">
+          <span id="lib-count" class="sv-badge sv-badge-primary">Loading library...</span>
+          <label style="display:flex;align-items:center;gap:6px;font-size:0.84rem;font-weight:600;">
+            <input id="lib-hide-unavail" type="checkbox"> માત્ર ઉપલબ્ધ લિંક્સ બતાવો (Hide unavailable items)
+          </label>
+        </div>
+        <button id="lib-reset" class="sv-btn sv-btn-outline sv-btn-sm" type="button">↺ Reset Filters</button>
+      </div>
+    </section>
+
+    <section id="lib-grid" class="sv-grid" aria-live="polite"></section>
+  </main>
+
+  <footer class="sv-footer">
+    Maitri Tech – Teacher Helpdesk • Curated Educational Resource Index • Respecting Original Authors &amp; Copyright
+  </footer>
+
+  <script src="../assets/js/services-utils.js"></script>
+  <script src="../data/pdf-library.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const { esc, renderHeader } = window.MaitriServices;
+      renderHeader("ડિજિટલ સ્ટડી મટીરીયલ લાયબ્રેરી", "Digital Study Material & PDF Library", "../");
+
+      const items = Array.isArray(window.MAITRI_STUDY_LIBRARY) ? window.MAITRI_STUDY_LIBRARY : [];
+      const qEl = document.getElementById("lib-q");
+      const stdEl = document.getElementById("lib-std");
+      const subjEl = document.getElementById("lib-subj");
+      const medEl = document.getElementById("lib-med");
+      const typeEl = document.getElementById("lib-type");
+      const yearEl = document.getElementById("lib-year");
+      const hideUnavailEl = document.getElementById("lib-hide-unavail");
+      const countEl = document.getElementById("lib-count");
+      const gridEl = document.getElementById("lib-grid");
+
+      function fill(sel, vals) {
+        vals.forEach(v => {
+          const o = document.createElement("option");
+          o.value = v;
+          o.textContent = v;
+          sel.appendChild(o);
+        });
+      }
+
+      fill(stdEl, [...new Set(items.map(i => i.standard).filter(Boolean))].sort());
+      fill(subjEl, [...new Set(items.map(i => i.subject).filter(Boolean))].sort());
+      fill(medEl, [...new Set(items.map(i => i.medium).filter(Boolean))].sort());
+      fill(typeEl, [...new Set(items.map(i => i.resourceType).filter(Boolean))].sort());
+      fill(yearEl, [...new Set(items.map(i => i.year).filter(Boolean))].sort().reverse());
+
+      function statusBadge(status) {
+        const s = String(status || "");
+        if (s.toLowerCase().includes("unavailable")) return `<span class="sv-badge sv-badge-danger">Unavailable at Source</span>`;
+        if (s.toLowerCase().includes("verified")) return `<span class="sv-badge sv-badge-ok">${esc(s)}</span>`;
+        return `<span class="sv-badge sv-badge-gold">${esc(s)}</span>`;
+      }
+
+      function render() {
+        const q = (qEl.value || "").trim().toLowerCase();
+        const std = stdEl.value;
+        const subj = subjEl.value;
+        const med = medEl.value;
+        const type = typeEl.value;
+        const year = yearEl.value;
+        const hideUnavail = hideUnavailEl.checked;
+
+        const filtered = items.filter(it => {
+          if (std !== "all" && it.standard !== std) return false;
+          if (subj !== "all" && it.subject !== subj) return false;
+          if (med !== "all" && it.medium !== med) return false;
+          if (type !== "all" && it.resourceType !== type) return false;
+          if (year !== "all" && it.year !== year) return false;
+          if (hideUnavail && String(it.availabilityStatus).toLowerCase().includes("unavailable")) return false;
+          if (q) {
+            const hay = `${it.title} ${it.standard} ${it.subject} ${it.medium} ${it.resourceType} ${it.sourceName} ${it.description}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        countEl.textContent = `Showing ${filtered.length} of ${items.length} resources`;
+
+        if (!filtered.length) {
+          gridEl.innerHTML = `<div class="sv-card" style="grid-column:1 / -1;"><p style="margin:0;color:var(--sv-muted);">કોઈ સામગ્રી મળી નથી. કૃપા કરીને ફિલ્ટર બદલો. (No resources match these filters.)</p></div>`;
+          return;
+        }
+
+        gridEl.innerHTML = filtered.map(it => {
+          const isUnavail = String(it.availabilityStatus).toLowerCase().includes("unavailable");
+          return `
+            <article class="sv-card" style="display:flex;flex-direction:column;justify-content:space-between;margin-bottom:0;">
+              <div>
+                <div class="sv-toolbar" style="margin-bottom:8px;">
+                  <span class="sv-badge sv-badge-primary">${esc(it.standard)}</span>
+                  <span class="sv-badge sv-badge-muted">${esc(it.resourceType)}</span>
+                  ${statusBadge(it.availabilityStatus)}
+                </div>
+                <h2 style="margin:0 0 6px;font-size:1.02rem;color:var(--sv-ink);">${esc(it.title)}</h2>
+                <p style="margin:0 0 8px;font-size:0.82rem;color:var(--sv-muted);">
+                  <strong>Subject:</strong> ${esc(it.subject)} • <strong>Medium:</strong> ${esc(it.medium)} • <strong>Year:</strong> ${esc(it.year)}
+                </p>
+                <p style="margin:0 0 12px;font-size:0.84rem;color:var(--sv-muted);">${esc(it.description)}</p>
+              </div>
+              <div>
+                <div style="font-size:0.78rem;color:var(--sv-muted);margin-bottom:8px;">Source: ${esc(it.sourceName)}</div>
+                ${isUnavail
+                  ? `<a class="sv-btn sv-btn-outline sv-btn-sm" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">⚠️ Check Archived Reference Link ↗</a>`
+                  : `<a class="sv-btn sv-btn-primary sv-btn-sm" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">📥 Open / Download at Source ↗</a>`
+                }
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      [qEl, stdEl, subjEl, medEl, typeEl, yearEl, hideUnavailEl].forEach(el => {
+        el.addEventListener("input", render);
+        el.addEventListener("change", render);
+      });
+
+      document.getElementById("lib-reset").addEventListener("click", () => {
+        qEl.value = "";
+        stdEl.value = "all";
+        subjEl.value = "all";
+        medEl.value = "all";
+        typeEl.value = "all";
+        yearEl.value = "all";
+        hideUnavailEl.checked = false;
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

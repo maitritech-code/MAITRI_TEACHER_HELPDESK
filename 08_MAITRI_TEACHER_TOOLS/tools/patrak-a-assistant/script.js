@@ -106,6 +106,25 @@
     }
     els.editTable.innerHTML = head + body;
 
+    const sumBar = document.getElementById("pa-summary-bar");
+    if (sumBar) {
+      let cOk = 0, cMid = 0, cHelp = 0;
+      stus.forEach(s => los.forEach(o => {
+        const v = (s.ratings && s.ratings[o.id]) || "✓";
+        if (v === "✓") cOk += 1;
+        else if (v === "~") cMid += 1;
+        else cHelp += 1;
+      }));
+      const totalCells = stus.length * los.length;
+      const pctOk = totalCells ? ((cOk / totalCells) * 100).toFixed(1) : "0.0";
+      sumBar.innerHTML = `
+        <span class="mt-badge mt-badge-lang">વિદ્યાર્થી: ${stus.length} | નિષ્પત્તિ: ${los.length}</span>
+        <span class="mt-badge mt-badge-free">✓ સિદ્ધ: ${cOk} (${pctOk}%)</span>
+        <span class="mt-badge" style="background:#fef3c7;color:#92400e;">~ પ્રયત્નશીલ: ${cMid}</span>
+        <span class="mt-badge" style="background:#fee2e2;color:#b91c1c;">✗ મદદ જરૂરી: ${cHelp}</span>
+      `;
+    }
+
     // A4 Printable Matrix + LO Legend + Outcome-wise Mastery Summary
     const loSummary = los.map(o => {
       const ach = stus.filter(s => ((s.ratings && s.ratings[o.id]) || "✓") === "✓").length;
@@ -256,7 +275,11 @@
   }
 
   document.getElementById("btn-pa-xlsx").addEventListener("click", () => {
-    if (!state.students.length) return;
+    if (!state.students.length || !state.outcomes.length) {
+      showError("pa-error", "એક્સપોર્ટ કરતા પહેલા ઓછામાં ઓછા એક વિદ્યાર્થી અને એક નિષ્પત્તિ ઉમેરો (અથવા નમૂના ડેટા લોડ કરો).");
+      return;
+    }
+    showError("pa-error", "");
     const loSheet = [["Code", "Learning Outcome Description"], ...state.outcomes.map(o => [o.code, o.desc])];
     window.MaitriExport.exportXlsx("maitri-patrak-a.xlsx", [
       { name: "Patrak_A_Matrix", rows: buildExportRows() },
@@ -266,7 +289,11 @@
   });
 
   document.getElementById("btn-pa-csv").addEventListener("click", () => {
-    if (!state.students.length) return;
+    if (!state.students.length || !state.outcomes.length) {
+      showError("pa-error", "CSV એક્સપોર્ટ કરતા પહેલા ઓછામાં ઓછા એક વિદ્યાર્થી અને એક નિષ્પત્તિ ઉમેરો.");
+      return;
+    }
+    showError("pa-error", "");
     window.MaitriExport.exportCsv("maitri-patrak-a.csv", buildExportRows());
     showToast("CSV ડાઉનલોડ થયું");
   });

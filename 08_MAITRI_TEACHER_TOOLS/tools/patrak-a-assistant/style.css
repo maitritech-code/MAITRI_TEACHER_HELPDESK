@@ -4,6 +4,11 @@
   gap: 6px;
   margin-top: 10px;
 }
+@media (min-width: 640px) {
+  .pa-span-2 {
+    grid-column: span 2;
+  }
+}
 .pa-lo-item {
   display: flex;
   justify-content: space-between;

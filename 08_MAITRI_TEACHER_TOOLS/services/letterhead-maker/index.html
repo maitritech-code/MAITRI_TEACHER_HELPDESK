@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>શાળા લેટરહેડ મેકર | School Letterhead Maker – Maitri Tech</title>
+  <link rel="stylesheet" href="../assets/css/services.css">
+  <style>
+    .lh-sheet { display: flex; flex-direction: column; justify-content: space-between; min-height: 297mm; }
+    .lh-top { display: flex; align-items: center; gap: 14px; border-bottom: 3px double #0f3d5e; padding-bottom: 10px; margin-bottom: 12px; }
+    .lh-logo { width: 70px; height: 70px; object-fit: contain; flex-shrink: 0; border-radius: 6px; }
+    .lh-head-text { flex: 1; text-align: center; }
+    .lh-meta { display: flex; justify-content: space-between; font-size: 10.5pt; margin-bottom: 16px; border-bottom: 1px solid #cbd5e1; padding-bottom: 6px; }
+    .lh-body { flex: 1; white-space: pre-line; line-height: 1.75; font-size: 11pt; }
+    .lh-sign { text-align: right; margin-top: 34px; font-weight: 700; font-size: 10.5pt; }
+    .lh-foot { border-top: 1px solid #94a3b8; padding-top: 6px; font-size: 8.5pt; color: #475569; text-align: center; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <div id="sv-header-mount"></div>
+
+  <main class="sv-container">
+    <section class="sv-card no-print">
+      <div class="sv-card-head">
+        <h1 class="sv-card-title" style="font-size:1.3rem;">🏫 શાળા લેટરહેડ મેકર (School Letterhead Generator)</h1>
+        <span class="sv-badge sv-badge-ok">A4 Print &amp; PDF • Privacy-Safe</span>
+      </div>
+
+      <div class="sv-banner sv-banner-warn">
+        <span>⚠️</span>
+        <div>
+          <strong>Independent Formatting Aid:</strong> Uploaded school logos remain <strong>strictly in browser memory</strong> for this session and are never uploaded or saved permanently. Generated letterheads do not constitute government approval, an official government emblem, or a digital signature.
+        </div>
+      </div>
+
+      <div class="sv-form-grid">
+        <div class="sv-field">
+          <label for="lh-lang">ભાષા લેબલ્સ (Labels Language)</label>
+          <select id="lh-lang">
+            <option value="gu">ગુજરાતી (Gujarati Labels)</option>
+            <option value="en">English Labels</option>
+          </select>
+        </div>
+        <div class="sv-field">
+          <label for="lh-school">શાળાનું નામ (School Name) *</label>
+          <input id="lh-school" type="text" value="શ્રી આદર્શ પ્રાથમિક શાળા (Sample School)">
+        </div>
+        <div class="sv-field">
+          <label for="lh-udise">UDISE કોડ (11 Digits)</label>
+          <input id="lh-udise" type="text" value="24010100101 (Sample)">
+        </div>
+        <div class="sv-field">
+          <label for="lh-address">શાળાનું સરનામું (Address)</label>
+          <input id="lh-address" type="text" value="મુ.પો. તાલુકો, જિલ્લો - ગુજરાત 380001">
+        </div>
+        <div class="sv-field">
+          <label for="lh-contact">ફોન / ઈમેલ (Phone &amp; Email)</label>
+          <input id="lh-contact" type="text" value="ફોન: 02712-000000 • ઈમેલ: school-sample@example.org">
+        </div>
+        <div class="sv-field">
+          <label for="lh-logo">શાળા લોગો (Optional In-Memory Image)</label>
+          <input id="lh-logo" type="file" accept="image/*">
+        </div>
+        <div class="sv-field">
+          <label for="lh-ref">જા.નં. (Ref. No.)</label>
+          <input id="lh-ref" type="text" value="શાળા/૨૦૨૬-૨૭/૦૧">
+        </div>
+        <div class="sv-field">
+          <label for="lh-date">તારીખ (Letter Date)</label>
+          <input id="lh-date" type="date" value="2026-12-12">
+        </div>
+      </div>
+
+      <div class="sv-form-grid" style="margin-top:10px;">
+        <div class="sv-field">
+          <label for="lh-subject">પત્રનો વિષય (Subject Line)</label>
+          <input id="lh-subject" type="text" value="વિષય: શાળાકીય માહિતી મોકલવા બાબત.">
+        </div>
+        <div class="sv-field">
+          <label for="lh-footer">ફૂટર ટેક્સ્ટ (Custom Footer Line)</label>
+          <input id="lh-footer" type="text" value="શાળાના આંતરિક વહીવટી ઉપયોગ માટે • આ પત્ર પર સંબંધિત સત્તાધિકારીની સહી અને સિક્કો હોવો જરૂરી છે.">
+        </div>
+      </div>
+
+      <div class="sv-field" style="margin-top:10px;">
+        <label for="lh-body">પત્રનું મુખ્ય લખાણ (Editable Letter Content)</label>
+        <textarea id="lh-body" rows="6">પ્રતિ,
+માનનીય સી.આર.સી. / બી.આર.સી. કો-ઓર્ડિનેટરશ્રી,
+
+જય ભારત સહ ઉપરોક્ત વિષય અન્વયે જણાવવાનું કે અત્રેની શાળાની માહિતી આપશ્રીના ધ્યાનર્થ મોકલી રહ્યા છીએ.
+
+કૃપા કરીને આગળની યોગ્ય કાર્યવાહી કરવા વિનંતી છે.</textarea>
+      </div>
+
+      <div class="sv-toolbar" style="margin-top:14px;">
+        <button id="lh-print" class="sv-btn sv-btn-primary" type="button">🖨️ Print / Save PDF (A4)</button>
+        <button id="lh-remove-logo" class="sv-btn sv-btn-outline" type="button">✕ Remove Uploaded Logo</button>
+      </div>
+      <div id="lh-err" class="sv-error" role="alert"></div>
+    </section>
+
+    <section class="sv-a4-wrap">
+      <article id="lh-preview" class="sv-a4-sheet lh-sheet"></article>
+    </section>
+  </main>
+
+  <footer class="sv-footer">
+    Maitri Tech – Teacher Helpdesk • Client-Side A4 Letterhead Formatting Tool • Zero Logo Storage on Server
+  </footer>
+
+  <script src="../assets/js/services-utils.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const { esc, showError, showToast, renderHeader } = window.MaitriServices;
+      renderHeader("શાળા લેટરહેડ મેકર", "School Letterhead Maker (A4)", "../");
+
+      let sessionLogoDataUrl = "";
+
+      const langEl = document.getElementById("lh-lang");
+      const schoolEl = document.getElementById("lh-school");
+      const udiseEl = document.getElementById("lh-udise");
+      const addrEl = document.getElementById("lh-address");
+      const contactEl = document.getElementById("lh-contact");
+      const logoEl = document.getElementById("lh-logo");
+      const refEl = document.getElementById("lh-ref");
+      const dateEl = document.getElementById("lh-date");
+      const subjEl = document.getElementById("lh-subject");
+      const footerEl = document.getElementById("lh-footer");
+      const bodyEl = document.getElementById("lh-body");
+      const previewEl = document.getElementById("lh-preview");
+
+      function formatDateDisplay(val) {
+        if (!val || !val.includes("-")) return val || "";
+        const [y, m, d] = val.split("-");
+        return `${d}/${m}/${y}`;
+      }
+
+      function render() {
+        const isGu = langEl.value === "gu";
+        const school = schoolEl.value.trim() || "School Name";
+        const udise = udiseEl.value.trim();
+        const addr = addrEl.value.trim();
+        const contact = contactEl.value.trim();
+        const ref = refEl.value.trim() || "________";
+        const dt = formatDateDisplay(dateEl.value);
+        const subj = subjEl.value.trim();
+        const body = bodyEl.value;
+        const foot = footerEl.value.trim();
+
+        previewEl.innerHTML = `
+          <div>
+            <div class="lh-top">
+              ${sessionLogoDataUrl ? `<img class="lh-logo" src="${sessionLogoDataUrl}" alt="School Logo">` : ""}
+              <div class="lh-head-text">
+                <div style="font-size:17pt;font-weight:800;color:#0f3d5e;">${esc(school)}</div>
+                ${addr ? `<div style="font-size:10pt;margin-top:2px;">${esc(addr)}</div>` : ""}
+                <div style="font-size:9.5pt;color:#334155;margin-top:3px;">
+                  ${udise ? `<strong>UDISE:</strong> ${esc(udise)}` : ""}
+                  ${udise && contact ? " &nbsp;|&nbsp; " : ""}
+                  ${contact ? esc(contact) : ""}
+                </div>
+              </div>
+            </div>
+
+            <div class="lh-meta">
+              <div><strong>${isGu ? "જા.નં.:" : "Ref. No.:"}</strong> ${esc(ref)}</div>
+              <div><strong>${isGu ? "તારીખ:" : "Date:"}</strong> ${esc(dt)}</div>
+            </div>
+
+            ${subj ? `<div style="font-weight:700;margin-bottom:14px;font-size:11.5pt;">${esc(subj)}</div>` : ""}
+
+            <div class="lh-body">${esc(body)}</div>
+
+            <div class="lh-sign">
+              <div>${isGu ? "આચાર્ય / મુખ્ય શિક્ષકશ્રી," : "Principal / Head Teacher,"}</div>
+              <div style="margin-top:34px;">${esc(school)}</div>
+            </div>
+          </div>
+
+          <div class="lh-foot">${esc(foot)}</div>
+        `;
+      }
+
+      logoEl.addEventListener("change", (ev) => {
+        showError("lh-err", "");
+        const file = ev.target.files && ev.target.files[0];
+        if (!file) return;
+        if (file.size > 3 * 1024 * 1024) {
+          showError("lh-err", "કૃપા કરીને 3 MB કરતાં નાની લોગો ઈમેજ પસંદ કરો.");
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          sessionLogoDataUrl = String(reader.result || "");
+          render();
+          showToast("Logo loaded in memory for this session only.");
+        };
+        reader.onerror = () => showError("lh-err", "Unable to read the selected image file.");
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById("lh-remove-logo").addEventListener("click", () => {
+        sessionLogoDataUrl = "";
+        logoEl.value = "";
+        render();
+        showToast("Logo cleared from memory.");
+      });
+
+      document.getElementById("lh-print").addEventListener("click", () => window.print());
+
+      [langEl, schoolEl, udiseEl, addrEl, contactEl, refEl, dateEl, subjEl, footerEl, bodyEl].forEach(el => {
+        el.addEventListener("input", render);
+        el.addEventListener("change", render);
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

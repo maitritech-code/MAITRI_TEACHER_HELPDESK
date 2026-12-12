@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MDM રેકોર્ડ અને ગણતરી સહાયક | MDM Calculation Assistant – Maitri Tech</title>
+  <link rel="stylesheet" href="../assets/css/services.css">
+  <style>
+    .mdm-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: 10px; margin-bottom: 14px; }
+    .mdm-stat { background: var(--sv-subtle); border: 1px solid var(--sv-border-light); border-radius: 10px; padding: 10px 12px; }
+    .mdm-stat-val { font-size: 1.3rem; font-weight: 800; color: var(--sv-primary); }
+    .mdm-stat-lbl { font-size: 0.78rem; color: var(--sv-muted); }
+    @media print {
+      .mdm-print-hide { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="sv-header-mount"></div>
+
+  <main class="sv-container">
+    <section class="sv-card no-print">
+      <div class="sv-card-head">
+        <h1 class="sv-card-title" style="font-size:1.3rem;">🍲 મધ્યાહ્ન ભોજન (MDM) રેકોર્ડ અને ગણતરી સહાયક</h1>
+        <span class="sv-badge sv-badge-ok">Browser-Local Draft • CSV &amp; A4 Print</span>
+      </div>
+
+      <div class="sv-banner sv-banner-warn">
+        <span>⚠️</span>
+        <div>
+          <strong>Important Distinction:</strong> This helper organizes <strong>daily meal-served counts</strong> for internal school calculation support (separate from student/teacher attendance tools). It does <strong>NOT</strong> submit data to official MDM/PM POSHAN government portals. Do not enter sensitive personal student data.
+        </div>
+      </div>
+
+      <div class="sv-form-grid">
+        <div class="sv-field">
+          <label for="mdm-school">શાળાનું નામ (School Name)</label>
+          <input id="mdm-school" type="text" placeholder="e.g., પ્રાથમિક શાળા - ડેમો (Fictional)">
+        </div>
+        <div class="sv-field">
+          <label for="mdm-month">માસ (Month)</label>
+          <input id="mdm-month" type="month" value="2026-12">
+        </div>
+        <div class="sv-field">
+          <label for="mdm-enr-p">ધો. ૧–૫ રજિસ્ટર સંખ્યા (Enrolled 1–5)</label>
+          <input id="mdm-enr-p" type="number" min="0" value="60">
+        </div>
+        <div class="sv-field">
+          <label for="mdm-enr-u">ધો. ૬–૮ રજિસ્ટર સંખ્યા (Enrolled 6–8)</label>
+          <input id="mdm-enr-u" type="number" min="0" value="45">
+        </div>
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--sv-border-light);margin:16px 0;">
+
+      <h2 style="font-size:1rem;margin:0 0 10px;color:var(--sv-primary);">દૈનિક ભોજન નોંધ ઉમેરો (Add Daily Meal Record)</h2>
+      <div class="sv-form-grid">
+        <div class="sv-field">
+          <label for="mdm-date">તારીખ (Date) *</label>
+          <input id="mdm-date" type="date">
+        </div>
+        <div class="sv-field">
+          <label for="mdm-meal-p">ધો. ૧–૫ ભોજન લીધેલ (Std 1–5 Meals) *</label>
+          <input id="mdm-meal-p" type="number" min="0" placeholder="e.g., 52">
+        </div>
+        <div class="sv-field">
+          <label for="mdm-meal-u">ધો. ૬–૮ ભોજન લીધેલ (Std 6–8 Meals) *</label>
+          <input id="mdm-meal-u" type="number" min="0" placeholder="e.g., 38">
+        </div>
+        <div class="sv-field">
+          <label for="mdm-note">નોંધ / મેનુ (Menu / Note)</label>
+          <input id="mdm-note" type="text" placeholder="e.g., દાળ-ભાત / ખીચડી">
+        </div>
+      </div>
+
+      <div class="sv-toolbar" style="margin-top:12px;">
+        <button id="mdm-add" class="sv-btn sv-btn-primary" type="button">➕ નોંધ ઉમેરો (Add Day Entry)</button>
+        <button id="mdm-demo" class="sv-btn sv-btn-outline" type="button">📋 Load Demo Data</button>
+        <button id="mdm-csv" class="sv-btn sv-btn-outline" type="button">📄 Export CSV</button>
+        <button id="mdm-print" class="sv-btn sv-btn-accent" type="button">🖨️ Print Monthly Summary</button>
+        <button id="mdm-clear" class="sv-btn sv-btn-danger" type="button">🗑️ Clear Records</button>
+      </div>
+      <div id="mdm-err" class="sv-error" role="alert"></div>
+    </section>
+
+    <section class="sv-card">
+      <div class="sv-card-head">
+        <div>
+          <h2 class="sv-card-title">માસિક MDM સારાંશ (Monthly Meal Summary)</h2>
+          <div id="mdm-print-meta" style="font-size:0.84rem;color:var(--sv-muted);"></div>
+        </div>
+      </div>
+
+      <div id="mdm-stats" class="mdm-stats"></div>
+
+      <div class="sv-table-wrap">
+        <table class="sv-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>તારીખ (Date)</th>
+              <th>ધો. ૧–૫ ભોજન</th>
+              <th>ધો. ૬–૮ ભોજન</th>
+              <th>કુલ ભોજન (Total)</th>
+              <th>મેનુ / નોંધ</th>
+              <th class="mdm-print-hide">Action</th>
+            </tr>
+          </thead>
+          <tbody id="mdm-tbody"></tbody>
+          <tfoot id="mdm-tfoot"></tfoot>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sv-footer">
+    Maitri Tech – Teacher Helpdesk • Internal School Calculation Helper Only • Official Reporting Must Use Authorized Portals
+  </footer>
+
+  <script src="../assets/js/services-utils.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const { esc, showError, showToast, exportCsv, renderHeader } = window.MaitriServices;
+      renderHeader("MDM રેકોર્ડ અને ગણતરી સહાયક", "MDM Calculation Assistant", "../");
+
+      const STORAGE_KEY = "maitri_mdm_assistant_v1";
+      let state = {
+        schoolName: "શાળા - ડેમો (Fictional Record)",
+        month: "2026-12",
+        enrolledPrimary: 60,
+        enrolledUpper: 45,
+        records: []
+      };
+
+      const schoolEl = document.getElementById("mdm-school");
+      const monthEl = document.getElementById("mdm-month");
+      const enrPEl = document.getElementById("mdm-enr-p");
+      const enrUEl = document.getElementById("mdm-enr-u");
+      const dateEl = document.getElementById("mdm-date");
+      const mealPEl = document.getElementById("mdm-meal-p");
+      const mealUEl = document.getElementById("mdm-meal-u");
+      const noteEl = document.getElementById("mdm-note");
+
+      dateEl.value = "2026-12-01";
+
+      function load() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.records)) state = { ...state, ...parsed };
+          }
+        } catch (e) {}
+      }
+
+      function save() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function computeSummary(recs) {
+        let sumP = 0, sumU = 0;
+        recs.forEach(r => {
+          sumP += Number(r.primaryMeals) || 0;
+          sumU += Number(r.upperMeals) || 0;
+        });
+        const total = sumP + sumU;
+        const days = recs.length;
+        const avgDaily = days ? (total / days).toFixed(1) : "0.0";
+        return { days, sumP, sumU, total, avgDaily };
+      }
+
+      function render() {
+        schoolEl.value = state.schoolName || "";
+        monthEl.value = state.month || "2026-12";
+        enrPEl.value = state.enrolledPrimary;
+        enrUEl.value = state.enrolledUpper;
+
+        const filtered = state.records
+          .filter(r => !state.month || String(r.date).startsWith(state.month))
+          .sort((a, b) => a.date.localeCompare(b.date));
+
+        const s = computeSummary(filtered);
+        document.getElementById("mdm-print-meta").textContent =
+          `${state.schoolName || "School"} • Month: ${state.month || "All"} • Enrolled: Std 1–5 (${state.enrolledPrimary}), Std 6–8 (${state.enrolledUpper})`;
+
+        document.getElementById("mdm-stats").innerHTML = `
+          <div class="mdm-stat"><div class="mdm-stat-val">${s.days}</div><div class="mdm-stat-lbl">Meal Days Recorded</div></div>
+          <div class="mdm-stat"><div class="mdm-stat-val">${s.sumP}</div><div class="mdm-stat-lbl">Std 1–5 Total Meals</div></div>
+          <div class="mdm-stat"><div class="mdm-stat-val">${s.sumU}</div><div class="mdm-stat-lbl">Std 6–8 Total Meals</div></div>
+          <div class="mdm-stat"><div class="mdm-stat-val">${s.total}</div><div class="mdm-stat-lbl">Grand Total Meals</div></div>
+          <div class="mdm-stat"><div class="mdm-stat-val">${s.avgDaily}</div><div class="mdm-stat-lbl">Daily Average Meals</div></div>
+        `;
+
+        const tbody = document.getElementById("mdm-tbody");
+        const tfoot = document.getElementById("mdm-tfoot");
+
+        if (!filtered.length) {
+          tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--sv-muted);padding:16px;">આ માસ માટે કોઈ દૈનિક નોંધ નથી. ઉપરથી ઉમેરો અથવા "Load Demo Data" પર ક્લિક કરો.</td></tr>`;
+          tfoot.innerHTML = "";
+          return;
+        }
+
+        tbody.innerHTML = filtered.map((r, i) => {
+          const rowTotal = (Number(r.primaryMeals) || 0) + (Number(r.upperMeals) || 0);
+          return `
+            <tr>
+              <td>${i + 1}</td>
+              <td>${esc(r.date)}</td>
+              <td>${Number(r.primaryMeals)}</td>
+              <td>${Number(r.upperMeals)}</td>
+              <td><strong>${rowTotal}</strong></td>
+              <td>${esc(r.note || "-")}</td>
+              <td class="mdm-print-hide">
+                <button class="sv-btn sv-btn-danger sv-btn-sm" type="button" data-del="${esc(r.date)}">✕</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        tfoot.innerHTML = `
+          <tr style="background:#f1f5f9;font-weight:700;">
+            <td colspan="2">Total (${s.days} days)</td>
+            <td>${s.sumP}</td>
+            <td>${s.sumU}</td>
+            <td>${s.total}</td>
+            <td>Avg/day: ${s.avgDaily}</td>
+            <td class="mdm-print-hide"></td>
+          </tr>
+        `;
+
+        tbody.querySelectorAll("[data-del]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.records = state.records.filter(r => r.date !== btn.dataset.del);
+            save();
+            render();
+            showToast("Record deleted.");
+          });
+        });
+      }
+
+      [schoolEl, monthEl, enrPEl, enrUEl].forEach(el => {
+        el.addEventListener("input", () => {
+          state.schoolName = schoolEl.value;
+          state.month = monthEl.value;
+          state.enrolledPrimary = Math.max(0, Number(enrPEl.value) || 0);
+          state.enrolledUpper = Math.max(0, Number(enrUEl.value) || 0);
+          save();
+          render();
+        });
+      });
+
+      document.getElementById("mdm-add").addEventListener("click", () => {
+        showError("mdm-err", "");
+        const dateVal = (dateEl.value || "").trim();
+        const pRaw = mealPEl.value.trim();
+        const uRaw = mealUEl.value.trim();
+        if (!dateVal) { showError("mdm-err", "કૃપા કરીને તારીખ પસંદ કરો. (Please select a date.)"); return; }
+        if (pRaw === "" || uRaw === "") { showError("mdm-err", "ધો. ૧–૫ અને ધો. ૬–૮ બંનેની ભોજન સંખ્યા લખો."); return; }
+        const p = Number(pRaw), u = Number(uRaw);
+        if (!Number.isFinite(p) || !Number.isFinite(u) || p < 0 || u < 0) {
+          showError("mdm-err", "ભોજન સંખ્યા શૂન્ય કે તેથી વધુ હોવી જોઈએ (Invalid negative count).");
+          return;
+        }
+        if (state.enrolledPrimary > 0 && p > state.enrolledPrimary) {
+          showError("mdm-err", `ધો. ૧–૫ ભોજન સંખ્યા (${p}) રજિસ્ટર સંખ્યા (${state.enrolledPrimary}) કરતાં વધારે છે.`);
+          return;
+        }
+        if (state.enrolledUpper > 0 && u > state.enrolledUpper) {
+          showError("mdm-err", `ધો. ૬–૮ ભોજન સંખ્યા (${u}) રજિસ્ટર સંખ્યા (${state.enrolledUpper}) કરતાં વધારે છે.`);
+          return;
+        }
+        const existingIdx = state.records.findIndex(r => r.date === dateVal);
+        const entry = { date: dateVal, primaryMeals: p, upperMeals: u, note: noteEl.value.trim() };
+        if (existingIdx >= 0) state.records[existingIdx] = entry;
+        else state.records.push(entry);
+        save();
+        render();
+        mealPEl.value = "";
+        mealUEl.value = "";
+        noteEl.value = "";
+        showToast("Daily MDM entry saved locally.");
+      });
+
+      document.getElementById("mdm-demo").addEventListener("click", () => {
+        showError("mdm-err", "");
+        state.schoolName = "સરકારી પ્રાથમિક શાળા - ડેમો (Fictional)";
+        state.month = "2026-12";
+        state.enrolledPrimary = 60;
+        state.enrolledUpper = 45;
+        state.records = [
+          { date: "2026-12-01", primaryMeals: 52, upperMeals: 39, note: "દાળ-ભાત અને શાક (Demo)" },
+          { date: "2026-12-02", primaryMeals: 55, upperMeals: 41, note: "ખીચડી-કઢી (Demo)" },
+          { date: "2026-12-03", primaryMeals: 50, upperMeals: 38, note: "રોટલી-શાક અને ચણા ચાટ (Demo)" },
+          { date: "2026-12-04", primaryMeals: 54, upperMeals: 40, note: "પુલાવ અને દૂધી ચણા દાળ (Demo)" },
+          { date: "2026-12-05", primaryMeals: 49, upperMeals: 37, note: "મસાલા ભાત અને મૂંગ દાળ (Demo)" }
+        ];
+        save();
+        render();
+        showToast("Demo MDM data loaded.");
+      });
+
+      document.getElementById("mdm-csv").addEventListener("click", () => {
+        showError("mdm-err", "");
+        const filtered = state.records
+          .filter(r => !state.month || String(r.date).startsWith(state.month))
+          .sort((a, b) => a.date.localeCompare(b.date));
+        if (!filtered.length) {
+          showError("mdm-err", "CSV એક્સપોર્ટ કરવા માટે ઓછામાં ઓછી એક નોંધ જરૂરી છે.");
+          return;
+        }
+        const s = computeSummary(filtered);
+        const rows = [
+          ["Maitri Tech MDM Assistant (Draft Calculation Sheet)", state.schoolName, "Month", state.month],
+          ["Date", "Std 1-5 Meals", "Std 6-8 Meals", "Total Meals", "Menu / Note"],
+          ...filtered.map(r => [r.date, r.primaryMeals, r.upperMeals, Number(r.primaryMeals) + Number(r.upperMeals), r.note || ""]),
+          ["TOTAL (" + s.days + " days)", s.sumP, s.sumU, s.total, "Daily Avg: " + s.avgDaily]
+        ];
+        exportCsv(`mdm_summary_${state.month || "draft"}.csv`, rows);
+        showToast("CSV exported.");
+      });
+
+      document.getElementById("mdm-print").addEventListener("click", () => window.print());
+
+      document.getElementById("mdm-clear").addEventListener("click", () => {
+        state.records = [];
+        save();
+        render();
+        showToast("MDM records cleared.");
+      });
+
+      load();
+      render();
+    })();
+  </script>
+</body>
+</html>

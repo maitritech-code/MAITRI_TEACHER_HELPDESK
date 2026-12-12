@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCQ ક્વિઝ અને શિક્ષક પ્રેક્ટિસ | MCQ Quiz &amp; Practice – Maitri Tech</title>
+  <link rel="stylesheet" href="../assets/css/services.css">
+  <style>
+    .mq-opt {
+      display: flex; align-items: center; gap: 10px;
+      width: 100%; text-align: left;
+      padding: 10px 12px; margin-bottom: 8px;
+      border-radius: 9px; border: 1px solid var(--sv-border);
+      background: #ffffff; color: var(--sv-ink);
+      font-family: inherit; font-size: 0.94rem; cursor: pointer;
+    }
+    .mq-opt:hover:not(:disabled) { border-color: var(--sv-primary); background: #f8fafc; }
+    .mq-opt:disabled { cursor: default; opacity: 0.92; }
+    .mq-opt.correct { background: #d1fae5; border-color: #059669; color: #065f46; font-weight: 700; }
+    .mq-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+    .mq-explain { background: #eff6ff; border-left: 4px solid var(--sv-primary); padding: 10px 12px; border-radius: 6px; margin-top: 10px; font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <div id="sv-header-mount"></div>
+
+  <main class="sv-container">
+    <section class="sv-card">
+      <div class="sv-card-head">
+        <h1 class="sv-card-title" style="font-size:1.3rem;">🧠 MCQ ક્વિઝ અને શિક્ષક પ્રેક્ટિસ (Practice Mode)</h1>
+        <span class="sv-badge sv-badge-ok">Verified Sample Bank • GU / HI / EN</span>
+      </div>
+
+      <div class="sv-banner sv-banner-info">
+        <span>ℹ️</span>
+        <div>
+          <strong>Practice-First Mode:</strong> This bank contains 16 verified educational sample questions across Gujarati, Hindi, and English. Practice history is saved locally in your browser. Live multi-user leaderboards require a secure backend and are NOT simulated with fake rankings.
+        </div>
+      </div>
+
+      <div id="mq-setup">
+        <div class="sv-form-grid">
+          <div class="sv-field">
+            <label for="mq-lang">🌐 ભાષા (Language)</label>
+            <select id="mq-lang">
+              <option value="all">All Languages (GU + HI + EN)</option>
+              <option value="gu">ગુજરાતી (Gujarati)</option>
+              <option value="hi">हिन्दी (Hindi)</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+          <div class="sv-field">
+            <label for="mq-cat">📚 વિષય (Category)</label>
+            <select id="mq-cat">
+              <option value="all">All Categories</option>
+            </select>
+          </div>
+          <div class="sv-field">
+            <label for="mq-diff">🎯 સ્તર (Difficulty)</label>
+            <select id="mq-diff">
+              <option value="all">All Difficulties</option>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </div>
+          <div class="sv-field">
+            <label for="mq-timer">⏱️ ટાઈમર (Optional Timer)</label>
+            <select id="mq-timer">
+              <option value="0">No Timer (Unlimited)</option>
+              <option value="120">2 Minutes</option>
+              <option value="300">5 Minutes</option>
+              <option value="600">10 Minutes</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sv-toolbar" style="margin-top:14px;justify-content:space-between;">
+          <label style="display:flex;align-items:center;gap:6px;font-size:0.88rem;font-weight:600;">
+            <input id="mq-shuffle" type="checkbox" checked> પ્રશ્નોનો ક્રમ બદલો (Randomize question order)
+          </label>
+          <button id="mq-start" class="sv-btn sv-btn-primary" type="button">▶ ક્વિઝ શરૂ કરો (Start Quiz)</button>
+        </div>
+        <div id="mq-err" class="sv-error" role="alert"></div>
+      </div>
+    </section>
+
+    <section id="mq-stage" class="sv-card" style="display:none;">
+      <div class="sv-card-head">
+        <span id="mq-progress" class="sv-badge sv-badge-primary">Question 1 / 1</span>
+        <div class="sv-toolbar">
+          <span id="mq-score-live" class="sv-badge sv-badge-ok">Score: 0</span>
+          <span id="mq-clock" class="sv-badge sv-badge-gold" style="display:none;">⏱️ 00:00</span>
+          <button id="mq-quit" class="sv-btn sv-btn-outline sv-btn-sm" type="button">End Quiz</button>
+        </div>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <span id="mq-q-meta" class="sv-badge sv-badge-muted"></span>
+      </div>
+      <h2 id="mq-q-text" style="margin:0 0 14px;font-size:1.12rem;"></h2>
+      <div id="mq-options"></div>
+      <div id="mq-feedback" class="mq-explain" style="display:none;"></div>
+
+      <div class="sv-toolbar" style="margin-top:14px;justify-content:flex-end;">
+        <button id="mq-next" class="sv-btn sv-btn-primary" type="button" style="display:none;">આગળનો પ્રશ્ન (Next Question) →</button>
+      </div>
+    </section>
+
+    <section id="mq-summary" class="sv-card" style="display:none;">
+      <div class="sv-card-head">
+        <h2 class="sv-card-title">📊 ક્વિઝ પરિણામ સારાંશ (Practice Result Summary)</h2>
+        <span id="mq-final-badge" class="sv-badge sv-badge-ok"></span>
+      </div>
+      <p id="mq-summary-text" style="font-size:0.95rem;margin:0 0 12px;"></p>
+      <div class="sv-toolbar" style="margin-bottom:14px;">
+        <button id="mq-retry-wrong" class="sv-btn sv-btn-accent" type="button" style="display:none;">🔁 ખોટા પ્રશ્નો ફરી પ્રેક્ટિસ કરો (Retry Incorrect)</button>
+        <button id="mq-restart-all" class="sv-btn sv-btn-primary" type="button">🔄 નવી ક્વિઝ (New Quiz)</button>
+      </div>
+      <div id="mq-review-list"></div>
+    </section>
+
+    <div class="sv-grid-2">
+      <section class="sv-card">
+        <div class="sv-card-head">
+          <h2 class="sv-card-title">📜 સ્થાનિક પ્રેક્ટિસ હિસ્ટ્રી (Local Score History)</h2>
+          <button id="mq-clear-hist" class="sv-btn sv-btn-danger sv-btn-sm" type="button">🗑️ Clear History</button>
+        </div>
+        <div id="mq-history-wrap"></div>
+      </section>
+
+      <section class="sv-card">
+        <div class="sv-card-head">
+          <h2 class="sv-card-title">🏆 Live Leaderboard (Future Backend Preview)</h2>
+          <span class="sv-badge sv-badge-gold">Requires Backend</span>
+        </div>
+        <p style="font-size:0.86rem;color:var(--sv-muted);margin:0 0 10px;">
+          સાચું મલ્ટિ-યુઝર લીડરબોર્ડ ચલાવવા માટે સર્વર-સાઇડ વેરિફિકેશન અને ડેટાબેઝ જરૂરી છે. Maitri Tech ખોટા કે નકલી રેન્કિંગ બતાવતું નથી.
+        </p>
+        <ul style="margin:0;padding-left:18px;font-size:0.84rem;color:var(--sv-muted);">
+          <li>Future Milestone: Authenticated teacher session + server-signed score submission.</li>
+          <li>Anti-tamper validation &amp; subject-wise statewide practice challenges.</li>
+          <li>Current Mode: 100% private browser-local score tracking.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="sv-footer">
+    Maitri Tech – Teacher Helpdesk • MCQ Practice Bank • Sample Educational Questions Only
+  </footer>
+
+  <script src="../assets/js/services-utils.js"></script>
+  <script src="../data/mcq-bank.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const { esc, showError, showToast, renderHeader } = window.MaitriServices;
+      renderHeader("MCQ ક્વિઝ અને શિક્ષક પ્રેક્ટિસ", "MCQ Quiz & Teacher Practice", "../");
+
+      const BANK = Array.isArray(window.MAITRI_MCQ_BANK) ? window.MAITRI_MCQ_BANK : [];
+      const HIST_KEY = "maitri_mcq_history_v1";
+
+      const langEl = document.getElementById("mq-lang");
+      const catEl = document.getElementById("mq-cat");
+      const diffEl = document.getElementById("mq-diff");
+      const timerEl = document.getElementById("mq-timer");
+      const shuffleEl = document.getElementById("mq-shuffle");
+
+      const stageEl = document.getElementById("mq-stage");
+      const summaryEl = document.getElementById("mq-summary");
+      const progressEl = document.getElementById("mq-progress");
+      const scoreLiveEl = document.getElementById("mq-score-live");
+      const clockEl = document.getElementById("mq-clock");
+      const metaEl = document.getElementById("mq-q-meta");
+      const qTextEl = document.getElementById("mq-q-text");
+      const optsEl = document.getElementById("mq-options");
+      const fbEl = document.getElementById("mq-feedback");
+      const nextBtn = document.getElementById("mq-next");
+
+      [...new Set(BANK.map(q => q.category))].forEach(c => {
+        const o = document.createElement("option");
+        o.value = c;
+        o.textContent = c;
+        catEl.appendChild(o);
+      });
+
+      let quiz = null;
+      let timerId = null;
+
+      function shuffleArr(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function stopClock() {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      function formatSec(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      }
+
+      function loadHistory() {
+        try {
+          const raw = localStorage.getItem(HIST_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveHistory(entry) {
+        const hist = loadHistory();
+        hist.unshift(entry);
+        try {
+          localStorage.setItem(HIST_KEY, JSON.stringify(hist.slice(0, 15)));
+        } catch (e) {}
+        renderHistory();
+      }
+
+      function renderHistory() {
+        const wrap = document.getElementById("mq-history-wrap");
+        const hist = loadHistory();
+        if (!hist.length) {
+          wrap.innerHTML = `<p style="margin:0;color:var(--sv-muted);font-size:0.86rem;">હજુ સુધી કોઈ પ્રેક્ટિસ સ્કોર સેવ થયો નથી. (No local attempts yet.)</p>`;
+          return;
+        }
+        wrap.innerHTML = `
+          <div class="sv-table-wrap">
+            <table class="sv-table">
+              <thead><tr><th>Date</th><th>Filter</th><th>Score</th><th>%</th></tr></thead>
+              <tbody>
+                ${hist.map(h => `
+                  <tr>
+                    <td>${esc(h.when)}</td>
+                    <td>${esc(h.label)}</td>
+                    <td><strong>${h.correct}/${h.total}</strong></td>
+                    <td>${h.pct}%</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>`;
+      }
+
+      function beginQuiz(questions, label, seconds) {
+        stopClock();
+        showError("mq-err", "");
+        if (!questions.length) {
+          showError("mq-err", "પસંદ કરેલા ફિલ્ટર મુજબ કોઈ પ્રશ્ન ઉપલબ્ધ નથી. (No questions match selected filters.)");
+          return;
+        }
+        const ordered = shuffleEl.checked ? shuffleArr(questions) : questions.slice();
+        quiz = {
+          questions: ordered,
+          label,
+          idx: 0,
+          answers: [],
+          correctCount: 0,
+          remainingSec: seconds,
+          answeredCurrent: false
+        };
+        summaryEl.style.display = "none";
+        stageEl.style.display = "block";
+
+        if (seconds > 0) {
+          clockEl.style.display = "inline-flex";
+          clockEl.textContent = "⏱️ " + formatSec(quiz.remainingSec);
+          timerId = setInterval(() => {
+            quiz.remainingSec -= 1;
+            clockEl.textContent = "⏱️ " + formatSec(Math.max(0, quiz.remainingSec));
+            if (quiz.remainingSec <= 0) {
+              stopClock();
+              showToast("Time completed! Showing your summary.");
+              finishQuiz(true);
+            }
+          }, 1000);
+        } else {
+          clockEl.style.display = "none";
+        }
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        const q = quiz.questions[quiz.idx];
+        quiz.answeredCurrent = false;
+        progressEl.textContent = `Question ${quiz.idx + 1} / ${quiz.questions.length}`;
+        scoreLiveEl.textContent = `Score: ${quiz.correctCount}`;
+        metaEl.textContent = `${q.lang.toUpperCase()} • ${q.category} • ${q.difficulty}`;
+        qTextEl.textContent = q.question;
+        fbEl.style.display = "none";
+        nextBtn.style.display = "none";
+
+        optsEl.innerHTML = q.options.map((opt, i) => `
+          <button class="mq-opt" type="button" data-idx="${i}">
+            <span><strong>${String.fromCharCode(65 + i)}.</strong></span>
+            <span>${esc(opt)}</span>
+          </button>
+        `).join("");
+
+        optsEl.querySelectorAll(".mq-opt").forEach(btn => {
+          btn.addEventListener("click", () => handleSelect(Number(btn.dataset.idx)));
+        });
+      }
+
+      function handleSelect(chosen) {
+        if (quiz.answeredCurrent) return;
+        quiz.answeredCurrent = true;
+        const q = quiz.questions[quiz.idx];
+        const isCorrect = chosen === q.answerIndex;
+        if (isCorrect) quiz.correctCount += 1;
+
+        quiz.answers.push({ question: q, chosen, isCorrect });
+        scoreLiveEl.textContent = `Score: ${quiz.correctCount}`;
+
+        optsEl.querySelectorAll(".mq-opt").forEach(btn => {
+          const i = Number(btn.dataset.idx);
+          btn.disabled = true;
+          if (i === q.answerIndex) btn.classList.add("correct");
+          else if (i === chosen) btn.classList.add("wrong");
+        });
+
+        fbEl.innerHTML = `<strong>${isCorrect ? "✅ સાચો જવાબ! (Correct)" : "❌ ખોટો જવાબ (Incorrect)"}</strong><br>${esc(q.explanation)}`;
+        fbEl.style.display = "block";
+        nextBtn.textContent = quiz.idx + 1 < quiz.questions.length ? "આગળનો પ્રશ્ન (Next Question) →" : "પરિણામ જુઓ (Finish & View Score) →";
+        nextBtn.style.display = "inline-flex";
+      }
+
+      function finishQuiz(timedOut) {
+        stopClock();
+        stageEl.style.display = "none";
+        summaryEl.style.display = "block";
+
+        const total = quiz.questions.length;
+        const correct = quiz.correctCount;
+        const pct = Math.round((correct / total) * 100);
+        const wrongItems = quiz.answers.filter(a => !a.isCorrect).map(a => a.question);
+
+        document.getElementById("mq-final-badge").textContent = `${correct} / ${total} (${pct}%)`;
+        document.getElementById("mq-summary-text").textContent =
+          `${timedOut ? "સમય પૂર્ણ થયો. " : ""}તમે ${total} માંથી ${correct} પ્રશ્નોના સાચા જવાબ આપ્યા (${pct}%). ખોટા/અટકેલા પ્રશ્નો: ${total - correct}.`;
+
+        const retryBtn = document.getElementById("mq-retry-wrong");
+        retryBtn.style.display = wrongItems.length ? "inline-flex" : "none";
+        retryBtn.onclick = () => beginQuiz(wrongItems, "Retry Incorrect", Number(timerEl.value));
+
+        saveHistory({
+          when: new Date().toLocaleString("en-IN", { dateStyle: "short", timeStyle: "short" }),
+          label: quiz.label,
+          correct,
+          total,
+          pct
+        });
+
+        document.getElementById("mq-review-list").innerHTML = quiz.answers.map((a, idx) => `
+          <div class="sv-item">
+            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+              <strong>Q${idx + 1}. ${esc(a.question.question)}</strong>
+              <span class="sv-badge ${a.isCorrect ? "sv-badge-ok" : "sv-badge-danger"}">${a.isCorrect ? "Correct" : "Incorrect"}</span>
+            </div>
+            <div style="font-size:0.84rem;color:var(--sv-muted);">
+              Your answer: <strong>${esc(a.question.options[a.chosen] || "-")}</strong> •
+              Correct answer: <strong>${esc(a.question.options[a.question.answerIndex])}</strong><br>
+              ${esc(a.question.explanation)}
+            </div>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("mq-start").addEventListener("click", () => {
+        const lang = langEl.value;
+        const cat = catEl.value;
+        const diff = diffEl.value;
+        const filtered = BANK.filter(q =>
+          (lang === "all" || q.lang === lang) &&
+          (cat === "all" || q.category === cat) &&
+          (diff === "all" || q.difficulty === diff)
+        );
+        const label = `${lang.toUpperCase()} / ${cat === "all" ? "All" : cat} / ${diff}`;
+        beginQuiz(filtered, label, Number(timerEl.value));
+      });
+
+      nextBtn.addEventListener("click", () => {
+        if (quiz.idx + 1 < quiz.questions.length) {
+          quiz.idx += 1;
+          renderQuestion();
+        } else {
+          finishQuiz(false);
+        }
+      });
+
+      document.getElementById("mq-quit").addEventListener("click", () => finishQuiz(false));
+      document.getElementById("mq-restart-all").addEventListener("click", () => {
+        summaryEl.style.display = "none";
+        document.getElementById("mq-start").click();
+      });
+
+      document.getElementById("mq-clear-hist").addEventListener("click", () => {
+        try { localStorage.removeItem(HIST_KEY); } catch (e) {}
+        renderHistory();
+        showToast("Local score history cleared.");
+      });
+
+      renderHistory();
+    })();
+  </script>
+</body>
+</html>
