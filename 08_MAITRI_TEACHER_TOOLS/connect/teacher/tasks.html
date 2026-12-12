@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Tasks (DEMO) | Maitri Tech – Teacher Connect</title>
+  <link rel="stylesheet" href="../assets/css/connect-core.css">
+  <link rel="stylesheet" href="../assets/css/connect-dashboard.css">
+  <link rel="stylesheet" href="../assets/css/connect-responsive.css">
+</head>
+<body>
+  <div id="cn-workspace-app">
+    <div id="cn-page-body">
+      <section class="cn-grid-3" style="margin-bottom:16px;">
+        <div class="cn-stat-card"><div class="cn-stat-label">Total Tasks</div><div id="tk-total" class="cn-stat-val">0</div></div>
+        <div class="cn-stat-card gold"><div class="cn-stat-label">Pending</div><div id="tk-pend" class="cn-stat-val">0</div></div>
+        <div class="cn-stat-card"><div class="cn-stat-label">Completed</div><div id="tk-done" class="cn-stat-val">0</div></div>
+      </section>
+
+      <div class="cn-card">
+        <div class="cn-card-head">
+          <h1 class="cn-card-title" style="font-size:1.3rem;">✅ કાર્ય વ્યવસ્થાપન (Task Manager — DEMO)</h1>
+          <span class="cn-badge cn-badge-navy">Local Demo Storage</span>
+        </div>
+
+        <form id="task-form" novalidate>
+          <input id="tk-edit-id" type="hidden">
+          <div class="cn-form-grid">
+            <div class="cn-field"><label for="tk-title">કાર્યનું શીર્ષક / Task Title *</label><input id="tk-title" type="text" placeholder="e.g., પ્રશ્નપત્ર તૈયાર કરવું"></div>
+            <div class="cn-field"><label for="tk-due">અંતિમ તારીખ / Due Date *</label><input id="tk-due" type="date"></div>
+            <div class="cn-field"><label for="tk-prio">અગ્રતા / Priority</label>
+              <select id="tk-prio">
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+            <div class="cn-field"><label for="tk-status">સ્થિતિ / Status</label>
+              <select id="tk-status">
+                <option value="Pending">Pending</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+          </div>
+          <div class="cn-field" style="margin-top:10px;">
+            <label for="tk-desc">વિગત / Description</label>
+            <textarea id="tk-desc" rows="2" placeholder="કાર્યની ટૂંકી વિગત..."></textarea>
+          </div>
+          <div id="tk-err" class="cn-error" role="alert"></div>
+          <div style="display:flex;gap:10px;margin-top:12px;">
+            <button class="cn-btn cn-btn-primary" type="submit">💾 Save Task</button>
+            <button id="btn-tk-cancel" class="cn-btn cn-btn-outline" type="button" style="display:none;">Cancel Edit</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="cn-card">
+        <div class="cn-card-head">
+          <h2 class="cn-card-title">કાર્ય યાદી (Task List)</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <input id="tk-search" type="search" placeholder="Search tasks..." style="min-height:36px;padding:6px 10px;border:1px solid var(--cn-border);border-radius:8px;">
+            <select id="tk-filter" style="min-height:36px;padding:6px 10px;border:1px solid var(--cn-border);border-radius:8px;">
+              <option value="ALL">All</option>
+              <option value="Pending">Pending</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+        </div>
+        <div id="tk-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/connect-app.js"></script>
+  <script src="../assets/js/navigation.js"></script>
+  <script>
+    window.MaitriConnectNav.renderWorkspaceShell("tasks", "../");
+    (function () {
+      const app = window.MaitriConnectApp;
+      let st = app.loadState();
+      const esc = app.esc;
+
+      const els = {
+        editId: document.getElementById("tk-edit-id"),
+        title: document.getElementById("tk-title"),
+        due: document.getElementById("tk-due"),
+        prio: document.getElementById("tk-prio"),
+        status: document.getElementById("tk-status"),
+        desc: document.getElementById("tk-desc"),
+        err: document.getElementById("tk-err"),
+        search: document.getElementById("tk-search"),
+        filter: document.getElementById("tk-filter"),
+        list: document.getElementById("tk-list"),
+        cancel: document.getElementById("btn-tk-cancel")
+      };
+      els.due.value = new Date().toISOString().slice(0, 10);
+
+      function resetForm() {
+        els.editId.value = "";
+        els.title.value = "";
+        els.desc.value = "";
+        els.prio.value = "Medium";
+        els.status.value = "Pending";
+        els.cancel.style.display = "none";
+      }
+
+      function render() {
+        const all = st.tasks || [];
+        document.getElementById("tk-total").textContent = String(all.length);
+        document.getElementById("tk-pend").textContent = String(all.filter(x => x.status !== "Completed").length);
+        document.getElementById("tk-done").textContent = String(all.filter(x => x.status === "Completed").length);
+
+        const q = (els.search.value || "").trim().toLowerCase();
+        const fs = els.filter.value;
+        const rows = all.filter(t => {
+          const sOk = fs === "ALL" || t.status === fs;
+          const qOk = !q || `${t.title} ${t.description}`.toLowerCase().includes(q);
+          return sOk && qOk;
+        });
+
+        els.list.innerHTML = rows.map(t => `
+          <div class="cn-list-item">
+            <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;">
+              <div>
+                <strong style="${t.status === "Completed" ? "text-decoration:line-through;color:var(--cn-muted);" : ""}">${esc(t.title)}</strong>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                <span class="cn-badge ${t.priority === "High" ? "cn-badge-danger" : (t.priority === "Medium" ? "cn-badge-gold" : "cn-badge-muted")}">${esc(t.priority)}</span>
+                <span class="cn-badge ${t.status === "Completed" ? "cn-badge-ok" : "cn-badge-navy"}">${esc(t.status)}</span>
+                <span class="cn-badge cn-badge-muted">Due ${esc(t.dueDate)}</span>
+                <button class="cn-btn cn-btn-outline cn-btn-sm" data-toggle="${esc(t.id)}" type="button">${t.status === "Completed" ? "Reopen" : "Mark Done"}</button>
+                <button class="cn-btn cn-btn-outline cn-btn-sm" data-edit="${esc(t.id)}" type="button">Edit</button>
+                <button class="cn-btn cn-btn-danger cn-btn-sm" data-del="${esc(t.id)}" type="button">Delete</button>
+              </div>
+            </div>
+            ${t.description ? `<div style="font-size:0.86rem;color:var(--cn-muted);margin-top:5px;">${esc(t.description)}</div>` : ""}
+          </div>
+        `).join("") || '<div style="text-align:center;color:var(--cn-muted);padding:16px;">No tasks found.</div>';
+      }
+
+      document.getElementById("task-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const title = els.title.value.trim();
+        const dueDate = els.due.value;
+        if (!title || !dueDate) {
+          els.err.textContent = "કૃપા કરીને કાર્યનું શીર્ષક અને અંતિમ તારીખ ભરો.";
+          els.err.classList.add("visible");
+          return;
+        }
+        els.err.classList.remove("visible");
+        const eid = els.editId.value;
+        const item = {
+          id: eid || "tk_" + Date.now(),
+          title,
+          description: els.desc.value.trim(),
+          dueDate,
+          priority: els.prio.value,
+          status: els.status.value
+        };
+        if (eid) {
+          const idx = st.tasks.findIndex(x => x.id === eid);
+          if (idx >= 0) st.tasks[idx] = item;
+        } else {
+          st.tasks.unshift(item);
+        }
+        app.saveState(st);
+        resetForm();
+        render();
+        app.showToast("Task saved locally");
+      });
+
+      els.cancel.addEventListener("click", resetForm);
+      els.search.addEventListener("input", render);
+      els.filter.addEventListener("change", render);
+
+      els.list.addEventListener("click", e => {
+        const tg = e.target.closest("[data-toggle]");
+        if (tg) {
+          const t = st.tasks.find(x => x.id === tg.getAttribute("data-toggle"));
+          if (!t) return;
+          t.status = t.status === "Completed" ? "Pending" : "Completed";
+          app.saveState(st);
+          render();
+          return;
+        }
+        const eb = e.target.closest("[data-edit]");
+        if (eb) {
+          const t = st.tasks.find(x => x.id === eb.getAttribute("data-edit"));
+          if (!t) return;
+          els.editId.value = t.id;
+          els.title.value = t.title;
+          els.due.value = t.dueDate;
+          els.prio.value = t.priority;
+          els.status.value = t.status;
+          els.desc.value = t.description || "";
+          els.cancel.style.display = "inline-flex";
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+        const db = e.target.closest("[data-del]");
+        if (db) {
+          const id = db.getAttribute("data-del");
+          st.tasks = st.tasks.filter(x => x.id !== id);
+          app.saveState(st);
+          render();
+          app.showToast("Task deleted");
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

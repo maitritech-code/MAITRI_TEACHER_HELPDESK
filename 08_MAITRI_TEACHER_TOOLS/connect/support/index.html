@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help &amp; Support | Maitri Tech – Teacher Connect</title>
+  <link rel="stylesheet" href="../assets/css/connect-core.css">
+  <link rel="stylesheet" href="../assets/css/connect-responsive.css">
+</head>
+<body>
+  <div id="cn-pub-header-mount"></div>
+
+  <main class="cn-container">
+    <div class="cn-banner cn-banner-proto">
+      <span>ℹ️</span>
+      <div><strong>Support Prototype:</strong> Online ticket submission requires Phase 5 backend support. You can browse FAQs and return to all free Public Tools anytime.</div>
+    </div>
+
+    <section class="cn-grid-2">
+      <div class="cn-card">
+        <h1 class="cn-card-title" style="font-size:1.25rem;margin-bottom:10px;">💬 Help &amp; Frequently Asked Questions</h1>
+        <div class="cn-list-item">
+          <strong>Do I need an account to use the 6 teacher tools?</strong>
+          <p style="font-size:0.86rem;color:var(--cn-muted);margin:4px 0 0;">No. Question Paper, Timetable, Result, Attendance/Leave, Patrak-A, and Document Utilities are 100% free and work offline without login.</p>
+        </div>
+        <div class="cn-list-item">
+          <strong>Is Teacher Connect an official Government of Gujarat portal?</strong>
+          <p style="font-size:0.86rem;color:var(--cn-muted);margin:4px 0 0;">No. Maitri Tech – Teacher Helpdesk is an independent educational support initiative.</p>
+        </div>
+        <div class="cn-list-item">
+          <strong>Where is DEMO data stored right now?</strong>
+          <p style="font-size:0.86rem;color:var(--cn-muted);margin:4px 0 0;">Only in your browser's LocalStorage. No passwords or Aadhaar numbers are collected or stored.</p>
+        </div>
+      </div>
+
+      <div class="cn-card">
+        <h2 class="cn-card-title" style="margin-bottom:10px;">Support Request (Prototype Form)</h2>
+        <form id="sup-form" novalidate>
+          <div class="cn-field" style="margin-bottom:10px;">
+            <label for="sup-name">Your Name *</label>
+            <input id="sup-name" type="text" placeholder="Teacher Name">
+          </div>
+          <div class="cn-field" style="margin-bottom:10px;">
+            <label for="sup-topic">Topic *</label>
+            <select id="sup-topic">
+              <option value="Tools Help">Public Tools Usage Help</option>
+              <option value="Connect Feedback">Teacher Connect Feedback</option>
+              <option value="Bug Report">Report an Issue</option>
+            </select>
+          </div>
+          <div class="cn-field" style="margin-bottom:10px;">
+            <label for="sup-msg">Message *</label>
+            <textarea id="sup-msg" rows="3" placeholder="Describe your question or suggestion..."></textarea>
+          </div>
+          <div id="sup-err" class="cn-error" role="alert"></div>
+          <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="cn-btn cn-btn-primary" type="submit">Preview Support Submission</button>
+            <a class="cn-btn cn-btn-outline" href="../teacher/dashboard.html">← DEMO Workspace</a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cn-footer">
+    Maitri Tech – Teacher Helpdesk • Independent Educational Support Initiative
+  </footer>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/connect-app.js"></script>
+  <script src="../assets/js/navigation.js"></script>
+  <script>
+    window.MaitriConnectNav.renderPublicHeader("../");
+    document.getElementById("sup-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const n = document.getElementById("sup-name").value.trim();
+      const m = document.getElementById("sup-msg").value.trim();
+      const box = document.getElementById("sup-err");
+      if (!n || !m) {
+        box.textContent = "Please enter your name and message.";
+        box.classList.add("visible");
+        return;
+      }
+      box.textContent = "Prototype Mode: Backend ticket API is not connected yet. No support request was transmitted externally.";
+      box.classList.add("visible");
+    });
+  </script>
+</body>
+</html>

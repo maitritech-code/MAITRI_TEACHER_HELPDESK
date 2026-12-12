@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Resources | Maitri Tech – Teacher Connect</title>
+  <link rel="stylesheet" href="../assets/css/connect-core.css">
+  <link rel="stylesheet" href="../assets/css/connect-dashboard.css">
+  <link rel="stylesheet" href="../assets/css/connect-responsive.css">
+</head>
+<body>
+  <div id="cn-workspace-app">
+    <div id="cn-page-body">
+      <div class="cn-card">
+        <div class="cn-card-head">
+          <h1 class="cn-card-title" style="font-size:1.3rem;">📚 શૈક્ષણિક સંસાધનો (Resources &amp; Official Portals)</h1>
+          <a class="cn-btn cn-btn-outline cn-btn-sm" href="../../index.html">All 6 Maitri Tools →</a>
+        </div>
+        <p style="font-size:0.88rem;color:var(--cn-muted);margin-top:0;">
+          Curated external links to official Gujarat &amp; National education portals. Always verify circulars and notifications directly at the official source.
+        </p>
+        <div id="res-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/connect-app.js"></script>
+  <script src="../assets/js/navigation.js"></script>
+  <script>
+    window.MaitriConnectNav.renderWorkspaceShell("resources", "../");
+    (function () {
+      const app = window.MaitriConnectApp;
+      const st = app.loadState();
+      const esc = app.esc;
+      document.getElementById("res-list").innerHTML = (st.resources || []).map(r => `
+        <div class="cn-list-item" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <strong>${esc(r.title)}</strong> <span class="cn-badge cn-badge-navy">${esc(r.category)}</span>
+            <div style="font-size:0.84rem;color:var(--cn-muted);margin-top:3px;">${esc(r.note)}</div>
+          </div>
+          <a class="cn-btn cn-btn-outline cn-btn-sm" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Open External Site ↗</a>
+        </div>
+      `).join("");
+    })();
+  </script>
+</body>
+</html>

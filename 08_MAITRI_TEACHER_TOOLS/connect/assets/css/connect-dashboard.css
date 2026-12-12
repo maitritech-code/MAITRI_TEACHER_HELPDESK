@@ -1,0 +1,156 @@
+/* Maitri Tech - Teacher Connect Workspace Shell */
+.cn-app {
+  display: flex;
+  min-height: 100vh;
+  background: var(--cn-bg);
+}
+
+/* Left Sidebar */
+.cn-sidebar {
+  width: 256px;
+  background: var(--cn-surface);
+  border-right: 1px solid var(--cn-border-light);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 200;
+}
+.cn-sidebar-brand {
+  padding: 16px 16px 14px;
+  border-bottom: 1px solid var(--cn-border-light);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cn-sidebar-brand img { width: 34px; height: 34px; }
+.cn-sidebar-nav {
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.cn-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: var(--cn-ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  min-height: 40px;
+}
+.cn-nav-link:hover {
+  background: var(--cn-blue-soft);
+  color: var(--cn-navy);
+  text-decoration: none;
+}
+.cn-nav-link.active {
+  background: var(--cn-navy);
+  color: #ffffff;
+}
+.cn-nav-divider {
+  height: 1px;
+  background: var(--cn-border-light);
+  margin: 8px 6px;
+}
+
+/* Main Content Area */
+.cn-main-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.cn-topbar {
+  background: var(--cn-surface);
+  border-bottom: 1px solid var(--cn-border-light);
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 150;
+}
+.cn-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cn-menu-toggle {
+  display: none;
+  min-width: 40px;
+  min-height: 40px;
+  border: 1px solid var(--cn-border);
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.cn-topbar-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cn-content {
+  padding: 20px 22px 40px;
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  flex: 1;
+}
+
+/* KPI Stat Cards */
+.cn-stat-card {
+  background: var(--cn-surface);
+  border: 1px solid var(--cn-border-light);
+  border-top: 3px solid var(--cn-navy);
+  border-radius: var(--cn-radius);
+  padding: 16px;
+  box-shadow: var(--cn-shadow-sm);
+}
+.cn-stat-card.gold { border-top-color: var(--cn-gold-accent); }
+.cn-stat-label { font-size: 0.82rem; color: var(--cn-muted); font-weight: 600; }
+.cn-stat-val { font-size: 1.55rem; font-weight: 700; color: var(--cn-navy); margin-top: 4px; }
+
+/* List items inside dashboard/diary/tasks */
+.cn-list-item {
+  border: 1px solid var(--cn-border-light);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: var(--cn-subtle);
+  margin-bottom: 10px;
+}
+.cn-list-item:last-child { margin-bottom: 0; }
+
+/* Progress Bar */
+.cn-progress-track {
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.cn-progress-fill {
+  height: 100%;
+  background: var(--cn-navy);
+  border-radius: 999px;
+}
+
+/* Sidebar Overlay for Mobile */
+.cn-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 190;
+}
+.cn-backdrop.open { display: block; }

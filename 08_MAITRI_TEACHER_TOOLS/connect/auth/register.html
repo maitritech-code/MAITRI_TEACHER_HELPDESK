@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Registration (Prototype) | Maitri Tech – Teacher Connect</title>
+  <link rel="stylesheet" href="../assets/css/connect-core.css">
+  <link rel="stylesheet" href="../assets/css/connect-responsive.css">
+</head>
+<body>
+  <div id="cn-pub-header-mount"></div>
+
+  <main class="cn-auth-wrap" style="max-width:720px;">
+    <div class="cn-banner cn-banner-proto">
+      <span>⚠️</span>
+      <div><strong>Registration Prototype Only:</strong> Live registration and school verification require a backend server (Phase 5). Do not enter Aadhaar numbers or official government passwords.</div>
+    </div>
+
+    <div class="cn-auth-card">
+      <div class="cn-card-head">
+        <h1 class="cn-card-title" style="font-size:1.3rem;">સરકારી શિક્ષક રજીસ્ટ્રેશન (Teacher Registration UI)</h1>
+        <span class="cn-badge cn-badge-gold">Prototype Preview</span>
+      </div>
+
+      <form id="reg-form" novalidate>
+        <div class="cn-form-grid">
+          <div class="cn-field">
+            <label for="reg-name">પૂરું નામ / Full Name *</label>
+            <input id="reg-name" type="text" placeholder="e.g., શ્રી/શ્રીમતી ...">
+          </div>
+          <div class="cn-field">
+            <label for="reg-desig">હોદ્દો / Designation *</label>
+            <select id="reg-desig">
+              <option value="">-- પસંદ કરો --</option>
+              <option value="Vidyasahayak">વિદ્યાસહાયક (Vidyasahayak)</option>
+              <option value="Assistant Teacher (Primary)">મદદનીશ શિક્ષક – પ્રાથમિક</option>
+              <option value="Head Teacher (HTAT)">મુખ્ય શિક્ષક (HTAT)</option>
+              <option value="Secondary / Higher Secondary Teacher">માધ્યમિક / ઉચ્ચતર માધ્યમિક શિક્ષક</option>
+              <option value="CRC Coordinator">CRC કો-ઓર્ડિનેટર</option>
+            </select>
+          </div>
+          <div class="cn-field">
+            <label for="reg-dist">જિલ્લો / District *</label>
+            <input id="reg-dist" type="text" placeholder="e.g., ગાંધીનગર">
+          </div>
+          <div class="cn-field">
+            <label for="reg-taluka">તાલુકો / Taluka *</label>
+            <input id="reg-taluka" type="text" placeholder="e.g., કલોલ">
+          </div>
+          <div class="cn-field">
+            <label for="reg-school">શાળાનું નામ / School Name *</label>
+            <input id="reg-school" type="text" placeholder="શાળાનું નામ">
+          </div>
+          <div class="cn-field">
+            <label for="reg-code">શાળા કોડ (વૈકલ્પિક) / School Code (Optional)</label>
+            <input id="reg-code" type="text" placeholder="Unverified user-entered reference">
+          </div>
+          <div class="cn-field">
+            <label for="reg-contact">મોબાઇલ અથવા ઈમેલ / Mobile or Email *</label>
+            <input id="reg-contact" type="text" placeholder="e.g., name@example.com">
+          </div>
+          <div class="cn-field">
+            <label for="reg-lang">પસંદગીની ભાષા / Preferred Language *</label>
+            <select id="reg-lang">
+              <option value="gu">ગુજરાતી (Gujarati)</option>
+              <option value="hi">हिन्दी (Hindi)</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cn-field" style="margin-top:12px;">
+          <label><input id="reg-consent" type="checkbox" style="width:auto;min-height:auto;margin-right:6px;"> I understand Maitri Tech is an independent educational platform (not an official Government of Gujarat portal) and this form is a Phase 4 frontend prototype.</label>
+        </div>
+
+        <div id="reg-msg" class="cn-error" role="alert"></div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+          <button class="cn-btn cn-btn-primary" type="submit">Submit Registration Preview</button>
+          <a class="cn-btn cn-btn-outline" href="login.html">Already have preview link? Login</a>
+          <a class="cn-btn cn-btn-outline" href="../../index.html">Use Public Tools Without Account</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="cn-footer">
+    Maitri Tech – Teacher Connect • Zero Aadhaar / Zero Govt Credentials Collected
+  </footer>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/connect-app.js"></script>
+  <script src="../assets/js/navigation.js"></script>
+  <script>
+    window.MaitriConnectNav.renderPublicHeader("../");
+    document.getElementById("reg-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const req = ["reg-name", "reg-desig", "reg-dist", "reg-taluka", "reg-school", "reg-contact"];
+      const missing = req.some(id => !document.getElementById(id).value.trim());
+      const consent = document.getElementById("reg-consent").checked;
+      const box = document.getElementById("reg-msg");
+      if (missing || !consent) {
+        box.textContent = "કૃપા કરીને બધા ફરજિયાત (*) ખાના ભરો અને સંમતિ ચેકબોક્સ પસંદ કરો.";
+        box.classList.add("visible");
+        return;
+      }
+      const res = window.MaitriConnectApp.AuthServiceAdapter.submitRegisterPreview();
+      box.textContent = res.message;
+      box.classList.add("visible");
+    });
+  </script>
+</body>
+</html>

@@ -60,6 +60,7 @@ MAITRI_TEACHER_HELPDESK/
 │   │   ├── attendance-generator/
 │   │   ├── patrak-a-assistant/
 │   │   └── document-utilities/
+│   ├── connect/                      # Phase 4: Teacher Connect frontend foundation (DEMO preview)
 │   └── documentation/                # Tool features, testing & limitations docs
 └── 11_PROJECT_REPORTS/               # GitHub release readiness report
 ```

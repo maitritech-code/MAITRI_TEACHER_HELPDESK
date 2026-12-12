@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile &amp; School (DEMO) | Maitri Tech – Teacher Connect</title>
+  <link rel="stylesheet" href="../assets/css/connect-core.css">
+  <link rel="stylesheet" href="../assets/css/connect-dashboard.css">
+  <link rel="stylesheet" href="../assets/css/connect-responsive.css">
+</head>
+<body>
+  <div id="cn-workspace-app">
+    <div id="cn-page-body">
+      <div class="cn-card">
+        <div class="cn-card-head">
+          <div>
+            <h1 class="cn-card-title" style="font-size:1.3rem;">👤 મારી પ્રોફાઇલ અને શાળા (My Profile &amp; School — DEMO)</h1>
+            <div style="font-size:0.84rem;color:var(--cn-muted);margin-top:4px;">
+              Verification Status: <span class="cn-badge cn-badge-gold">User-Entered DEMO (Not Officially Verified)</span>
+            </div>
+          </div>
+          <div style="min-width:200px;">
+            <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:700;">
+              <span>Profile Completion</span>
+              <span id="prof-pct-label">0%</span>
+            </div>
+            <div class="cn-progress-track"><div id="prof-pct-bar" class="cn-progress-fill" style="width:0%;"></div></div>
+          </div>
+        </div>
+
+        <div class="cn-banner cn-banner-info">
+          <span>ℹ️</span>
+          <div><strong>Data Distinction:</strong> Edits below are stored strictly in browser LocalStorage as non-sensitive DEMO preview data. Official school/teacher verification (CRC/BRC/DEO/DPEO) requires a real Phase 5 backend workflow. Do not enter Aadhaar numbers.</div>
+        </div>
+
+        <form id="profile-form" novalidate>
+          <h2 class="cn-card-title" style="margin-bottom:10px;">Personal &amp; Professional Information</h2>
+          <div class="cn-form-grid">
+            <div class="cn-field"><label for="pf-name">પૂરું નામ / Full Name *</label><input id="pf-name" type="text"></div>
+            <div class="cn-field"><label for="pf-desig">હોદ્દો / Designation *</label><input id="pf-desig" type="text"></div>
+            <div class="cn-field"><label for="pf-subj">વિષય / Subject Focus</label><input id="pf-subj" type="text"></div>
+            <div class="cn-field"><label for="pf-email">સંપર્ક ઈમેલ / Contact Email</label><input id="pf-email" type="email"></div>
+            <div class="cn-field"><label for="pf-phone">મોબાઇલ (વૈકલ્પિક) / Phone (DEMO)</label><input id="pf-phone" type="text"></div>
+            <div class="cn-field"><label for="pf-lang">પસંદગીની ભાષા / Preferred Language</label>
+              <select id="pf-lang">
+                <option value="gu">ગુજરાતી (Gujarati)</option>
+                <option value="hi">हिन्दी (Hindi)</option>
+                <option value="en">English</option>
+              </select>
+            </div>
+          </div>
+
+          <hr style="border:none;border-top:1px solid var(--cn-border-light);margin:20px 0;">
+
+          <h2 id="school" class="cn-card-title" style="margin-bottom:10px;">🏫 My School &amp; Administrative Hierarchy (DEMO)</h2>
+          <div class="cn-form-grid">
+            <div class="cn-field"><label for="pf-school">શાળાનું નામ / School Name *</label><input id="pf-school" type="text"></div>
+            <div class="cn-field"><label for="pf-type">શાળાનો પ્રકાર / School Type</label><input id="pf-type" type="text"></div>
+            <div class="cn-field"><label for="pf-dist">જિલ્લો / District *</label><input id="pf-dist" type="text"></div>
+            <div class="cn-field"><label for="pf-taluka">તાલુકો / Taluka *</label><input id="pf-taluka" type="text"></div>
+            <div class="cn-field"><label for="pf-crc">CRC / ક્લસ્ટર</label><input id="pf-crc" type="text"></div>
+            <div class="cn-field"><label for="pf-code">શાળા કોડ (User-entered Reference)</label><input id="pf-code" type="text"></div>
+          </div>
+
+          <div id="prof-err" class="cn-error" role="alert"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+            <button class="cn-btn cn-btn-primary" type="submit">💾 Save DEMO Profile</button>
+            <a class="cn-btn cn-btn-outline" href="dashboard.html">← Back to Dashboard</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/connect-app.js"></script>
+  <script src="../assets/js/navigation.js"></script>
+  <script>
+    window.MaitriConnectNav.renderWorkspaceShell("profile", "../");
+    (function () {
+      const app = window.MaitriConnectApp;
+      const st = app.loadState();
+      const p = st.profile || {};
+      const map = {
+        "pf-name": "fullName", "pf-desig": "designation", "pf-subj": "subjectFocus",
+        "pf-email": "contactEmail", "pf-phone": "contactPhone", "pf-lang": "preferredLang",
+        "pf-school": "schoolName", "pf-type": "schoolType", "pf-dist": "district",
+        "pf-taluka": "taluka", "pf-crc": "clusterCrc", "pf-code": "schoolCode"
+      };
+      Object.entries(map).forEach(([elId, key]) => {
+        const el = document.getElementById(elId);
+        if (el) el.value = p[key] || "";
+      });
+
+      function updatePct() {
+        const pct = app.calcProfileCompletion(st.profile);
+        document.getElementById("prof-pct-label").textContent = pct + "%";
+        document.getElementById("prof-pct-bar").style.width = pct + "%";
+      }
+      updatePct();
+
+      document.getElementById("profile-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const errBox = document.getElementById("prof-err");
+        Object.entries(map).forEach(([elId, key]) => {
+          st.profile[key] = document.getElementById(elId).value.trim();
+        });
+        if (!st.profile.fullName || !st.profile.schoolName || !st.profile.district) {
+          errBox.textContent = "કૃપા કરીને પૂરું નામ, શાળાનું નામ અને જિલ્લો ભરો.";
+          errBox.classList.add("visible");
+          return;
+        }
+        errBox.classList.remove("visible");
+        st.profile.verificationStatus = "UNVERIFIED_USER_ENTERED_DEMO";
+        app.saveState(st);
+        updatePct();
+        if (window.MaitriConnectI18n && st.profile.preferredLang) {
+          window.MaitriConnectI18n.setLang(st.profile.preferredLang);
+        }
+        app.showToast("DEMO profile saved locally in browser");
+      });
+    })();
+  </script>
+</body>
+</html>

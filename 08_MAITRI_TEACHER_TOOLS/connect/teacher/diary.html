@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Teaching Diary (DEMO) | Maitri Tech – Teacher Connect</title>
+  <link rel="stylesheet" href="../assets/css/connect-core.css">
+  <link rel="stylesheet" href="../assets/css/connect-dashboard.css">
+  <link rel="stylesheet" href="../assets/css/connect-responsive.css">
+</head>
+<body>
+  <div id="cn-workspace-app">
+    <div id="cn-page-body">
+      <div class="cn-card">
+        <div class="cn-card-head">
+          <h1 class="cn-card-title" style="font-size:1.3rem;">📓 દૈનિક શિક્ષણ ડાયરી (My Teaching Diary — DEMO)</h1>
+          <span class="cn-badge cn-badge-navy">No Student PII Required</span>
+        </div>
+
+        <form id="diary-form" novalidate>
+          <input id="dy-edit-id" type="hidden">
+          <div class="cn-form-grid">
+            <div class="cn-field"><label for="dy-date">તારીખ / Date *</label><input id="dy-date" type="date"></div>
+            <div class="cn-field"><label for="dy-std">ધોરણ / Class *</label><input id="dy-std" type="text" placeholder="e.g., ધોરણ ૭"></div>
+            <div class="cn-field"><label for="dy-subj">વિષય / Subject *</label><input id="dy-subj" type="text" placeholder="e.g., ગણિત"></div>
+            <div class="cn-field"><label for="dy-topic">ભણાવેલ મુદ્દો / Topic Taught *</label><input id="dy-topic" type="text" placeholder="પાઠ / મુદ્દાનું નામ"></div>
+          </div>
+          <div class="cn-grid-2" style="margin-top:12px;">
+            <div class="cn-field"><label for="dy-act">શૈક્ષણિક પ્રવૃત્તિઓ / Learning Activities</label><textarea id="dy-act" rows="2" placeholder="વર્ગખંડ પ્રવૃત્તિ / TLM"></textarea></div>
+            <div class="cn-field"><label for="dy-notes">નોંધ / Teacher Notes</label><textarea id="dy-notes" rows="2" placeholder="વ્યક્તિગત નોંધ (વિદ્યાર્થીની અંગત માહિતી લખવી નહીં)"></textarea></div>
+          </div>
+          <div id="dy-err" class="cn-error" role="alert"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+            <button id="btn-dy-save" class="cn-btn cn-btn-primary" type="submit">💾 Save Entry</button>
+            <button id="btn-dy-draft" class="cn-btn cn-btn-gold" type="button">📝 Save Draft</button>
+            <button id="btn-dy-cancel" class="cn-btn cn-btn-outline" type="button" style="display:none;">Cancel Edit</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="cn-card">
+        <div class="cn-card-head">
+          <h2 class="cn-card-title">સાચવેલ ડાયરી નોંધો (Saved Entries)</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <input id="dy-search" type="search" placeholder="શોધો (Search topic/subject)..." style="min-height:36px;padding:6px 10px;border:1px solid var(--cn-border);border-radius:8px;">
+            <select id="dy-filter-status" style="min-height:36px;padding:6px 10px;border:1px solid var(--cn-border);border-radius:8px;">
+              <option value="ALL">All Status</option>
+              <option value="Saved">Saved</option>
+              <option value="Draft">Draft</option>
+            </select>
+          </div>
+        </div>
+        <div id="dy-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/connect-app.js"></script>
+  <script src="../assets/js/navigation.js"></script>
+  <script>
+    window.MaitriConnectNav.renderWorkspaceShell("diary", "../");
+    (function () {
+      const app = window.MaitriConnectApp;
+      let st = app.loadState();
+      const esc = app.esc;
+
+      const els = {
+        editId: document.getElementById("dy-edit-id"),
+        date: document.getElementById("dy-date"),
+        std: document.getElementById("dy-std"),
+        subj: document.getElementById("dy-subj"),
+        topic: document.getElementById("dy-topic"),
+        act: document.getElementById("dy-act"),
+        notes: document.getElementById("dy-notes"),
+        err: document.getElementById("dy-err"),
+        search: document.getElementById("dy-search"),
+        filter: document.getElementById("dy-filter-status"),
+        list: document.getElementById("dy-list"),
+        cancelBtn: document.getElementById("btn-dy-cancel")
+      };
+      els.date.value = new Date().toISOString().slice(0, 10);
+
+      function clearForm() {
+        els.editId.value = "";
+        els.std.value = "";
+        els.subj.value = "";
+        els.topic.value = "";
+        els.act.value = "";
+        els.notes.value = "";
+        els.cancelBtn.style.display = "none";
+      }
+
+      function saveEntry(statusLabel) {
+        const date = els.date.value;
+        const std = els.std.value.trim();
+        const subj = els.subj.value.trim();
+        const topic = els.topic.value.trim();
+        if (!date || !std || !subj || !topic) {
+          els.err.textContent = "કૃપા કરીને તારીખ, ધોરણ, વિષય અને ભણાવેલ મુદ્દો ભરો.";
+          els.err.classList.add("visible");
+          return;
+        }
+        els.err.classList.remove("visible");
+        const eid = els.editId.value;
+        const entry = {
+          id: eid || "dy_" + Date.now(),
+          date, std, subject: subj, topic,
+          activities: els.act.value.trim(),
+          notes: els.notes.value.trim(),
+          status: statusLabel
+        };
+        if (eid) {
+          const idx = st.diary.findIndex(x => x.id === eid);
+          if (idx >= 0) st.diary[idx] = entry;
+        } else {
+          st.diary.unshift(entry);
+        }
+        app.saveState(st);
+        clearForm();
+        render();
+        app.showToast("Diary entry saved locally (" + statusLabel + ")");
+      }
+
+      function render() {
+        const q = (els.search.value || "").trim().toLowerCase();
+        const fs = els.filter.value;
+        const rows = (st.diary || []).filter(d => {
+          const stOk = fs === "ALL" || (d.status || "").toLowerCase().includes(fs.toLowerCase());
+          const qOk = !q || `${d.subject} ${d.std} ${d.topic} ${d.activities} ${d.notes}`.toLowerCase().includes(q);
+          return stOk && qOk;
+        });
+
+        els.list.innerHTML = rows.map(d => `
+          <div class="cn-list-item">
+            <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;">
+              <div>
+                <strong>${esc(d.subject)} (${esc(d.std)})</strong> — ${esc(d.topic)}
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                <span class="cn-badge ${(d.status || "").includes("Draft") ? "cn-badge-gold" : "cn-badge-ok"}">${esc(d.status)}</span>
+                <span class="cn-badge cn-badge-navy">${esc(d.date)}</span>
+                <button class="cn-btn cn-btn-outline cn-btn-sm" data-edit="${esc(d.id)}" type="button">Edit</button>
+                <button class="cn-btn cn-btn-danger cn-btn-sm" data-del="${esc(d.id)}" type="button">Delete</button>
+              </div>
+            </div>
+            ${d.activities ? `<div style="font-size:0.86rem;margin-top:6px;"><strong>Activities:</strong> ${esc(d.activities)}</div>` : ""}
+            ${d.notes ? `<div style="font-size:0.84rem;color:var(--cn-muted);margin-top:3px;"><strong>Notes:</strong> ${esc(d.notes)}</div>` : ""}
+          </div>
+        `).join("") || '<div style="text-align:center;color:var(--cn-muted);padding:16px;">No matching diary entries found.</div>';
+      }
+
+      document.getElementById("diary-form").addEventListener("submit", e => { e.preventDefault(); saveEntry("Saved (DEMO)"); });
+      document.getElementById("btn-dy-draft").addEventListener("click", () => saveEntry("Draft (DEMO)"));
+      els.cancelBtn.addEventListener("click", clearForm);
+      els.search.addEventListener("input", render);
+      els.filter.addEventListener("change", render);
+
+      els.list.addEventListener("click", e => {
+        const eb = e.target.closest("[data-edit]");
+        if (eb) {
+          const item = st.diary.find(x => x.id === eb.getAttribute("data-edit"));
+          if (!item) return;
+          els.editId.value = item.id;
+          els.date.value = item.date;
+          els.std.value = item.std;
+          els.subj.value = item.subject;
+          els.topic.value = item.topic;
+          els.act.value = item.activities || "";
+          els.notes.value = item.notes || "";
+          els.cancelBtn.style.display = "inline-flex";
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+        const db = e.target.closest("[data-del]");
+        if (db) {
+          const id = db.getAttribute("data-del");
+          st.diary = st.diary.filter(x => x.id !== id);
+          app.saveState(st);
+          render();
+          app.showToast("Entry deleted");
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

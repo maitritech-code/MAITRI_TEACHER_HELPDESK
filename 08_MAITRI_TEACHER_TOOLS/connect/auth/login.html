@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Login (Prototype) | Maitri Tech – Teacher Connect</title>
+  <link rel="stylesheet" href="../assets/css/connect-core.css">
+  <link rel="stylesheet" href="../assets/css/connect-responsive.css">
+</head>
+<body>
+  <div id="cn-pub-header-mount"></div>
+
+  <main class="cn-auth-wrap">
+    <div class="cn-banner cn-banner-proto">
+      <span>⚠️</span>
+      <div><strong>Authentication Prototype Only:</strong> Live backend authentication is not yet connected. This page does <strong>not</strong> verify credentials, accept real accounts, or store passwords in LocalStorage.</div>
+    </div>
+
+    <div class="cn-auth-card">
+      <div class="cn-card-head">
+        <h1 class="cn-card-title" style="font-size:1.3rem;">શિક્ષક લોગિન (Teacher Login)</h1>
+        <span class="cn-badge cn-badge-gold">Backend Pending</span>
+      </div>
+      <p style="font-size:0.88rem;color:var(--cn-muted);margin-top:0;">
+        Planned for Gujarat Government School Teachers in Phase 5 (server-side verified authentication).
+      </p>
+
+      <form id="login-form" novalidate>
+        <div class="cn-field" style="margin-bottom:12px;">
+          <label for="login-id">ઈમેલ અથવા મોબાઇલ / Email or Mobile *</label>
+          <input id="login-id" type="text" autocomplete="off" placeholder="e.g., teacher@example.com">
+        </div>
+        <div class="cn-field" style="margin-bottom:12px;">
+          <label for="login-pass">પાસવર્ડ / Password *</label>
+          <input id="login-pass" type="password" autocomplete="off" placeholder="Not stored or verified in Phase 4">
+          <span class="cn-field-hint">Never enter sensitive government portal passwords here.</span>
+        </div>
+        <div id="login-msg" class="cn-error" role="alert"></div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;">
+          <button class="cn-btn cn-btn-primary" type="submit">Check Login Status (Prototype Preview)</button>
+          <a class="cn-btn cn-btn-gold" href="../teacher/dashboard.html">Explore Fictional DEMO Workspace →</a>
+          <a class="cn-btn cn-btn-outline" href="../../index.html">Continue to Public Tools (No Login)</a>
+        </div>
+      </form>
+
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:16px;font-size:0.85rem;">
+        <a href="forgot-password.html">પાસવર્ડ ભૂલી ગયા? (Forgot Password)</a>
+        <a href="register.html">નવું રજીસ્ટ્રેશન (Register) →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="cn-footer">
+    Maitri Tech – Teacher Connect • Honest Frontend Prototype • No passwords are stored locally
+  </footer>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/connect-app.js"></script>
+  <script src="../assets/js/navigation.js"></script>
+  <script>
+    window.MaitriConnectNav.renderPublicHeader("../");
+    document.getElementById("login-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const id = document.getElementById("login-id").value.trim();
+      const pw = document.getElementById("login-pass").value;
+      const box = document.getElementById("login-msg");
+      if (!id || !pw) {
+        box.textContent = "કૃપા કરીને ઈમેલ/મોબાઇલ અને પાસવર્ડ ભરો (Validation check only — no credentials saved).";
+        box.classList.add("visible");
+        return;
+      }
+      // Clear password field immediately; never store passwords
+      document.getElementById("login-pass").value = "";
+      const res = window.MaitriConnectApp.AuthServiceAdapter.submitLoginPreview();
+      box.textContent = res.message;
+      box.classList.add("visible");
+    });
+  </script>
+</body>
+</html>

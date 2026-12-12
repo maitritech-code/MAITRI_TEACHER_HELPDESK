@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Dashboard (DEMO) | Maitri Tech – Teacher Connect</title>
+  <link rel="stylesheet" href="../assets/css/connect-core.css">
+  <link rel="stylesheet" href="../assets/css/connect-dashboard.css">
+  <link rel="stylesheet" href="../assets/css/connect-responsive.css">
+</head>
+<body>
+  <div id="cn-workspace-app">
+    <div id="cn-page-body">
+      <!-- A. Welcome Section -->
+      <section class="cn-card" style="border-left:4px solid var(--cn-navy);">
+        <div class="cn-card-head" style="margin-bottom:6px;">
+          <div>
+            <span class="cn-badge cn-badge-gold">DEMO Preview Workspace • Unauthenticated</span>
+            <h1 style="margin:6px 0 4px;font-size:1.35rem;color:var(--cn-navy);">
+              <span data-i18n="welcomePrefix">સ્વાગત છે,</span> <span id="dash-welcome-name">...</span>
+            </h1>
+            <div id="dash-welcome-meta" style="font-size:0.88rem;color:var(--cn-muted);"></div>
+          </div>
+          <!-- F. Quick Actions -->
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <a class="cn-btn cn-btn-primary cn-btn-sm" href="diary.html">+ New Diary Entry</a>
+            <a class="cn-btn cn-btn-gold cn-btn-sm" href="tasks.html">+ Add Task</a>
+            <a class="cn-btn cn-btn-outline cn-btn-sm" href="profile.html">Edit Profile</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- B. Today's Overview -->
+      <section class="cn-grid-4" style="margin-bottom:18px;">
+        <div class="cn-stat-card">
+          <div class="cn-stat-label">My Diary Entries (DEMO)</div>
+          <div id="kpi-diary" class="cn-stat-val">0</div>
+        </div>
+        <div class="cn-stat-card gold">
+          <div class="cn-stat-label">Pending Tasks (DEMO)</div>
+          <div id="kpi-pending" class="cn-stat-val">0</div>
+        </div>
+        <div class="cn-stat-card">
+          <div class="cn-stat-label">Completed Tasks (DEMO)</div>
+          <div id="kpi-done" class="cn-stat-val">0</div>
+        </div>
+        <div class="cn-stat-card gold">
+          <div class="cn-stat-label">Profile Completion</div>
+          <div id="kpi-profile" class="cn-stat-val">0%</div>
+        </div>
+      </section>
+
+      <section class="cn-grid-2">
+        <!-- C. Daily Teaching Diary -->
+        <div class="cn-card">
+          <div class="cn-card-head">
+            <h2 class="cn-card-title">📓 Daily Teaching Diary (DEMO)</h2>
+            <a class="cn-btn cn-btn-outline cn-btn-sm" href="diary.html">Open Diary →</a>
+          </div>
+          <div id="dash-diary-list"></div>
+        </div>
+
+        <!-- D. Pending Tasks -->
+        <div class="cn-card">
+          <div class="cn-card-head">
+            <h2 class="cn-card-title">✅ Pending Tasks (DEMO)</h2>
+            <a class="cn-btn cn-btn-outline cn-btn-sm" href="tasks.html">Manage Tasks →</a>
+          </div>
+          <div id="dash-tasks-list"></div>
+        </div>
+      </section>
+
+      <section class="cn-grid-2">
+        <!-- E. Upcoming Reminders -->
+        <div class="cn-card">
+          <div class="cn-card-head">
+            <h2 class="cn-card-title">🔔 Upcoming Reminders &amp; Notices (DEMO)</h2>
+            <a class="cn-btn cn-btn-outline cn-btn-sm" href="notifications.html">View All →</a>
+          </div>
+          <div id="dash-reminders-list"></div>
+        </div>
+
+        <!-- G. Recent Personal Activity -->
+        <div class="cn-card">
+          <div class="cn-card-head">
+            <h2 class="cn-card-title">🕒 Recent Personal Activity (DEMO)</h2>
+          </div>
+          <div id="dash-activity-list"></div>
+        </div>
+      </section>
+
+      <section class="cn-grid-2">
+        <!-- H. My School Information -->
+        <div class="cn-card">
+          <div class="cn-card-head">
+            <h2 class="cn-card-title">🏫 My School Information (DEMO)</h2>
+            <a class="cn-btn cn-btn-outline cn-btn-sm" href="profile.html#school">Update →</a>
+          </div>
+          <div id="dash-school-info" class="cn-table-wrap"></div>
+        </div>
+
+        <!-- I. Existing Maitri Teacher Tools Shortcuts -->
+        <div class="cn-card">
+          <div class="cn-card-head">
+            <h2 class="cn-card-title">🛠️ Public Maitri Teacher Tools (No Login Needed)</h2>
+            <a class="cn-btn cn-btn-outline cn-btn-sm" href="../../index.html">All Tools →</a>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;">
+            <a class="cn-btn cn-btn-outline cn-btn-sm" href="../../tools/question-paper-generator/index.html">📝 Question Paper</a>
+            <a class="cn-btn cn-btn-outline cn-btn-sm" href="../../tools/timetable-generator/index.html">📅 Timetable Maker</a>
+            <a class="cn-btn cn-btn-outline cn-btn-sm" href="../../tools/result-generator/index.html">📊 Exam Result</a>
+            <a class="cn-btn cn-btn-outline cn-btn-sm" href="../../tools/attendance-generator/index.html">✅ Attendance &amp; Leave</a>
+            <a class="cn-btn cn-btn-outline cn-btn-sm" href="../../tools/patrak-a-assistant/index.html">📋 Patrak-A Assistant</a>
+            <a class="cn-btn cn-btn-outline cn-btn-sm" href="../../tools/document-utilities/index.html">📄 Letterhead &amp; Docs</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/connect-app.js"></script>
+  <script src="../assets/js/navigation.js"></script>
+  <script>window.MaitriConnectNav.renderWorkspaceShell("dashboard", "../");</script>
+  <script src="../assets/js/dashboard.js"></script>
+</body>
+</html>
