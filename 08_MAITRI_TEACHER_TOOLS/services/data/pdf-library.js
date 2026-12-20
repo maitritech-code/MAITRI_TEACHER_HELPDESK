@@ -1003,5 +1003,44 @@ window.MAITRI_STUDY_LIBRARY = [
     "sourceName": "DBZala Archive (panchayat.gujarat.gov.in)",
     "description": "Legacy 2015 link returns soft-404 HTML page instead of PDF.",
     "availabilityStatus": "Unavailable (Soft-404)"
+  },
+  {
+    "id": "lib-078",
+    "title": "DPE Gujarat Official GR Archive (1996–2025 PDFs)",
+    "standard": "All Primary Teachers",
+    "subject": "Service Rules & GRs",
+    "medium": "Gujarati",
+    "resourceType": "Verified Official Portal",
+    "year": "1996-2025",
+    "url": "https://dpegujarat.in/gr.aspx",
+    "sourceName": "DPE Gujarat (Official)",
+    "description": "Official chronological archive of Primary Education Government Resolutions downloadable as PDFs.",
+    "availabilityStatus": "Verified Available"
+  },
+  {
+    "id": "lib-079",
+    "title": "Samagra Shiksha Gujarat (GCSE eResources & Initiatives)",
+    "standard": "Std 1 to 12",
+    "subject": "School Education",
+    "medium": "Gujarati/English",
+    "resourceType": "Verified Official Portal",
+    "year": "2026",
+    "url": "https://samagrashiksha.ssagujarat.org/",
+    "sourceName": "Samagra Shiksha Gujarat (Official)",
+    "description": "Official Gujarat Council of School Education portal for eResources, quality monitoring, and school initiatives.",
+    "availabilityStatus": "Verified Available"
+  },
+  {
+    "id": "lib-080",
+    "title": "Kheda Primary Head Teacher School Forms & Cashbook Templates (External)",
+    "standard": "Primary / Head Teacher",
+    "subject": "School Administration",
+    "medium": "Gujarati",
+    "resourceType": "External Independent Blog",
+    "year": "Archive",
+    "url": "https://khedaheadteacher1.blogspot.com/p/forms.html",
+    "sourceName": "Kheda Head Teacher Blog (Independent)",
+    "description": "Community-shared school administration Excel cashbook, charge handover, and scholarship reference links.",
+    "availabilityStatus": "External Source"
   }
 ];

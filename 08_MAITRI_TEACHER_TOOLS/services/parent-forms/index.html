@@ -3,14 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>વાલી અને પ્રવેશ ફોર્મ ટેમ્પલેટ્સ | Parent &amp; Admission Forms – Maitri Tech</title>
+  <title>શિક્ષક, શાળા અને વાલી ફોર્મ લાયબ્રેરી | Guided Teacher &amp; Parent Forms – Maitri Tech</title>
   <link rel="stylesheet" href="../assets/css/services.css">
   <style>
     .pf-sheet-head { text-align: center; border-bottom: 2px solid #0f3d5e; padding-bottom: 8px; margin-bottom: 14px; }
-    .pf-sheet-title { font-size: 14pt; font-weight: 800; color: #0f3d5e; margin: 4px 0 2px; }
-    .pf-form-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 10.5pt; }
-    .pf-form-table td, .pf-form-table th { border: 1px solid #334155; padding: 7px 9px; vertical-align: top; }
+    .pf-sheet-title { font-size: 13.5pt; font-weight: 800; color: #0f3d5e; margin: 4px 0 2px; }
+    .pf-form-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 10pt; }
+    .pf-form-table td, .pf-form-table th { border: 1px solid #334155; padding: 6px 8px; vertical-align: top; }
     .pf-form-table th { background: #f1f5f9; text-align: left; width: 38%; }
+    .pf-cats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .pf-cat-btn {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--sv-border);
+      background: #ffffff; color: var(--sv-ink); font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .pf-cat-btn.active { background: var(--sv-primary); color: #ffffff; border-color: var(--sv-primary); }
+    .pf-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .pf-chip {
+      padding: 5px 10px; border-radius: 8px; border: 1px solid var(--sv-border-light);
+      background: var(--sv-subtle); color: var(--sv-primary); font-family: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .pf-chip.active { background: #e0f2fe; border-color: #0284c7; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -19,29 +31,50 @@
   <main class="sv-container">
     <section class="sv-card no-print">
       <div class="sv-card-head">
-        <h1 class="sv-card-title" style="font-size:1.3rem;">📝 વાલી અને શાળા પ્રવેશ ફોર્મ ટેમ્પલેટ્સ (8 A4 Printable Forms)</h1>
-        <a class="sv-btn sv-btn-outline sv-btn-sm" href="https://rte.orpgujarat.com/Home/" target="_blank" rel="noopener noreferrer">🌐 Official RTE Gujarat Portal ↗</a>
+        <h1 class="sv-card-title" style="font-size:1.3rem;">📝 શિક્ષક, શાળા અને વાલી ફોર્મ લાયબ્રેરી (15 Guided A4 Templates)</h1>
+        <div class="sv-toolbar">
+          <a class="sv-btn sv-btn-outline sv-btn-sm" href="../../tools/attendance-generator/index.html">🗓 Leave &amp; Joining Generator →</a>
+          <a class="sv-btn sv-btn-outline sv-btn-sm" href="https://rte.orpgujarat.com/Home/" target="_blank" rel="noopener noreferrer">🌐 RTE Gujarat Portal ↗</a>
+        </div>
       </div>
 
       <div class="sv-banner sv-banner-warn">
         <span>⚠️</span>
         <div>
-          <strong>Client-Side Printable Templates Only:</strong> Zero student/parent information is stored or uploaded to any server. All templates must be reviewed and approved by the School Principal / SMC / relevant school authority before official use.
+          <strong>Client-Side Draft Templates Only:</strong> Zero student, parent, or teacher information is stored or uploaded to any server. Independent draft formats below require review and approval by the School Principal / SMC / concerned authority before official submission.
         </div>
+      </div>
+
+      <div class="pf-cats" role="tablist" aria-label="Form categories">
+        <button class="pf-cat-btn active" data-cat="all" type="button">બધા ફોર્મ (15)</button>
+        <button class="pf-cat-btn" data-cat="student" type="button">વિદ્યાર્થી અને વાલી (Student &amp; Parent)</button>
+        <button class="pf-cat-btn" data-cat="school" type="button">શાળા વહીવટ (School Admin)</button>
+        <button class="pf-cat-btn" data-cat="teacher" type="button">શિક્ષક સેવા ડ્રાફ્ટ (Teacher Service)</button>
       </div>
 
       <div class="sv-form-grid">
         <div class="sv-field">
-          <label for="pf-type">ફોર્મનો પ્રકાર પસંદ કરો (Form Template)</label>
+          <label for="pf-search">🔍 ફોર્મ શોધો (Search Form Name)</label>
+          <input id="pf-search" type="search" placeholder="e.g., GR, LC, Scholarship, Charge, Stock...">
+        </div>
+        <div class="sv-field">
+          <label for="pf-type">ફોર્મ ટેમ્પલેટ પસંદ કરો (Form Template) *</label>
           <select id="pf-type">
-            <option value="admission_enquiry">1. પ્રવેશ પૂછપરછ ફોર્મ (Admission Enquiry Form)</option>
-            <option value="student_info">2. વિદ્યાર્થી માહિતી ફોર્મ (Student Information Sheet)</option>
+            <option value="admission_enquiry">1. પ્રવેશ પૂછપરછ ફોર્મ (Admission Enquiry)</option>
+            <option value="student_info">2. વિદ્યાર્થી માહિતી ફોર્મ (Student Info Sheet)</option>
             <option value="parent_contact">3. વાલી સંપર્ક કાર્ડ (Parent Contact Card)</option>
-            <option value="parent_meeting">4. વાલી મિટિંગ નોટિસ (Parent Meeting Circular)</option>
-            <option value="consent_form">5. વાલી સંમતિપત્રક (Parent Consent Form)</option>
-            <option value="doc_checklist">6. પ્રવેશ દસ્તાવેજ ચેકલિસ્ટ (Admission Document Checklist)</option>
+            <option value="parent_meeting">4. વાલી મિટિંગ નોટિસ (PTM Circular)</option>
+            <option value="consent_form">5. વાલી સંમતિપત્રક (Consent Form)</option>
+            <option value="doc_checklist">6. પ્રવેશ દસ્તાવેજ ચેકલિસ્ટ (Admission Checklist)</option>
             <option value="school_notice">7. સામાન્ય શાળા નોટિસ (School General Notice)</option>
-            <option value="general_app">8. વાલીની સામાન્ય અરજી (General Parent Application)</option>
+            <option value="general_app">8. વાલીની સામાન્ય અરજી (Parent Application)</option>
+            <option value="lc_request">9. લિવિંગ સર્ટિફિકેટ (LC) વિનંતી અરજી</option>
+            <option value="scholarship_checklist">10. શિષ્યવૃત્તિ દસ્તાવેજ ચેકલિસ્ટ</option>
+            <option value="gr_correction">11. શાળા જનરલ રજિસ્ટર (GR) સુધારણા અરજી</option>
+            <option value="meeting_minutes">12. SMC / સ્ટાફ સભા નોંધ (Meeting Minutes)</option>
+            <option value="stock_cashbook">13. શાળા સ્ટોક / હિસાબી પત્રક (Printable Register)</option>
+            <option value="relieving_charge">14. છૂટા રિપોર્ટ અને ચાર્જ સોંપણી નમૂનો</option>
+            <option value="hps_checklist">15. ઉચ્ચતર પગાર ધોરણ (૧૨/૨૪ વર્ષ) ચેકલિસ્ટ</option>
           </select>
         </div>
         <div class="sv-field">
@@ -55,25 +88,28 @@
           <label for="pf-school">શાળાનું નામ (School Name)</label>
           <input id="pf-school" type="text" value="પ્રાથમિક શાળા (શાળાનું નામ લખો)">
         </div>
+      </div>
+
+      <div id="pf-chips" class="pf-chips"></div>
+
+      <div class="sv-form-grid" style="margin-top:12px;">
         <div class="sv-field">
           <label for="pf-sub">ગામ / તાલુકો / જિલ્લો (Place / District)</label>
           <input id="pf-sub" type="text" value="તા. _______, જિ. _______ • શૈક્ષણિક વર્ષ: ૨૦૨૬–૨૭">
         </div>
-      </div>
-
-      <div class="sv-form-grid" style="margin-top:10px;">
         <div class="sv-field">
-          <label for="pf-date">તારીખ / મિટિંગ તારીખ (Date)</label>
+          <label for="pf-date">તારીખ (Date)</label>
           <input id="pf-date" type="text" value="___ / ___ / 2026">
         </div>
         <div class="sv-field">
-          <label for="pf-custom">વધારાની નોંધ / વિગત (Custom Paragraph / Venue / Topic)</label>
-          <input id="pf-custom" type="text" placeholder="Optional custom instruction for meeting, consent, or notice...">
+          <label for="pf-custom">વધારાની વિગત / હેતુ (Custom Note / Reason)</label>
+          <input id="pf-custom" type="text" placeholder="Optional reason, subject, venue, or remark...">
         </div>
       </div>
 
       <div class="sv-toolbar" style="margin-top:14px;">
         <button id="pf-print" class="sv-btn sv-btn-primary" type="button">🖨️ Print / Save PDF (A4)</button>
+        <button id="pf-copy" class="sv-btn sv-btn-outline" type="button">📋 Copy Plain Text</button>
         <button id="pf-reset" class="sv-btn sv-btn-outline" type="button">↺ Reset Sample Text</button>
       </div>
     </section>
@@ -84,18 +120,20 @@
   </main>
 
   <footer class="sv-footer">
-    Maitri Tech – Teacher Helpdesk • Blank Printable School &amp; Parent Form Templates • Zero Online Student Data Storage
+    Maitri Tech – Teacher Helpdesk • Blank Printable School, Teacher &amp; Parent Draft Templates • Zero Server Storage
   </footer>
 
   <script src="../assets/js/services-utils.js"></script>
   <script>
     (function () {
       "use strict";
-      const { esc, renderHeader } = window.MaitriServices;
-      renderHeader("વાલી અને પ્રવેશ ફોર્મ", "Parent & Admission A4 Form Templates", "../");
+      const { esc, showToast, renderHeader } = window.MaitriServices;
+      renderHeader("શિક્ષક અને શાળા ફોર્મ લાયબ્રેરી", "Guided Teacher, School & Parent Forms", "../");
 
       const TEMPLATES = {
         admission_enquiry: {
+          cat: "student",
+          label: "પ્રવેશ પૂછપરછ",
           guTitle: "શાળા પ્રવેશ પૂછપરછ ફોર્મ (Admission Enquiry)",
           enTitle: "School Admission Enquiry Form",
           guRows: [
@@ -118,16 +156,18 @@
           ]
         },
         student_info: {
+          cat: "student",
+          label: "વિદ્યાર્થી માહિતી",
           guTitle: "વિદ્યાર્થી પ્રાથમિક માહિતી પત્રક (વર્ગ રજિસ્ટર માટે)",
           enTitle: "Student Primary Information Form (Blank Printable)",
           guRows: [
             ["વિદ્યાર્થીનું પૂરું નામ (અટક સાથે)", "________________________________________________"],
             ["માતાનું નામ / પિતાનું નામ", "માતા: __________________ પિતા: __________________"],
             ["ધોરણ / વર્ગ / રોલ નં.", "ધોરણ: _____   વર્ગ: _____   રોલ નં.: _____"],
-            ["જન્મ તારીખ / રક્ત જૂથ (Blood Group)", "____ / ____ / ______    Blood Group: ________"],
+            ["જન્મ તારીખ / રક્ત જૂથ", "____ / ____ / ______    Blood Group: ________"],
             ["વાલીનો સંપર્ક નંબર / ઈમરજન્સી નંબર", "૧) ___________________  ૨) ___________________"],
             ["રહેઠાણનું પૂરું સરનામું", "________________________________________________"],
-            ["ખાસ આરોગ્ય / એલર્જી નોંધ", "________________________________________________"]
+            ["ખાસ આરોગ્ય નોંધ", "________________________________________________"]
           ],
           enRows: [
             ["Student Full Name", "________________________________________________"],
@@ -136,16 +176,18 @@
             ["Date of Birth / Blood Group", "____ / ____ / ______    Blood Group: ________"],
             ["Parent Contact / Emergency Phone", "1) ___________________  2) ___________________"],
             ["Home Address", "________________________________________________"],
-            ["Medical / Allergy Note (Optional)", "________________________________________________"]
+            ["Medical Note (Optional)", "________________________________________________"]
           ]
         },
         parent_contact: {
+          cat: "student",
+          label: "વાલી સંપર્ક કાર્ડ",
           guTitle: "વાલી સંપર્ક અને કટોકટી અપડેટ કાર્ડ",
           enTitle: "Parent Contact & Emergency Update Card",
           guRows: [
             ["વિદ્યાર્થીનું નામ અને ધોરણ", "નામ: __________________________ ધોરણ: _______"],
             ["પિતા / માતાનો વોટ્સએપ નંબર", "________________________________________________"],
-            ["વૈકલ્પિક સંપર્ક નંબર (સંબંધી)", "નામ: ___________________ નં.: ________________"],
+            ["વૈકલ્પિક સંપર્ક નંબર", "નામ: ___________________ નં.: ________________"],
             ["શાળાએ આવવા-જવાનું માધ્યમ", "[ ] ચાલીને  [ ] સાયકલ  [ ] વાલી સાથે  [ ] અન્ય"],
             ["સરનામામાં ફેરફારની નોંધ", "________________________________________________"]
           ],
@@ -158,10 +200,12 @@
           ]
         },
         parent_meeting: {
+          cat: "student",
+          label: "વાલી મિટિંગ નોટિસ",
           guTitle: "વાલી મિટિંગ (SMC / PTM) આમંત્રણ નોટિસ",
           enTitle: "Parent-Teacher Meeting (PTM) Notice",
           guBody: "આથી શાળાના તમામ વાલીશ્રીઓને જણાવવાનું કે વિદ્યાર્થીઓની શૈક્ષણિક પ્રગતિ, નિયમિત હાજરી અને શાળા પ્રવૃત્તિઓ અંગે ચર્ચા કરવા માટે વાલી મિટિંગનું આયોજન કરવામાં આવેલ છે. કૃપા કરીને સમયસર હાજર રહેવા વિનંતી છે.",
-          enBody: "All parents/guardians are respectfully invited to attend the Parent-Teacher Meeting (PTM) to discuss academic progress, attendance, and upcoming school activities. Kindly attend on time.",
+          enBody: "All parents/guardians are respectfully invited to attend the Parent-Teacher Meeting (PTM) to discuss academic progress, attendance, and school activities.",
           guRows: [
             ["મિટિંગની તારીખ અને સમય", "તારીખ: {DATE}   સમય: સવારે ________ કલાકે"],
             ["સ્થળ", "{SCHOOL}"],
@@ -170,13 +214,15 @@
           enRows: [
             ["Meeting Date & Time", "Date: {DATE}   Time: ________ AM/PM"],
             ["Venue", "{SCHOOL}"],
-            ["Agenda / Discussion Topic", "{CUSTOM}"]
+            ["Agenda / Topic", "{CUSTOM}"]
           ]
         },
         consent_form: {
+          cat: "student",
+          label: "સંમતિપત્રક",
           guTitle: "વાલી સંમતિપત્રક (શૈક્ષણિક પ્રવાસ / પ્રવૃત્તિ માટે)",
           enTitle: "Parent / Guardian Consent Form",
-          guBody: "હું નીચે સહી કરનાર મારા પાલ્ય ને શાળા દ્વારા આયોજિત પ્રવૃત્તિમાં ભાગ લેવા માટે રાજીખુશીથી સંમતિ આપું છું. શાળાના નિયમો અને સૂચનાઓનું પાલન કરવા અમારી સહમતી છે.",
+          guBody: "હું નીચે સહી કરનાર મારા પાલ્ય ને શાળા દ્વારા આયોજિત પ્રવૃત્તિમાં ભાગ લેવા માટે રાજીખુશીથી સંમતિ આપું છું. શાળાના નિયમોનું પાલન કરવા અમારી સહમતી છે.",
           enBody: "I, the undersigned parent/guardian, willingly grant consent for my ward to participate in the school-organized educational activity under school supervision.",
           guRows: [
             ["વિદ્યાર્થીનું નામ અને ધોરણ", "________________________________   ધોરણ: ______"],
@@ -186,32 +232,36 @@
           ],
           enRows: [
             ["Student Name & Standard", "________________________________   Std: ______"],
-            ["Activity / Program Details", "{CUSTOM}"],
+            ["Activity Details", "{CUSTOM}"],
             ["Date & Location", "Date: {DATE}   Location: ___________________"],
             ["Parent Name & Mobile", "________________________________________________"]
           ]
         },
         doc_checklist: {
+          cat: "student",
+          label: "પ્રવેશ ચેકલિસ્ટ",
           guTitle: "શાળા પ્રવેશ દસ્તાવેજ ચકાસણી ચેકલિસ્ટ",
           enTitle: "School Admission Document Checklist",
           guRows: [
             ["૧. જન્મ તારીખનો દાખલો (Birth Certificate Copy)", "[ ] જમા છે   [ ] બાકી છે"],
             ["૨. અગાઉની શાળાનો લિવિંગ સર્ટિફિકેટ (LC - લાગુ પડતું હોય તો)", "[ ] જમા છે   [ ] લાગુ પડતું નથી"],
-            ["૩. વિદ્યાર્થીના પાસપોર્ટ સાઈઝ ફોટોગ્રાફ (૨ નંગ)", "[ ] જમા છે   [ ] બાકી છે"],
-            ["૪. રહેઠાણનો પુરાવો (રેશનકાર્ડ / લાઈટ બિલ વગેરે)", "[ ] જમા છે   [ ] બાકી છે"],
-            ["૫. જાતિ / આવકનો દાખલો (નિયમ મુજબ લાગુ પડતું હોય તો)", "[ ] જમા છે   [ ] લાગુ પડતું નથી"],
-            ["ચકાસણી કરનાર શિક્ષક / ક્લાર્કની સહી", "નામ: _________________ સહી: _____________"]
+            ["૩. વિદ્યાર્થીના પાસપોર્ટ ફોટો (૨ નંગ)", "[ ] જમા છે   [ ] બાકી છે"],
+            ["૪. રહેઠાણનો પુરાવો", "[ ] જમા છે   [ ] બાકી છે"],
+            ["૫. જાતિ / આવકનો દાખલો (લાગુ પડતું હોય તો)", "[ ] જમા છે   [ ] લાગુ પડતું નથી"],
+            ["ચકાસણી કરનારની સહી", "નામ: _________________ સહી: _____________"]
           ],
           enRows: [
             ["1. Birth Certificate Copy", "[ ] Submitted   [ ] Pending"],
             ["2. School Leaving Certificate (LC, if applicable)", "[ ] Submitted   [ ] Not Applicable"],
-            ["3. Passport Size Photographs (2 Copies)", "[ ] Submitted   [ ] Pending"],
-            ["4. Residence Proof (if required)", "[ ] Submitted   [ ] Pending"],
+            ["3. Passport Photographs (2 Copies)", "[ ] Submitted   [ ] Pending"],
+            ["4. Residence Proof", "[ ] Submitted   [ ] Pending"],
             ["5. Category / Income Certificate (if applicable)", "[ ] Submitted   [ ] Not Applicable"],
             ["Verified By (Staff Name & Signature)", "Name: _________________ Sign: _____________"]
           ]
         },
         school_notice: {
+          cat: "school",
+          label: "શાળા નોટિસ",
           guTitle: "શાળા સૂચના / જાહેર નોટિસ (School Notice)",
           enTitle: "School Notice / Circular to Parents",
           guBody: "આથી શાળાના તમામ વિદ્યાર્થીઓ અને વાલીઓને નીચે મુજબની વિગતે જાણ કરવામાં આવે છે કે:",
@@ -219,7 +269,7 @@
           guRows: [
             ["તારીખ / નોટિસ નંબર", "તારીખ: {DATE}   નોટિસ નં.: _________"],
             ["વિષય / સૂચના", "{CUSTOM}"],
-            ["વિશેષ સૂચના (વર્ગશિક્ષક દ્વારા)", "________________________________________________\n________________________________________________"]
+            ["વિશેષ સૂચના", "________________________________________________\n________________________________________________"]
           ],
           enRows: [
             ["Date / Notice No.", "Date: {DATE}   Notice No.: _________"],
@@ -228,10 +278,12 @@
           ]
         },
         general_app: {
-          guTitle: "શાળાને સંબોધીને સામાન્ય અરજી (રજા / બોનાફાઈડ / અન્ય)",
-          enTitle: "General Parent Application Format (Leave / Certificate / Other)",
+          cat: "student",
+          label: "વાલી સામાન્ય અરજી",
+          guTitle: "શાળાને સંબોધીને સામાન્ય અરજી",
+          enTitle: "General Parent Application Format",
           guBody: "પ્રતિ,\nઆચાર્યશ્રી, {SCHOOL}\n\nવિષય: _________________________________________________________________\n\nમહોદયશ્રી,\nસવિનય ઉપરોક્ત વિષય અન્વયે જણાવવાનું કે મારો પુત્ર / મારી પુત્રી ________________________ ધોરણ ______ રોલ નં. ______ માં અભ્યાસ કરે છે. {CUSTOM}\n\nઆપશ્રીને યોગ્ય કાર્યવાહી કરવા નમ્ર વિનંતી છે.",
-          enBody: "To,\nThe Principal, {SCHOOL}\n\nSubject: _______________________________________________________________\n\nRespected Sir/Madam,\nI respectfully state that my ward ________________________ is studying in Std ______ Roll No. ______. {CUSTOM}\n\nKindly consider this request and do the needful.",
+          enBody: "To,\nThe Principal, {SCHOOL}\n\nSubject: _______________________________________________________________\n\nRespected Sir/Madam,\nI respectfully state that my ward ________________________ studies in Std ______ Roll No. ______. {CUSTOM}\n\nKindly consider this request and do the needful.",
           guRows: [
             ["અરજદાર વાલીનું નામ", "________________________________________________"],
             ["તારીખ અને મોબાઈલ નંબર", "તારીખ: {DATE}   મોબાઈલ: __________________"]
@@ -240,16 +292,202 @@
             ["Applicant Parent Name", "________________________________________________"],
             ["Date & Contact No.", "Date: {DATE}   Mobile: _____________________"]
           ]
+        },
+        lc_request: {
+          cat: "student",
+          label: "LC મેળવવાની અરજી",
+          guTitle: "શાળા છોડ્યાનો દાખલો (Leaving Certificate - LC) મેળવવાની અરજી",
+          enTitle: "Application for School Leaving Certificate (LC)",
+          guBody: "પ્રતિ,\nઆચાર્યશ્રી, {SCHOOL}\n\nવિષય: શાળા છોડ્યાનો દાખલો (L.C.) આપવા બાબત.\n\nમહોદયશ્રી,\nસવિનય જણાવવાનું કે મારા પાલ્ય ________________________ આપની શાળામાં ધોરણ ______ (રોલ નં. ______) માં અભ્યાસ કરતા હતા. અમારા પરિવારના સ્થળાંતર / આગળના અભ્યાસના કારણે ({CUSTOM}) અમને શાળા છોડ્યાના દાખલાની જરૂર છે. કૃપા કરીને L.C. તથા જરૂરી દસ્તાવેજો આપવા વિનંતી છે.",
+          enBody: "To,\nThe Principal, {SCHOOL}\n\nSubject: Request for issue of School Leaving Certificate (L.C.).\n\nRespected Sir/Madam,\nMy ward ________________________ was studying in Std ______ (Roll No. ______) in your school. Due to relocation / further studies ({CUSTOM}), kindly issue the Leaving Certificate at your earliest convenience.",
+          guRows: [
+            ["વિદ્યાર્થીનું નામ / જ.ર.નં. (GR No.)", "નામ: ______________________ જ.ર.નં.: __________"],
+            ["અરજદાર વાલીનું નામ અને સહી", "નામ: ______________________ ફોન: _____________"],
+            ["અગાઉના બાકી પુસ્તકો / શાળા સાહિત્ય જમા", "[ ] જમા કરાવેલ છે   [ ] લાગુ પડતું નથી"]
+          ],
+          enRows: [
+            ["Student Name & GR No.", "Name: ______________________ GR No.: __________"],
+            ["Parent Name & Phone", "Name: ______________________ Phone: ___________"],
+            ["School Library Books / Materials Returned", "[ ] Returned   [ ] Not Applicable"]
+          ]
+        },
+        scholarship_checklist: {
+          cat: "student",
+          label: "શિષ્યવૃત્તિ ચેકલિસ્ટ",
+          guTitle: "શાળા વિદ્યાર્થી શિષ્યવૃત્તિ દસ્તાવેજ ચેકલિસ્ટ (Draft Guide)",
+          enTitle: "Student Scholarship Verification Document Checklist",
+          guRows: [
+            ["૧. વિદ્યાર્થીના નામે સક્રિય બેંક ખાતાની પાસબુક નકલ", "[ ] જમા છે   [ ] ચકાસણી બાકી"],
+            ["૨. જાતિ / વિકલાંગતા / આવકનો સક્ષમ અધિકારીનો દાખલો", "[ ] જમા છે   [ ] લાગુ નથી"],
+            ["૩. અગાઉના વર્ષની માર્કશીટ / હાજરી ચકાસણી", "[ ] ચકાસેલ છે ([ ] યોગ્ય)"],
+            ["૪. ડિજિટલ ગુજરાત / સત્તાવાર પોર્ટલ એન્ટ્રી સ્ટેટસ", "નોંધ: {CUSTOM}"],
+            ["વર્ગશિક્ષક / આચાર્ય ચકાસણી નોંધ", "નામ: _________________ તારીખ: {DATE}"]
+          ],
+          enRows: [
+            ["1. Active Student Bank Passbook Copy", "[ ] Verified   [ ] Pending"],
+            ["2. Valid Caste / Income / Disability Certificate (if applicable)", "[ ] Verified   [ ] N/A"],
+            ["3. Previous Standard Result & Attendance Record", "[ ] Verified"],
+            ["4. Official Portal Entry Reference", "Note: {CUSTOM}"],
+            ["Class Teacher / Principal Remark", "Name: _________________ Date: {DATE}"]
+          ]
+        },
+        gr_correction: {
+          cat: "school",
+          label: "GR નામ/તારીખ સુધારા",
+          guTitle: "શાળા જનરલ રજિસ્ટર (GR) નામ / અટક / જન્મ તારીખ સુધારણા અરજી ડ્રાફ્ટ",
+          enTitle: "Draft Application for School General Register (GR) Correction",
+          guBody: "પ્રતિ,\nઆચાર્યશ્રી, {SCHOOL}\n(અને લાગુ પડતા સક્ષમ શિક્ષણ અધિકારીશ્રી / TPEO / DEO દ્વારા યોગ્ય કાર્યવાહી અર્થે)\n\nવિષય: શાળા જનરલ રજિસ્ટરમાં વિદ્યાર્થીની વિગતો સુધારવા બાબત.\n\nમહોદયશ્રી,\nસવિનય જણાવવાનું કે અત્રેની શાળાના જનરલ રજિસ્ટર નં. _________ માં નોંધાયેલ વિદ્યાર્થીની નીચે મુજબની વિગતમાં અસલ પ્રમાણપત્રો (જન્મ દાખલો / ગેઝેટ / સત્તાવાર પુરાવા) આધારે સુધારો કરવા વિનંતી છે. ({CUSTOM})",
+          enBody: "To,\nThe Principal, {SCHOOL}\n\nSubject: Draft Request for Correction in School General Register (GR) Entry.\n\nRespected Sir/Madam,\nIt is respectfully requested to review and process correction in GR Entry No. _________ based on original supporting documents ({CUSTOM}) as per Gujarat Education Department rules:",
+          guRows: [
+            ["વિદ્યાર્થીનું નામ / જ.ર.નં. (GR No.)", "________________________________   જ.ર.નં.: ______"],
+            ["કઈ વિગત સુધારવી છે? (નામ / અટક / જન્મ તા.)", "________________________________________________"],
+            ["હાલ જનરલ રજિસ્ટરમાં નોંધાયેલ વિગત (જૂની)", "________________________________________________"],
+            ["નવી સુધારવાની વિગત (અસલ પુરાવા મુજબ)", "________________________________________________"],
+            ["સાથે જોડેલ અસલ/પ્રમાણિત પુરાવા", "[ ] જન્મ નો દાખલો  [ ] સોગંદનામું  [ ] ગેઝેટ  [ ] અન્ય"]
+          ],
+          enRows: [
+            ["Student Name & GR No.", "________________________________   GR No.: ______"],
+            ["Field to Correct (Name / Surname / DOB)", "________________________________________________"],
+            ["Existing Entry in General Register", "________________________________________________"],
+            ["Requested Corrected Entry (As per Proof)", "________________________________________________"],
+            ["Attached Verified Proofs", "[ ] Birth Certificate  [ ] Affidavit  [ ] Gazette"]
+          ]
+        },
+        meeting_minutes: {
+          cat: "school",
+          label: "SMC/સ્ટાફ સભા નોંધ",
+          guTitle: "શાળા વ્યવસ્થાપન સમિતિ (SMC) / સ્ટાફ સભા નોંધ (ઠરાવ ડ્રાફ્ટ)",
+          enTitle: "School Management Committee (SMC) / Staff Meeting Minutes",
+          guRows: [
+            ["સભાની તારીખ, સમય અને સ્થળ", "તારીખ: {DATE}  સમય: _______  સ્થળ: {SCHOOL}"],
+            ["સભાનો પ્રકાર અને અધ્યક્ષ", "[ ] SMC સભા   [ ] સ્ટાફ સભા   અધ્યક્ષ: _____________"],
+            ["આજની સભાના મુખ્ય મુદ્દા (Agenda)", "૧) {CUSTOM}\n૨) શાળા હાજરી, શૈક્ષણિક ગુણવત્તા અને સ્વચ્છતા સમીક્ષા\n૩) આગામી શાળા પ્રવૃત્તિઓનું આયોજન"],
+            ["ચર્ચા અને સર્વાનુમતે થયેલ ઠરાવ", "________________________________________________\n________________________________________________\n________________________________________________"],
+            ["હાજર સભ્યોની સંખ્યા", "કુલ સભ્યો: ______   હાજર સભ્યો: ______"]
+          ],
+          enRows: [
+            ["Meeting Date, Time & Venue", "Date: {DATE}  Time: _______  Venue: {SCHOOL}"],
+            ["Meeting Type & Chairperson", "[ ] SMC Meeting   [ ] Staff Meeting   Chair: _________"],
+            ["Key Agenda Points", "1) {CUSTOM}\n2) Student attendance, learning outcomes & campus hygiene review\n3) Upcoming school activity plan"],
+            ["Resolution Passed", "________________________________________________\n________________________________________________\n________________________________________________"],
+            ["Attendance Summary", "Total Members: ______   Present: ______"]
+          ]
+        },
+        stock_cashbook: {
+          cat: "school",
+          label: "સ્ટોક/હિસાબ પત્રક",
+          guTitle: "શાળા સ્ટોક / ખર્ચ-હિસાબી નોંધ પત્રક (Blank Printable Sheet)",
+          enTitle: "School Stock / Cashbook Entry Register Sheet (Draft Format)",
+          guRows: [
+            ["રજિસ્ટર વિભાગ / ગ્રાન્ટનું નામ", "{CUSTOM}   (નાણાકીય વર્ષ: ૨૦૨૬–૨૭)"],
+            ["૧) તારીખ & વાઉચર / બિલ નં.", "તા.: {DATE}  વાઉચર નં.: ______  રકમ ₹: __________"],
+            ["   વિગત (વસ્તુ / ખર્ચનું કારણ)", "________________________________________________"],
+            ["૨) તારીખ & વાઉચર / બિલ નં.", "તા.: _________  વાઉચર નં.: ______  રકમ ₹: __________"],
+            ["   વિગત (વસ્તુ / ખર્ચનું કારણ)", "________________________________________________"],
+            ["૩) તારીખ & વાઉચર / બિલ નં.", "તા.: _________  વાઉચર નં.: ______  રકમ ₹: __________"],
+            ["   વિગત (વસ્તુ / ખર્ચનું કારણ)", "________________________________________________"]
+          ],
+          enRows: [
+            ["Register Head / Grant Name", "{CUSTOM}   (FY: 2026–27)"],
+            ["1) Date & Bill / Voucher No.", "Date: {DATE}  Voucher No.: ______  Amount Rs.: ______"],
+            ["   Particulars / Item Description", "________________________________________________"],
+            ["2) Date & Bill / Voucher No.", "Date: _________  Voucher No.: ______  Amount Rs.: ______"],
+            ["   Particulars / Item Description", "________________________________________________"],
+            ["3) Date & Bill / Voucher No.", "Date: _________  Voucher No.: ______  Amount Rs.: ______"],
+            ["   Particulars / Item Description", "________________________________________________"]
+          ]
+        },
+        relieving_charge: {
+          cat: "teacher",
+          label: "છૂટા & ચાર્જ રિપોર્ટ",
+          guTitle: "શિક્ષક છૂટા રિપોર્ટ (Relieving) અને શાળા ચાર્જ સોંપણી પત્ર (Draft)",
+          enTitle: "Teacher Relieving Report & Charge Handover Draft",
+          guBody: "આથી નોંધવામાં આવે છે કે હુકમ નં. ___________________ તા. ______________ અન્વયે નીચે જણાવેલ શિક્ષકશ્રીને આજ રોજ તા. {DATE} (સવારે / બપોરે) ______ કલાકે વર્તમાન શાળાની ફરજ પરથી છૂટા (Relieve) કરવામાં આવે છે તથા શાળાના દફતર / રજિસ્ટરનો ચાર્જ વિધિવત સોંપવામાં આવેલ છે. ({CUSTOM})",
+          enBody: "In compliance with Office Order No. ___________________ dated ______________, the teacher named below is relieved today ({DATE}) at ______ AM/PM, having handed over all school registers and inventory.",
+          guRows: [
+            ["છૂટા થનાર શિક્ષકનું નામ અને હોદ્દો", "નામ: __________________________ હોદ્દો: __________"],
+            ["વર્તમાન શાળા / નવી નિમણૂક શાળા", "હાલની: {SCHOOL}  →  નવી: _________________"],
+            ["સોંપેલ દફતર / ચાર્જની વિગત", "જનરલ રજિસ્ટર, હાજરી પત્રક, સ્ટોક, ચાવીઓ તથા અન્ય"],
+            ["ચાર્જ લેનાર અને સોંપનારની સહી", "સોંપનાર: ________________  લેનાર: _______________"]
+          ],
+          enRows: [
+            ["Relieved Teacher Name & Designation", "Name: _________________________ Desig: _________"],
+            ["From School → To School", "From: {SCHOOL}  →  To: _________________"],
+            ["Handed Over Records", "General Register, Attendance Muster, Stock, Keys"],
+            ["Signatures (Handed Over & Taken Over)", "From: _________________  To: ___________________"]
+          ]
+        },
+        hps_checklist: {
+          cat: "teacher",
+          label: "ઉચ્ચતર પગાર ચેકલિસ્ટ",
+          guTitle: "શિક્ષક ઉચ્ચતર પગાર ધોરણ (૧૨/૨૪ વર્ષ) ફાઈલ દસ્તાવેજ ચેકલિસ્ટ (Draft Guide)",
+          enTitle: "Teacher Higher Pay Scale (12/24 Year) Document Checklist Draft",
+          guBody: "નોંધ: ઉચ્ચતર પગાર ધોરણના નિયમો અને ઠરાવો (જેમ કે સેવા સમાધાન પોર્ટલ ssp.ssgujarat.org પર ઉપલબ્ધ GR) મુજબ સત્તાવાર પાત્રતા અને ચકાસણી તમારા તાલુકા/જિલ્લા કચેરી દ્વારા કરવામાં આવે છે. આ માત્ર ફાઈલ તૈયારી માટેનું સહાયક ચેકલિસ્ટ છે.",
+          enBody: "Note: Official eligibility and calculations must follow verified Gujarat Government Resolutions (e.g., on ssp.ssgujarat.org) verified by your Taluka/District Education Office. This checklist aids document assembly only.",
+          guRows: [
+            ["૧. અરજદાર શિક્ષકનું નામ, હોદ્દો અને પ્રથમ નિમણૂક તારીખ", "નામ: ________________________ તા.: ____/____/______"],
+            ["૨. સળંગ નોકરી તથા પૂર્ણ પગાર હુકમની પ્રમાણિત નકલ", "[ ] સામેલ છે   [ ] બાકી છે"],
+            ["૩. CCC / વિભાગીય પરીક્ષા પાસ પ્રમાણપત્ર (લાગુ મુજબ)", "[ ] સામેલ છે   [ ] લાગુ નથી"],
+            ["૪. છેલ્લા ૫/૯ વર્ષના ગોપનીય અહેવાલ (CR) & રજા હિસાબ", "[ ] સામેલ છે   [ ] ચકાસણી બાકી"],
+            ["૫. આચાર્યશ્રીનું ભલામણ પત્ર અને સેવાપોથી (Service Book) નકલ", "[ ] સામેલ છે   નોંધ: {CUSTOM}"]
+          ],
+          enRows: [
+            ["1. Teacher Name, Designation & First Joining Date", "Name: _______________________ Date: ___/___/_____"],
+            ["2. Regularization / Full-Pay Order Copy", "[ ] Attached   [ ] Pending"],
+            ["3. CCC / Departmental Exam Pass Certificate (as applicable)", "[ ] Attached   [ ] N/A"],
+            ["4. Confidential Reports (CR) & Leave Account Verification", "[ ] Attached   [ ] Pending"],
+            ["5. Principal Forwarding Letter & Service Book Pages", "[ ] Attached   Note: {CUSTOM}"]
+          ]
         }
       };
 
+      const catBtns = document.querySelectorAll(".pf-cat-btn");
+      const searchEl = document.getElementById("pf-search");
       const typeEl = document.getElementById("pf-type");
       const langEl = document.getElementById("pf-lang");
       const schoolEl = document.getElementById("pf-school");
       const subEl = document.getElementById("pf-sub");
       const dateEl = document.getElementById("pf-date");
       const customEl = document.getElementById("pf-custom");
+      const chipsEl = document.getElementById("pf-chips");
       const sheetEl = document.getElementById("pf-sheet");
+
+      let activeCat = "all";
+
+      function renderChips() {
+        const q = (searchEl.value || "").trim().toLowerCase();
+        const entries = Object.entries(TEMPLATES).filter(([key, val]) => {
+          if (activeCat !== "all" && val.cat !== activeCat) return false;
+          if (q) {
+            const hay = `${key} ${val.label} ${val.guTitle} ${val.enTitle}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        chipsEl.innerHTML = entries.map(([k, v]) => `
+          <button type="button" class="pf-chip ${typeEl.value === k ? "active" : ""}" data-key="${k}">
+            ${esc(v.label)}
+          </button>
+        `).join("") || `<span style="font-size:0.84rem;color:var(--sv-muted);">કોઈ ફોર્મ મળ્યું નથી.</span>`;
+
+        chipsEl.querySelectorAll(".pf-chip").forEach(ch => {
+          ch.addEventListener("click", () => {
+            typeEl.value = ch.dataset.key;
+            renderChips();
+            render();
+          });
+        });
+      }
+
+      catBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          catBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeCat = btn.dataset.cat;
+          renderChips();
+        });
+      });
 
       function render() {
         const key = typeEl.value;
@@ -275,7 +513,7 @@
             <div class="pf-sheet-title">${esc(title)}</div>
           </div>
 
-          ${bodyText ? `<p style="white-space:pre-line;line-height:1.7;margin:10px 0 14px;">${esc(bodyText)}</p>` : ""}
+          ${bodyText ? `<p style="white-space:pre-line;line-height:1.68;margin:10px 0 14px;">${esc(bodyText)}</p>` : ""}
 
           <table class="pf-form-table">
             <tbody>
@@ -283,28 +521,39 @@
             </tbody>
           </table>
 
-          <div style="display:flex;justify-content:space-between;margin-top:42px;font-size:10pt;">
+          <div style="display:flex;justify-content:space-between;margin-top:38px;font-size:10pt;">
             <div>
               <div>${lang === "gu" ? "તારીખ: " : "Date: "}${esc(dt)}</div>
-              <div style="margin-top:26px;">__________________________<br>${lang === "gu" ? "વાલીની સહી" : "Parent / Guardian Signature"}</div>
+              <div style="margin-top:26px;">__________________________<br>${lang === "gu" ? "અરજદાર / વાલીની સહી" : "Applicant / Parent Signature"}</div>
             </div>
             <div style="text-align:right;">
               <div style="margin-top:42px;">__________________________<br>${lang === "gu" ? "આચાર્ય / વર્ગશિક્ષકની સહી" : "Principal / Class Teacher"}</div>
             </div>
           </div>
 
-          <div style="margin-top:26px;padding-top:8px;border-top:1px dashed #94a3b8;font-size:8.2pt;color:#64748b;text-align:center;">
-            Sample Printable Template generated client-side via Maitri Tech • Requires School Authority Review Before Official Use
+          <div style="margin-top:24px;padding-top:8px;border-top:1px dashed #94a3b8;font-size:8pt;color:#64748b;text-align:center;">
+            Draft Printable Template via Maitri Tech • Independent Aid — Verify &amp; Approve with School Authority Before Official Use
           </div>
         `;
       }
 
-      [typeEl, langEl, schoolEl, subEl, dateEl, customEl].forEach(el => {
+      searchEl.addEventListener("input", renderChips);
+      typeEl.addEventListener("change", () => { renderChips(); render(); });
+      [langEl, schoolEl, subEl, dateEl, customEl].forEach(el => {
         el.addEventListener("input", render);
         el.addEventListener("change", render);
       });
 
       document.getElementById("pf-print").addEventListener("click", () => window.print());
+      document.getElementById("pf-copy").addEventListener("click", async () => {
+        const txt = sheetEl.innerText.trim();
+        try {
+          await navigator.clipboard.writeText(txt);
+          showToast("Form draft text copied.");
+        } catch (e) {
+          showToast("Copy supported on HTTPS or select text manually.");
+        }
+      });
       document.getElementById("pf-reset").addEventListener("click", () => {
         schoolEl.value = "પ્રાથમિક શાળા (શાળાનું નામ લખો)";
         subEl.value = "તા. _______, જિ. _______ • શૈક્ષણિક વર્ષ: ૨૦૨૬–૨૭";
@@ -313,6 +562,7 @@
         render();
       });
 
+      renderChips();
       render();
     })();
   </script>

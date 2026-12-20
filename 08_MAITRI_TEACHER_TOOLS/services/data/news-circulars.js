@@ -1,8 +1,99 @@
 /**
- * Curated Verified Official Circulars & Notices (Checked Live HTTP 200 on 2026-12-12)
+ * Curated Verified Official Circulars & Notices (Updated 2026-12-20)
  * Not a live automated feed; manually curated with direct links to official portals.
  */
 window.MAITRI_NEWS_CIRCULARS = [
+  {
+    "id": "nc-u01",
+    "title": "કોલલેટર મેળવવા અંગેની સૂચના – ચોથો તબક્કો (ધોરણ ૧ થી ૫) – તા. ૧૮/૧૨/૨૦૨૬",
+    "date": "2026-12-18",
+    "checkedDate": "2026-12-20",
+    "category": "Recruitment & Transfers",
+    "docType": "Official PDF Circular",
+    "description": "Official 4th Round Vidyasahayak call-letter cutoff & download instruction PDF dated 18/12/2026 on VSB DPE Gujarat.",
+    "sourceName": "Vidyasahayak Portal (DPE Gujarat)",
+    "sourcePortalUrl": "https://vsb.dpegujarat.in/",
+    "documentUrl": "https://vsb.dpegujarat.in/assets/Documents/4th_Round_cuttoff.pdf",
+    "hasPdf": true
+  },
+  {
+    "id": "nc-u02",
+    "title": "DPE Gujarat Official GR PDF – તા. 10-09-2025",
+    "date": "2025-09-10",
+    "checkedDate": "2026-12-20",
+    "category": "Government Resolutions (GR)",
+    "docType": "Official GR PDF",
+    "description": "Official Government Resolution PDF published in the Directorate of Primary Education GR Library.",
+    "sourceName": "DPE Gujarat GR Library",
+    "sourcePortalUrl": "https://dpegujarat.in/gr.aspx",
+    "documentUrl": "https://dpegujarat.in/assets/GR/10-09-2025.pdf",
+    "hasPdf": true
+  },
+  {
+    "id": "nc-u03",
+    "title": "DPE Gujarat Official GR PDF – તા. 20-11-2024",
+    "date": "2024-11-20",
+    "checkedDate": "2026-12-20",
+    "category": "Government Resolutions (GR)",
+    "docType": "Official GR PDF",
+    "description": "Official Government Resolution PDF published in the Directorate of Primary Education GR Library.",
+    "sourceName": "DPE Gujarat GR Library",
+    "sourcePortalUrl": "https://dpegujarat.in/gr.aspx",
+    "documentUrl": "https://dpegujarat.in/assets/GR/20-11-2024.pdf",
+    "hasPdf": true
+  },
+  {
+    "id": "nc-u04",
+    "title": "DPE Gujarat Official GR PDF – તા. 30-07-2024",
+    "date": "2024-07-30",
+    "checkedDate": "2026-12-20",
+    "category": "Government Resolutions (GR)",
+    "docType": "Official GR PDF",
+    "description": "Official Government Resolution PDF published in the Directorate of Primary Education GR Library.",
+    "sourceName": "DPE Gujarat GR Library",
+    "sourcePortalUrl": "https://dpegujarat.in/gr.aspx",
+    "documentUrl": "https://dpegujarat.in/assets/GR/30-07-2024.pdf",
+    "hasPdf": true
+  },
+  {
+    "id": "nc-u05",
+    "title": "DPE Gujarat Official GR PDF – તા. 02-07-2024",
+    "date": "2024-07-02",
+    "checkedDate": "2026-12-20",
+    "category": "Government Resolutions (GR)",
+    "docType": "Official GR PDF",
+    "description": "Official Government Resolution PDF published in the Directorate of Primary Education GR Library.",
+    "sourceName": "DPE Gujarat GR Library",
+    "sourcePortalUrl": "https://dpegujarat.in/gr.aspx",
+    "documentUrl": "https://dpegujarat.in/assets/GR/02-07-2024.pdf",
+    "hasPdf": true
+  },
+  {
+    "id": "nc-u06",
+    "title": "COGENT Official Education Circulars & GR Search Portal",
+    "date": "2026",
+    "checkedDate": "2026-12-20",
+    "category": "Government Resolutions (GR)",
+    "docType": "Official Search Repository",
+    "description": "Search official Circulars, GRs, Notifications, Acts & Office Orders directly on the Govt. of Gujarat COGENT portal.",
+    "sourceName": "COGENT (Govt. of Gujarat)",
+    "sourcePortalUrl": "https://gujgov.edu.in/cogent/circular",
+    "documentUrl": "https://gujgov.edu.in/cogent/circular",
+    "hasPdf": false
+  },
+  {
+    "id": "nc-u07",
+    "title": "D.El.Ed. (PTC) Online Admission Portal 2026/27 (DPE Gujarat)",
+    "date": "2026",
+    "checkedDate": "2026-12-20",
+    "category": "Training & Admissions",
+    "docType": "Official Portal",
+    "description": "Dedicated official portal linked from DPE Gujarat for D.El.Ed. (PTC) centralized admissions.",
+    "sourceName": "DPE Gujarat",
+    "sourcePortalUrl": "https://dpegujarat.in/",
+    "documentUrl": "https://ptc.dpegujarat.in/",
+    "hasPdf": false
+  },
   {
     "id": "nc-01",
     "title": "D.El.Ed.(PTC) કેન્દ્રીયકૃત પ્રવેશ પ્રક્રિયા વર્ષ ૨૦૨૬/૨૭",

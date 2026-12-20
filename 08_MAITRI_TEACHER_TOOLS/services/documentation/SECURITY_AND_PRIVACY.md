@@ -1,18 +1,19 @@
-# Security & Privacy Specification — Teacher Resources & Services
+# Security & Privacy Specification — Maitri Tech Services & Form Ecosystem
+
+**Updated:** 2026-12-20
 
 ## Core Safeguards Enforced
-1. **Zero Server-Side Student/Teacher Data Transmission:**
-   - Parent & Admission Forms and School Letterhead Maker generate A4 layouts purely in browser memory and use native browser Print/Save-to-PDF.
-   - Uploaded school logos in `letterhead-maker/` use browser `FileReader` in memory (`sessionLogoDataUrl`) and are discarded on reload or removal—never saved permanently to LocalStorage or uploaded externally.
-2. **XSS & Output Encoding:**
-   - All user-supplied values, LocalStorage strings, and catalog metadata rendered via `innerHTML` pass through `MaitriServices.esc()` (`& < > " '`).
-3. **Browser-Local Draft Storage Disclosure:**
-   - `mcq-quiz/` stores anonymous attempt summaries (`maitri_mcq_history_v1`).
-   - `mdm-assistant/` stores aggregate daily meal counts (`maitri_mdm_assistant_v1`) without student PII.
-   - Both provide explicit one-click Clear buttons and disclose local-only storage.
-4. **Honest Government & Feature Boundaries:**
-   - Zero official government seals, emblems, digital signatures, or claims of State approval.
-   - News & Circulars states clearly it is a curated static feed, not live automated scraping.
-   - MCQ Quiz does NOT fabricate a fake live leaderboard in LocalStorage.
-   - MDM Assistant states clearly it is not an official PM POSHAN / Govt portal submission tool.
-   - No API keys, passwords, Aadhaar fields, or external CDN trackers exist anywhere in `services/`.
+1. **Zero Server-Side Document or Personal Data Transmission:**
+   - Guided Teacher, School & Parent Forms (`services/parent-forms/`), School Letterhead Maker (`services/letterhead-maker/`), and PDF & Image Tools Studio (`services/pdf-image-tools/`) process 100% locally in browser memory via Canvas, FileReader, and native Print-to-PDF.
+   - Uploaded school logos, passport photographs, stamped event photos, and scanned pages are kept strictly in temporary browser memory and are NEVER uploaded to a server or persisted in `localStorage`.
+2. **No Prohibited Personal Fields or Fake Verification:**
+   - Zero Aadhaar number fields, zero government portal credential inputs, zero passwords stored in `localStorage`, and zero hardcoded API keys or third-party tracking scripts.
+3. **XSS & Output Encoding:**
+   - All user inputs, `localStorage` data, and catalog fields rendered via DOM strings pass through `MaitriServices.esc()` (`& < > " '`).
+4. **Browser-Local Draft Storage Disclosure:**
+   - `mcq-quiz/` (`maitri_mcq_history_v1`) and `mdm-assistant/` (`maitri_mdm_assistant_v1`) store aggregate non-PII drafts locally in the user's browser with explicit one-click clear actions.
+5. **Honest Independent Draft & Authority Boundaries:**
+   - Zero official government seals, emblems, or digital signatures.
+   - Guided school/teacher application formats explicitly disclose they are **independent draft formats** requiring School Principal / SMC / concerned authority review before official submission.
+   - Official circular feeds display issuing authority, document type, exact verified source link, and check date (`2026-12-20`).
+   - Live multi-user MCQ leaderboard and centralized document storage remain intentionally deferred pending secure backend infrastructure (`BACKEND_REQUIREMENTS.md`).

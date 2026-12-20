@@ -30,13 +30,14 @@ A free, offline-capable, browser-based suite of digital utilities for **Gujarat 
 7. **School Administration & Document Utilities (`tools/document-utilities/`)**
    - School Letterhead & Notice Maker, SVG/PNG School Logo Creator, Client-side Photo & Signature Resizer, Printable School Certificate Maker, and Gujarati Numeral/Text Helper.
 8. **Teacher Resources & Services (`services/`)**
-   - **News & Circulars (`services/news-circulars/`)**: Curated catalog of 47 verified HTTP-200 official Gujarat circulars/notices with search and filters.
+   - **Education News & Circulars (`services/news-circulars/`)**: Curated catalog of 54 verified HTTP-200 official Gujarat circulars/GRs/notices (DPE, VSB, SEB, GSEB, Seva Samadhan, COGENT) with search and filters.
    - **MCQ Quiz & Teacher Practice (`services/mcq-quiz/`)**: Multilingual (`GU`/`HI`/`EN`) practice quiz bank with timer, immediate explanations, Retry Incorrect mode, and local score history.
-   - **Digital Study Material / PDF Library (`services/pdf-library/`)**: 77 curated resource links filtered by standard, subject, medium, type, year, and availability.
+   - **Digital Study Material / PDF Library (`services/pdf-library/`)**: 80 curated resource links filtered by standard, subject, medium, type, year, and availability.
    - **MDM Calculation Assistant (`services/mdm-assistant/`)**: Daily mid-day meal served counter, monthly average & totals summary, CSV export, and printable register.
-   - **Parent & Admission Forms (`services/parent-forms/`)**: 8 Gujarati & English editable printable A4 form templates (client-side only).
+   - **Guided Teacher, School & Parent Forms (`services/parent-forms/`)**: 15 searchable, category-filtered Gujarati & English printable A4 draft templates (Student/Parent, School GR Correction, SMC Minutes, Stock Register, Charge Handover, 12/24 Yr HPS Checklist).
    - **School Letterhead Maker (`services/letterhead-maker/`)**: Custom A4 school letterhead with in-memory session-only logo upload.
-   - **Official Portal Directory (`services/portals/`)**: Direct verified links to DPE, VSB, Online Attendance, RTE Gujarat, Seva Samadhan, GSEB, SEB, and DIKSHA.
+   - **PDF & Image Tools Studio (`services/pdf-image-tools/`)**: Browser-local Multi-Page Images-to-PDF, Passport Photo A4 Cut-Sheet (6/12/20 copies), Gujarati Photo Caption Stamp, and Target-KB Image Compressor.
+   - **Official Portal Directory (`services/portals/`)**: Direct verified links to 12 Gujarat & National portals (DPE, DPE GR Library, VSB, Samagra Shiksha, COGENT, GSEB, GSEB Teacher Reg, SEB, Seva Samadhan, Online Attendance, RTE Gujarat, DIKSHA).
 
 ---
 

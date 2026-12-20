@@ -1,6 +1,6 @@
 /**
  * Verified Official Gujarat & India Educational Portals Directory
- * Checked Date: 2026-12-12
+ * Checked Date: 2026-12-20
  * Maitri Tech is an independent educational portal; links below open official government websites directly.
  */
 window.MAITRI_OFFICIAL_PORTALS = [
@@ -41,8 +41,8 @@ window.MAITRI_OFFICIAL_PORTALS = [
     purpose: "Official Gujarat Right to Education (RTE Act 25% quota) online school admission portal for parents and schools.",
     teacherUse: "Guide eligible parents on RTE admission schedules, required documents, and school admission status.",
     url: "https://rte.orpgujarat.com/Home/",
-    checkedDate: "2026-12-12",
-    verifiedStatus: "Maintenance Mode on 2026-12-12 (HTTP 503)"
+    checkedDate: "2026-12-20",
+    verifiedStatus: "Maintenance Mode on 2026-12-20 (HTTP 503)"
   },
   {
     id: "p-ssp",
@@ -81,7 +81,47 @@ window.MAITRI_OFFICIAL_PORTALS = [
     purpose: "Official NCERT/MoE national digital learning platform hosting energized QR-code textbooks, e-content, and NISHTHA teacher training courses.",
     teacherUse: "Access official GCERT/NCERT digital textbooks, lesson videos, and teacher professional development modules.",
     url: "https://diksha.gov.in/",
-    checkedDate: "2026-12-12",
+    checkedDate: "2026-12-20",
+    verifiedStatus: "Live (HTTP 200)"
+  },
+  {
+    id: "p-dpe-gr",
+    name: "DPE Gujarat – Government Resolution (GR) Library",
+    nameGu: "પ્રાથમિક શિક્ષણ નિયામકશ્રી – GR લાયબ્રેરી",
+    purpose: "Official chronological repository of Primary Education Government Resolutions (1996 to 2025 PDFs) hosted on DPE Gujarat.",
+    teacherUse: "Download official dated Government Resolutions directly from DPE.",
+    url: "https://dpegujarat.in/gr.aspx",
+    checkedDate: "2026-12-20",
+    verifiedStatus: "Live (HTTP 200)"
+  },
+  {
+    id: "p-ssa",
+    name: "Samagra Shiksha Gujarat (GCSE)",
+    nameGu: "સમગ્ર શિક્ષા ગુજરાત (GCSE / SSA Portal)",
+    purpose: "Official Gujarat Council of School Education portal covering Samagra Shiksha initiatives, quality education, civil works, inclusive education, and eResources.",
+    teacherUse: "Access official state school-education programs, BALA/Green School guidelines, and Samagra Shiksha circulars.",
+    url: "https://samagrashiksha.ssagujarat.org/",
+    checkedDate: "2026-12-20",
+    verifiedStatus: "Live (HTTP 200)"
+  },
+  {
+    id: "p-cogent",
+    name: "COGENT – Education Circulars & Notifications (Govt. of Gujarat)",
+    nameGu: "COGENT શિક્ષણ વિભાગ પરિપત્ર અને ઠરાવ પોર્ટલ",
+    purpose: "Official Government of Gujarat Higher & Technical Education Department repository to search Circulars, GRs, Acts, Rules, and Office Orders.",
+    teacherUse: "Search official notifications and GRs by issuing authority and date range.",
+    url: "https://gujgov.edu.in/cogent/circular",
+    checkedDate: "2026-12-20",
+    verifiedStatus: "Live (HTTP 200)"
+  },
+  {
+    id: "p-gseb-treg",
+    name: "GSEB Teacher Registration Portal",
+    nameGu: "GSEB માધ્યમિક / ઉ.મા. શિક્ષક રજિસ્ટ્રેશન પોર્ટલ",
+    purpose: "Official Gujarat Secondary & Higher Secondary Education Board teacher registration system via school and DEO logins.",
+    teacherUse: "Authorized school/teacher registration and qualification/experience verification for secondary and higher secondary teachers.",
+    url: "https://teacherreg.gseb.org/",
+    checkedDate: "2026-12-20",
     verifiedStatus: "Live (HTTP 200)"
   }
 ];

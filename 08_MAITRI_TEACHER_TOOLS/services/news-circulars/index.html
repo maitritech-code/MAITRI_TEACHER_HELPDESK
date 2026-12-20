@@ -18,14 +18,14 @@
       <div class="sv-banner sv-banner-warn">
         <span>⚠️</span>
         <div>
-          <strong>Curated Verified Feed (Not Live Scraping):</strong> Static architecture avoids bypassing government site controls. Every entry below links directly to an official source URL verified HTTP 200 on <strong>2026-12-12</strong>. Always verify final dates &amp; rules on the official portal.
+          <strong>Curated Verified Feed (Not Live Scraping):</strong> Static architecture avoids bypassing government site controls. Every entry displays issuing authority, document type, last checked date (<strong>2026-12-20</strong> updated items included), and direct official source links.
         </div>
       </div>
 
       <div class="sv-form-grid">
         <div class="sv-field">
-          <label for="nc-search">🔍 શોધો (Search title / source)</label>
-          <input id="nc-search" type="search" placeholder="e.g., વિદ્યાસહાયક, TET, GSEB, Manual...">
+          <label for="nc-search">🔍 શોધો (Search title / authority)</label>
+          <input id="nc-search" type="search" placeholder="e.g., વિદ્યાસહાયક, TET, GSEB, GR, 4th Round...">
         </div>
         <div class="sv-field">
           <label for="nc-cat">📁 કેટેગરી (Category)</label>
@@ -34,9 +34,9 @@
           </select>
         </div>
         <div class="sv-field">
-          <label for="nc-src">🏛 સ્રોત (Official Source)</label>
+          <label for="nc-src">🏛 સ્રોત / અધિકારી (Issuing Authority)</label>
           <select id="nc-src">
-            <option value="all">All Official Sources</option>
+            <option value="all">All Authorities</option>
           </select>
         </div>
         <div class="sv-field">
@@ -57,7 +57,7 @@
   </main>
 
   <footer class="sv-footer">
-    Maitri Tech – Teacher Helpdesk • Curated Links to Official Gujarat Education Sources • Checked 2026-12-12
+    Maitri Tech – Teacher Helpdesk • Curated Links to Official Gujarat Education Sources • Checked 2026-12-12 &amp; 2026-12-20
   </footer>
 
   <script src="../assets/js/services-utils.js"></script>
@@ -100,7 +100,7 @@
           if (src !== "all" && it.sourceName !== src) return false;
           if (yr !== "all" && it.date !== yr) return false;
           if (q) {
-            const hay = `${it.title} ${it.description} ${it.sourceName} ${it.category} ${it.date}`.toLowerCase();
+            const hay = `${it.title} ${it.description} ${it.sourceName} ${it.category} ${it.date} ${it.docType || ""}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -113,15 +113,19 @@
           return;
         }
 
-        listEl.innerHTML = filtered.map(it => `
+        listEl.innerHTML = filtered.map(it => {
+          const docType = it.docType || (it.hasPdf ? "Official PDF" : "Official Notice Page");
+          const isUnavail = String(it.availabilityStatus || "").toLowerCase().includes("unavailable");
+          return `
           <article class="sv-card" style="margin-bottom:12px;">
             <div class="sv-card-head" style="margin-bottom:8px;">
               <div class="sv-toolbar">
                 <span class="sv-badge sv-badge-primary">${esc(it.category)}</span>
+                <span class="sv-badge sv-badge-muted">${esc(docType)}</span>
                 <span class="sv-badge sv-badge-gold">Date/Ref: ${esc(it.date)}</span>
-                <span class="sv-badge sv-badge-ok">Checked: ${esc(it.checkedDate)}</span>
+                <span class="sv-badge ${isUnavail ? "sv-badge-danger" : "sv-badge-ok"}">${isUnavail ? esc(it.availabilityStatus) : "Checked: " + esc(it.checkedDate)}</span>
               </div>
-              <span style="font-size:0.8rem;color:var(--sv-muted);font-weight:600;">${esc(it.sourceName)}</span>
+              <span style="font-size:0.8rem;color:var(--sv-muted);font-weight:600;">Authority: ${esc(it.sourceName)}</span>
             </div>
             <h2 style="margin:0 0 6px;font-size:1.05rem;color:var(--sv-ink);">${esc(it.title)}</h2>
             <p style="margin:0 0 12px;font-size:0.88rem;color:var(--sv-muted);">${esc(it.description)}</p>
@@ -134,7 +138,8 @@
               </a>
             </div>
           </article>
-        `).join("");
+        `;
+        }).join("");
       }
 
       [searchEl, catEl, srcEl, yearEl].forEach(el => {
